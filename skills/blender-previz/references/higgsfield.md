@@ -54,13 +54,15 @@ The rules and the reference photos are in the `yuv-design-system` skill, section
 
 ## Seedance 2.5: draft, then final
 
-Model `seedance_2_5`, mode `omni_reference`: video references (30 s in total) plus image references.
+Model `seedance_2_5`, mode `omni_reference`: up to 10 reference videos and up to 30 reference images (checked 2026-11-28). `duration` 4 to 30 s; `resolution` 480p, 720p, 1080p or 4k.
 
-| Step | Settings | Cost | Time |
+| Step | Settings | Cost for 30 s | Time |
 |---|---|---|---|
-| Draft | `draft: true`, 480p, 30 s | 90 credits | about 10 min |
+| Draft | `draft: true`, 480p | 90 credits | about 10 min |
 | Final at 1080p | `draft_job_id: <draft>`, the prompt again | 480 credits | about 10 min |
 | Final at 4K | same, `resolution: 4k`, `bitrate_mode: high` | 1,020 credits | about 10 min |
+
+Cost scales with the length: 3 credits a second for a draft (a 12 s draft is 36), 34 a second at 4K (12 s is 408). A draft can be finalized for seven days.
 
 - The final is the same take as its draft, so a draft he approves is what he gets. One draft can be finalized more than once.
 - Drafts of one prompt differ a lot (plain block-out-like buildings in one, rich light in the next). Run two when the first is weak, and pick.
@@ -73,7 +75,7 @@ Model `seedance_2_5`, mode `omni_reference`: video references (30 s in total) pl
 Model `magi_2` (Sand AI). One take, no draft.
 
 - Parameters (2026-11-27): `duration` 4 to 30, `resolution` 1080p only, `generate_audio`, `enhance_prompt` (keep it false: the prompt is already exact), `aspect_ratio` 21:9, 16:9, 4:3, 1:1, 3:4, 9:16. Roles: `video_references` (up to 5 videos, 30 s in total), `image_references` (up to 10), `audio_references`.
-- 75 credits for 30 s. 44 to 50 minutes. Output is 25 fps; 1:1 comes out 1440×1440.
+- 75 credits for 30 s (2.5 a second: 12 s is 30). 44 to 50 minutes for 30 s. Output is 25 fps; 1:1 comes out 1440×1440.
 - A 7,634-character prompt was accepted and stored whole. Longer is untested.
 
 ## Which references to attach
