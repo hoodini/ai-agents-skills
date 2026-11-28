@@ -1,0 +1,6 @@
+# Shell and Python scripts must keep LF line endings: Git Bash fails on CRLF
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ttf binary
