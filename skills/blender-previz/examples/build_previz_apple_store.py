@@ -19,6 +19,18 @@ DEFER = bool(globals().get("DEFER_BAKE", False))
 INT_AT = Vector((600.0, 0.0, 0.0))            # the store interior is built far from the plaza
 T2, T3, T4, T5, T6, T7 = 4.5, 8.5, 13.5, 17.5, 21.0, 24.5      # cut points, seconds
 
+# Options a camera plan may put in the namespace before the build. The defaults give cuts A and B.
+#   STAIR_SPEC = dict(y=, phase=, n=, rise=, step=, glass=)   the spiral staircase in the store: where its axis
+#       is, the angle of the bottom tread, how many treads, their rise and turn, and whether a glass tube wraps it
+#   OPEN_STAIRWELL = True   cut a real round well through the plaza inside the cube and build the same staircase
+#       down it to a floor at store level, so a camera can follow the hero down before the cut to the store set
+ST = dict(y=-1.2, phase=0.6, n=17, rise=0.32, step=0.40, glass=True)
+ST.update(globals().get("STAIR_SPEC") or {})
+OPEN_WELL = bool(globals().get("OPEN_STAIRWELL", False))
+WELL_C = (0.0, 0.6)                 # the stair axis inside the cube
+WELL_R = 2.9                        # radius of the well
+WELL_DROP = 6.5                     # the plaza is this far above the store floor (the store is 5.6 m high)
+
 # ------------------------------------------------------------------ scene
 scn = bpy.data.scenes.get(SCENE_NAME)
 if scn is None:
@@ -347,13 +359,37 @@ LIME = [(0.80, 0.76, 0.68), (0.74, 0.70, 0.63), (0.84, 0.80, 0.73), (0.68, 0.62,
 GLASSB = [(0.36, 0.46, 0.56), (0.30, 0.38, 0.48), (0.44, 0.54, 0.62)]
 WIN = (0.13, 0.16, 0.21)
 
-EXT.poly([(-280, -220, 0), (280, -220, 0), (280, 320, 0), (-280, 320, 0)], ASPH)
-EXT.box(-36, 36, -20, 24, 0, 0.15, GRAN)                 # plaza and its pavement on the avenue
+WH = 3.1                                                 # half the side of the square cut out around the well
+wx0, wx1, wy0, wy1 = WELL_C[0] - WH, WELL_C[0] + WH, WELL_C[1] - WH, WELL_C[1] + WH
+GP = PB() if OPEN_WELL else EXT                          # the ground: its own object when the well is open,
+if OPEN_WELL:                                            # in four pieces around the well, casting no shadow into it
+    for (ax0, ax1, ay0, ay1) in ((-280, 280, -220, wy0), (-280, 280, wy1, 320), (-280, wx0, wy0, wy1), (wx1, 280, wy0, wy1)):
+        GP.poly([(ax0, ay0, 0), (ax1, ay0, 0), (ax1, ay1, 0), (ax0, ay1, 0)], ASPH)
+    for (ax0, ax1, ay0, ay1) in ((-36, 36, -20, wy0), (-36, 36, wy1, 24), (-36, wx0, wy0, wy1), (wx1, 36, wy0, wy1)):
+        GP.box(ax0, ax1, ay0, ay1, 0, 0.15, GRAN)
+else:
+    EXT.poly([(-280, -220, 0), (280, -220, 0), (280, 320, 0), (-280, 320, 0)], ASPH)
+    EXT.box(-36, 36, -20, 24, 0, 0.15, GRAN)             # plaza and its pavement on the avenue
 EXT.box(-36, 36, -20.3, -20, 0, 0.17, tone(SIDEW, 0.8))  # kerb
+
+
+def _joint(x0, x1, y0, y1):                              # a paving joint, split where it would cross the well
+    c = tone(GRAN, 0.86)
+    if OPEN_WELL and x0 < wx1 and x1 > wx0 and y0 < wy1 and y1 > wy0:
+        if x1 - x0 > y1 - y0:
+            EXT.box(x0, wx0, y0, y1, 0.15, 0.155, c)
+            EXT.box(wx1, x1, y0, y1, 0.15, 0.155, c)
+        else:
+            EXT.box(x0, x1, y0, wy0, 0.15, 0.155, c)
+            EXT.box(x0, x1, wy1, y1, 0.15, 0.155, c)
+    else:
+        EXT.box(x0, x1, y0, y1, 0.15, 0.155, c)
+
+
 for gx in range(-36, 37, 6):                             # paving joints
-    EXT.box(gx - 0.03, gx + 0.03, -20, 24, 0.15, 0.155, tone(GRAN, 0.86))
+    _joint(gx - 0.03, gx + 0.03, -20, 24)
 for gy in range(-20, 25, 6):
-    EXT.box(-36, 36, gy - 0.03, gy + 0.03, 0.15, 0.155, tone(GRAN, 0.86))
+    _joint(-36, 36, gy - 0.03, gy + 0.03)
 EXT.box(-280, 280, -44, -36, 0, 0.15, SIDEW)             # far pavement of the avenue
 for y in (-23.6, -26.8, -30.0, -33.2):                   # lane dashes
     x = -276.0
@@ -442,9 +478,14 @@ for sx in (-1, 1):
     for ty in (-12.5, -3.5):
         EXT.box(sx * 13.0 - 3.2, sx * 13.0 + 3.2, ty - 0.35, ty + 0.35, 0.15, 0.62, (0.66, 0.65, 0.62))   # stone benches
 for lx in (-33, -11, 11, 33):                             # street lamps
-    EXT.limb((lx, -19.3, 0.15), (lx, -19.3, 8.0), 0.09, (0.20, 0.22, 0.22), 8)
-    EXT.box(lx - 0.1, lx + 0.1, -21.6, -19.3, 7.9, 8.05, (0.20, 0.22, 0.22))
-    EXT.box(lx - 0.25, lx + 0.25, -22.0, -21.3, 7.75, 7.9, (0.92, 0.90, 0.75))
+    if OPEN_WELL:                                         # chunky, so they read as lamps: post, arm, round lantern
+        EXT.limb((lx, -19.3, 0.15), (lx, -19.3, 8.0), 0.17, (0.20, 0.22, 0.22), 10)
+        EXT.limb((lx, -19.3, 8.0), (lx, -21.4, 8.25), 0.11, (0.20, 0.22, 0.22), 8)
+        EXT.ell((lx, -21.5, 8.0), (0.50, 0.50, 0.36), (0.96, 0.93, 0.78), 12, 8)
+    else:
+        EXT.limb((lx, -19.3, 0.15), (lx, -19.3, 8.0), 0.09, (0.20, 0.22, 0.22), 8)
+        EXT.box(lx - 0.1, lx + 0.1, -21.6, -19.3, 7.9, 8.05, (0.20, 0.22, 0.22))
+        EXT.box(lx - 0.25, lx + 0.25, -22.0, -21.3, 7.75, 7.9, (0.92, 0.90, 0.75))
 for tx in (-37.5, 37.5):                                  # traffic lights
     EXT.limb((tx, -20.8, 0.15), (tx, -20.8, 5.6), 0.08, (0.85, 0.72, 0.10), 8)
     EXT.box(tx - 0.2, tx + 0.2, -21.1, -20.7, 4.4, 5.6, (0.85, 0.72, 0.10))
@@ -470,19 +511,54 @@ for b in (-CB, CB):
 EXT.box(-1.25, -1.17, -CB - 0.07, -CB + 0.07, CZ0, 3.0, (0.75, 0.77, 0.79))      # the door in the middle pane
 EXT.box(1.17, 1.25, -CB - 0.07, -CB + 0.07, CZ0, 3.0, (0.75, 0.77, 0.79))
 EXT.box(-1.25, 1.25, -CB - 0.07, -CB + 0.07, 2.94, 3.02, (0.75, 0.77, 0.79))
-EXT.limb((0, 0.6, 0.155), (0, 0.6, 0.165), 2.9, (0.10, 0.10, 0.12), 28)          # the stairwell opening
 EXG.limb((0, 0.6, 0.16), (0, 0.6, 1.25), 2.95, GL, 28)                           # glass balustrade
-EXG.limb((0, 0.6, 0.16), (0, 0.6, 3.4), 1.05, tone(GL, 0.9), 20)                 # glass lift
-for kk in range(9):                                                              # the top of the spiral stair
-    ang = kk * 0.42
-    EXT.cbox((1.95, 0, 0), (1.5, 0.5, 0.05), (0.88, 0.90, 0.92),
-             M=Matrix.Translation((0, 0.6, 0.16 - kk * 0.02)) @ Matrix.Rotation(ang, 4, 'Z'))
+if OPEN_WELL:
+    # a real well: a stone collar from the round rim out to the square cut, a dark wall through the slab, the
+    # store's own staircase continued up to plaza level, the glass core, and a pale floor at store level
+    NSEG = 32
+    DK = (0.20, 0.20, 0.22)
+    z_ceil = 5.6 - WELL_DROP                                                     # the store ceiling, seen from here
+    for i in range(NSEG):
+        a0, a1 = 2 * pi * i / NSEG, 2 * pi * (i + 1) / NSEG
+        u0, u1 = (cos(a0), sin(a0)), (cos(a1), sin(a1))
+        r0 = (WELL_C[0] + WELL_R * u0[0], WELL_C[1] + WELL_R * u0[1])
+        r1 = (WELL_C[0] + WELL_R * u1[0], WELL_C[1] + WELL_R * u1[1])
+        k0, k1 = (WH + 0.02) / max(abs(u0[0]), abs(u0[1])), (WH + 0.02) / max(abs(u1[0]), abs(u1[1]))
+        q0 = (WELL_C[0] + k0 * u0[0], WELL_C[1] + k0 * u0[1])
+        q1 = (WELL_C[0] + k1 * u1[0], WELL_C[1] + k1 * u1[1])
+        GP.poly([(r0[0], r0[1], 0.15), (r1[0], r1[1], 0.15), (q1[0], q1[1], 0.15), (q0[0], q0[1], 0.15)], GRAN)
+        GP.poly([(r0[0], r0[1], 0.15), (r1[0], r1[1], 0.15), (r1[0], r1[1], z_ceil), (r0[0], r0[1], z_ceil)], DK)
+    # the store floor seen down the well: emissive, so it is as bright as the real one in the store set, with
+    # the same joints in the same places relative to the stair
+    FL_ = (0.66, 0.74, 0.82)
+    EXL.box(-11, 11, -8, 12, -WELL_DROP - 0.1, -WELL_DROP, FL_)
+    dy_ = WELL_C[1] - ST['y']
+    for gx in range(-10, 11, 2):
+        EXL.box(gx - 0.012, gx + 0.012, -8, 12, -WELL_DROP, -WELL_DROP + 0.004, tone(FL_, 0.90))
+    for gy in range(-4, 13, 2):
+        if -8 < gy + dy_ < 12:
+            EXL.box(-11, 11, gy + dy_ - 0.012, gy + dy_ + 0.012, -WELL_DROP, -WELL_DROP + 0.004, tone(FL_, 0.90))
+    EXG.limb((0, 0.6, -WELL_DROP), (0, 0.6, 3.4), 0.9, tone(GL, 0.9), 20)        # the glass core of the stair
+    k_top = int(round((WELL_DROP - 0.3) / ST['rise']))                           # the tread that meets the plaza
+    for kk in range(k_top + 1):
+        EXT.cbox((1.62, 0, 0), (1.4, 0.46, 0.06), (0.86, 0.88, 0.90),
+                 M=Matrix.Translation((0, 0.6, 0.3 + kk * ST['rise'] - WELL_DROP)) @
+                 Matrix.Rotation(kk * ST['step'] + ST['phase'], 4, 'Z'))
+else:
+    EXT.limb((0, 0.6, 0.155), (0, 0.6, 0.165), 2.9, (0.10, 0.10, 0.12), 28)      # the stairwell opening
+    EXG.limb((0, 0.6, 0.16), (0, 0.6, 3.4), 1.05, tone(GL, 0.9), 20)             # glass lift
+    for kk in range(9):                                                          # the top of the spiral stair
+        ang = kk * 0.42
+        EXT.cbox((1.95, 0, 0), (1.5, 0.5, 0.05), (0.88, 0.90, 0.92),
+                 M=Matrix.Translation((0, 0.6, 0.16 - kk * 0.02)) @ Matrix.Rotation(ang, 4, 'Z'))
 EXL.ell((-0.30, 0, 6.75), (0.62, 0.07, 0.74), (1, 1, 1), 16, 10)                 # the glowing white logo
 EXL.ell((0.30, 0, 6.75), (0.62, 0.07, 0.74), (1, 1, 1), 16, 10)
 EXL.cbox((0, 0, 0), (0.16, 0.06, 0.42), (1, 1, 1), M=Matrix.Translation((0.16, 0, 7.72)) @ Matrix.Rotation(radians(-32), 4, 'Y'))
 EXT.limb((0, 0, 7.9), (0, 0, CZ1), 0.012, (0.8, 0.8, 0.8), 6)
 
 EXT.obj("Plaza_Blockout", C_EXT, EXT_ROOT)
+if OPEN_WELL:
+    GP.obj("Plaza_Ground", C_EXT, EXT_ROOT, shadow=False)
 EXL.obj("Cube_Logo", C_EXT, EXT_ROOT, shadow=False)
 EXG.obj("Cube_Glass", C_EXT, EXT_ROOT, shadow=False)
 
@@ -634,12 +710,14 @@ for sgn in (-1, 1):
     indoor_tree(sgn * 8.3, 27.0)
 
 # the glass spiral staircase he came down
-STAIR = Vector((0.0, -1.2, 0.0))
-INGL.limb((STAIR.x, STAIR.y, 0.0), (STAIR.x, STAIR.y, RH), 2.45, GL, 28)
+STAIR = Vector((0.0, ST['y'], 0.0))
+if ST['glass']:
+    INGL.limb((STAIR.x, STAIR.y, 0.0), (STAIR.x, STAIR.y, RH), 2.45, GL, 28)
 INGL.limb((STAIR.x, STAIR.y, 0.0), (STAIR.x, STAIR.y, RH), 0.9, tone(GL, 0.85), 20)
-for kk in range(17):
+for kk in range(ST['n']):
     INP.cbox((1.62, 0, 0), (1.4, 0.46, 0.06), (0.86, 0.88, 0.90),
-             M=Matrix.Translation((STAIR.x, STAIR.y, 0.3 + kk * 0.32)) @ Matrix.Rotation(kk * 0.40 + 0.6, 4, 'Z'))
+             M=Matrix.Translation((STAIR.x, STAIR.y, 0.3 + kk * ST['rise'])) @
+             Matrix.Rotation(kk * ST['step'] + ST['phase'], 4, 'Z'))
 
 # hanging light-box signs above the two product tables, readable from both ends of the store
 for sgn, nm, price, col in ((1, "iPhone 18 Pro", "from $1,199", ORANGE), (-1, "iPhone Duo", "from $2,399", BLUE)):
@@ -1324,6 +1402,8 @@ def set_curve(idb, path, index, frames, values):
     fc = ad.action.fcurve_ensure_for_datablock(idb, path, index=index)
     n = len(frames)
     kp = fc.keyframe_points
+    if len(kp):
+        kp.clear()                                            # writing a channel again replaces it
     kp.add(n)
     co = [0.0] * (2 * n)
     co[0::2] = frames

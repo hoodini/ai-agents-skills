@@ -14,7 +14,8 @@ Two ways in, same account:
 ## Credits
 
 - Check `balance` before a run and say what the run will cost (`estimate_video_cost` with the real parameters gives the exact number).
-- He has said credits are not a constraint for quality: pick the best setting and don't make him confirm a cost. Do report what was spent and what is left at the end.
+- Name the model and the cost before the first paid job and wait for his yes, unless he named both himself. He has chosen the costliest setting on one run and the cheapest model on another, so neither is a standing rule. Report what was spent and what is left at the end.
+- A submitted job cannot be cancelled (the CLI has no cancel), and drafts finish in minutes.
 - If the balance does not cover the next submit, stop and tell him. Adding credits is his action; don't try to buy them.
 
 ## Uploads and waiting
@@ -67,7 +68,7 @@ Cost scales with the length: 3 credits a second for a draft (a 12 s draft is 36)
 - The final is the same take as its draft, so a draft he approves is what he gets. One draft can be finalized more than once.
 - Drafts of one prompt differ a lot (plain block-out-like buildings in one, rich light in the next). Run two when the first is weak, and pick.
 - Sizes: 1:1 "1080p" is 1440×1440; 4K is 2880×2880 at 1:1, 3840×2160 at 16:9, 2160×3840 at 9:16 (HEVC, about 150 MB for 30 s).
-- 4K held no extra real detail over 1080p of the same take when measured (round-trip SSIM 0.9991). He was told and still wants 4K for finals: give him 4K unless he says otherwise, and don't re-argue it.
+- 4K held no extra real detail over 1080p of the same take when measured (round-trip SSIM 0.9991). He was told on 2026-11-26 and still chose 4K for those finals. For a new final, state both costs once and let him choose.
 - `scripts/hf_seedance.sh <prompt_file> <aspect> <video_id> "<image ids>" draft` submits through the CLI with the prompt on stdin, which keeps Hebrew intact, and prints the job id. `... final <draft_job_id> [4k]` finalizes.
 
 ## MAGI-2
@@ -94,4 +95,5 @@ Add to this list after every run: date, model, what was asked, what came back.
 - **2026-11-26, MAGI-2, NYC jet.** Added a second jet in one shot: weaker on blocking than Seedance on that scene.
 - **2026-11-26, MAGI-2, Mea Shearim 1:1.** All five cuts within 0.05 s, every action kept, but two shots framed tighter than the previz and a stand visible from the first frame of its shot. The kippah came out cream and showed from the front.
 - **2026-11-27, MAGI-2, Apple Store 1:1, 7 shots.** All six cuts within 0.2 s, framing matched shot for shot, every sign letter-perfect (two hanging signs with prices, a four-line sign, "SOLD OUT", a name on a cup), likeness held. It did not do the 360° orbit: it spun the background and kept his face to the lens. It copied thin bent lamp posts literally and showed four phones on a table that had two. Speech was requested; the track was never listened to.
+- **2026-11-29, Seedance 2.5 draft (480p), Apple Store cut B 1:1, 7 shots, 8,072-character prompt.** Accepted at that length. Judged from one frame a second, not watched in motion and not listened to: it kept every unusual move of the previz, the top shot corkscrewing down over the avenue, the plan view of the store, the frame rocking with the phones, the macro on the cup, the first-person shot, the whip to the sign, the half roll and the dolly zoom, and every sign read correctly. Seedance followed camera language that MAGI-2 had flattened on cut A (the orbit).
 - **Portraits as extra image references** (clean ones, no overlays) gave a visibly steadier face than busy images.

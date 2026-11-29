@@ -12,7 +12,7 @@ The idea behind the pipeline: a video model follows a reference video far better
 There are two points where Yuval decides, and they are the only places you stop:
 
 1. **The previz** goes to him before anything is generated. It is free and takes minutes to change; a generation costs credits and up to 50 minutes.
-2. **The draft video** goes to him before the high-quality final.
+2. **Spending credits.** He confirms the model and the cost before the first paid job, and with Seedance the draft goes to him before the high-quality final.
 
 Everything else is yours to decide. State a choice in one line and carry on; don't ask.
 
@@ -26,8 +26,8 @@ Everything else is yours to decide. State a choice in one line and carry on; don
 | Shots | about one per 4 to 6 seconds (5 to 8 in a 30 s film), none under 2 s | fast montage only if he asks |
 | Written and spoken language in the video | English | he asks otherwise, or the place calls for it (Hebrew shop signs in Jerusalem) |
 | Yuval in the scene | the `LOOK_HERO` dummy; his likeness photos later, by the rules in the `yuv-design-system` skill, section 7 | never generate him from text alone |
-| Video model | Seedance 2.5: draft, then final | MAGI-2 when he names it or wants a model comparison |
-| Quality | the best the model offers | he wants the highest quality and has said credits are not a constraint; still report what was spent |
+| Video model | none assumed: say which model and what it costs, and get his go-ahead | he has used both: MAGI-2 when he wants to save credits (one take, 75 for 30 s), Seedance 2.5 when he wants a draft first (90, then 480 or 1,020 for the final) |
+| Quality | the best the chosen model offers | he has picked the costliest setting on one run and the cheapest model on another: don't assume either, state the cost and let him pick; always report what was spent |
 
 ## Step 1: plan the film
 
@@ -107,14 +107,18 @@ When he sends corrections, change the script, rebuild, re-render and send again.
 
 ## Step 5: Higgsfield
 
-Read `references/higgsfield.md` first: it has the model ids, roles, costs, the upload commands and what each model has been measured to follow. Read `references/prompt-writing.md` before writing the prompt. In short:
+Read `references/higgsfield.md` first: it has the model ids, roles, costs, the upload commands and what each model has been measured to follow. Read `references/prompt-writing.md` before writing the prompt.
+
+Before the first paid job of a run, tell him in one line which previz, which model and how many credits, and wait for his yes unless he named all three himself. Jobs cannot be cancelled and a draft finishes in minutes, so a misread request is spent before he can stop it. It has happened: an ambiguous "the last two" was read as two films where he meant one, with another model, and the wrong jobs ran. Uploads, prompts and cost estimates are free, so prepare everything first.
+
+In short:
 
 1. **Check the balance** and say what the run will cost. If it does not cover the run, stop and tell him: adding credits is his action.
 2. **Reference stills, when they help.** For a realistic look, render a few previz frames at full size, upload them, and have GPT Image 2.6 re-create each as a photorealistic film still with the previz frame as the first reference. Add his likeness photos when he is in the frame. Look at every still at full size before using it: hands, lettering, which hand holds what, his kippah.
 3. **Upload the previz video.**
 4. **Write the prompt** to `prompts/video_prompt_<slug>.txt`.
-5. **Generate a Seedance 2.5 draft**, wait for it, check it against the previz, and send it to him (decision 2). Drafts of one prompt differ a lot, so if the first is weak, run a second before showing him.
-6. **After he approves**, finalize that draft at high quality. For MAGI-2 there is no draft: it is one 30-second take.
+5. **With Seedance 2.5: generate a draft**, wait for it, check it against the previz, and send it to him (decision 2). Drafts of one prompt differ a lot, so if the first is weak, say so and offer a second.
+6. **After he approves**, finalize that draft at the resolution he chooses. **With MAGI-2** there is no draft: it is one take, so his go-ahead on the previz and the model is the only stop.
 
 ## Step 6: check the result, then deliver
 
@@ -148,6 +152,6 @@ He may ask to see the same scene "from other angles". The action is baked from t
 | `references/camera-language.md` | shot ideas and how to build each one |
 | `references/higgsfield.md` | models, costs, commands, measured behaviour |
 | `references/prompt-writing.md` | how the video prompt is built |
-| `examples/` | three full scene scripts, an alternate-cut camera script, four prompts that were used |
+| `examples/` | three full scene scripts, two camera-only scripts for other cuts of one scene (new angles; one continuous shot across two sets), four prompts that were used |
 
 When a run teaches something new about a model (what it followed, a cost, a limit), add it to `references/higgsfield.md` so the next run starts from it.

@@ -62,6 +62,17 @@ Looking straight down, the default up vector has no answer: pass one. `Vector((s
 
 For a prop held against a light (a phone raised into a skylight), put camera, prop and light on one line: `cp = prop - (light - prop) * ((prop.z - cam_z) / (light.z - prop.z))`. Take the prop's real position from `where(...)`, not from the IK target.
 
+### One shot across two locations (a hidden cut)
+
+A drone that follows a man from the sky, through a door, down a staircase and into a room, when the street and the room are two sets far apart. Worked example: `examples/cameras_apple_store_cutC.py` with the `OPEN_STAIRWELL` and `STAIR_SPEC` options of `examples/build_previz_apple_store.py`.
+
+- **Build the passage in both sets, identically.** The stairwell in the street set holds the room's own staircase, tread for tread, at the same angles. Whatever fills the frame at the join must be the same geometry in the same place.
+- **Write one camera path and one walking path**, in the first set's coordinates. In the second set they are the same paths plus a fixed offset. Two shots use them, one per set.
+- **Cut where the surroundings change anyway**: on the frame the camera drops below the room's ceiling. Compute that time from the path and snap it to a frame.
+- **Match the light at the join.** Ground that covers the passage must not shade it (give the slab its own object with `shadow=False`), and a floor seen far below should be a light box in the colour the real floor has on screen. A change in brightness reads as a cut even when the geometry matches.
+- **Let him lead.** The man goes through the door a few metres ahead of the drone, so he is in frame the whole way, and jogs the stairs: a real walking pace down a 6 m spiral takes longer than the shot can afford.
+- **Budget the time.** This opening took 11 of 30 seconds. The later shots were re-timed with one time-warp function wrapped around every character and camera function (`TW(t)` in the example), not by rewriting them.
+
 ## Things that did not work
 
 - A camera on the floor at the characters' feet looking almost straight up: bodies foreshorten into unreadable shapes and the nearest furniture fills the frame.
