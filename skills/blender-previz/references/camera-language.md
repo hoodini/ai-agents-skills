@@ -16,6 +16,7 @@ Ask of each shot: what must the viewer understand here, and what is the least ex
 - **Keep lettering inside the middle 89%** of a 1:1 frame, and let a sign that must be read fill about 80% of the width for at least 1.5 s.
 - **Motion that continues across a cut** (a fall, a push) should still be moving on the last frame: use `trap(u, a, 0.0)` so it does not ease to a stop.
 - **Look at stills.** A composition worked out on paper is wrong about half the time: something blocks the lens, the subject is tiny, the table fills the frame.
+- **Check the speed of every turn, in numbers.** Stills cannot show it. Print the camera's heading and pitch per frame around each change of view: a tilt of 45 degrees in a third of a second looked fine in stills and came back from the video model as a cut in the middle of a shot that had to be continuous. Spread a change of view over a second or more unless a whip is the point.
 
 ## The moves
 
