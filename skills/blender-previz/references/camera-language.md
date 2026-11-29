@@ -71,7 +71,18 @@ A drone that follows a man from the sky, through a door, down a staircase and in
 - **Cut where the surroundings change anyway**: on the frame the camera drops below the room's ceiling. Compute that time from the path and snap it to a frame.
 - **Match the light at the join.** Ground that covers the passage must not shade it (give the slab its own object with `shadow=False`), and a floor seen far below should be a light box in the colour the real floor has on screen. A change in brightness reads as a cut even when the geometry matches.
 - **Let him lead.** The man goes through the door a few metres ahead of the drone, so he is in frame the whole way, and jogs the stairs: a real walking pace down a 6 m spiral takes longer than the shot can afford.
-- **Budget the time.** This opening took 11 of 30 seconds. The later shots were re-timed with one time-warp function wrapped around every character and camera function (`TW(t)` in the example), not by rewriting them.
+- **Budget the time.** This shot took 15 of 30 seconds. The later shots were re-timed with one time-warp function wrapped around every character and camera function (`TW(t)` in the example), not by rewriting them.
+
+### Getting to the front of a subject without a cut
+
+In a shot he asked to be continuous, a cut to the reverse angle is a failure, however well it matches: he rejected a previz for exactly that and asked for the camera to "fly forward fast and turn 180 degrees so we see him approaching". The move, as built in the same example:
+
+- **Overtake.** From behind the subject the camera accelerates over his head (half a metre above it) and on down his path. He drops out of the bottom of the frame.
+- **Race ahead**, two or three times his speed, to where the next beat needs the camera.
+- **Turn by heading, not by target.** Sliding a look-at point from ahead to behind passes through the camera and flips the picture. Interpolate the heading angle instead, from the direction it was looking to the direction of the subject, and pick the side to turn through: it decides what the turn sweeps past (a sign that must not be read yet should be on the other side).
+- **Settle on the next composition** and carry on with that shot's own move. Add the following keys of that move to the same path so the camera arrives with the right speed.
+- **Use the blind moment.** While the subject is out of frame, between the overtake and the end of the turn, anything a cut used to hide can change: props in his hands, a jump in the blocking. Here he is empty-handed when the drone passes him and has a phone in each hand when it faces him, a second later.
+- **Keep him moving through it.** He walks the whole time, and the action of the next beat starts while he is still approaching; hand targets are written relative to where he is, not to where he will stop.
 
 ## Things that did not work
 

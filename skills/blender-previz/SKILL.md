@@ -48,6 +48,7 @@ Turn the description into beats with times, then into shots. Write the plan as t
 - Decide where the cuts must fall. A cut is needed wherever the action is not continuous: a change of place, a prop that swaps hands, a character who is suddenly somewhere else. Other cuts are a choice.
 - Decide what each shape will be colour-coded as. Three phones become a purple, an orange and a blue slab, and the prompt later says which is which.
 - For camera ideas beyond plain coverage, read `references/camera-language.md`.
+- When he asks for a continuous shot, a drone shot or a camera that "follows" someone, there are no cuts inside it, and a matching cut does not count. Every change of angle is flown: the camera overtakes, races ahead and turns round. The reference file has the recipe.
 
 ## Step 2: build it in Blender
 
