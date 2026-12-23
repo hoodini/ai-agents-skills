@@ -1,11 +1,24 @@
 # yuv-reel-covers
-Unified Instagram Reel covers for YUV.AI — giant Hebrew text BEHIND + IN FRONT of the subject,
-Neon Phoenix brand, series-colored chips, one command per cover. See SKILL.md for the formula,
-rules and full usage. Example output: assets/example-cover.png
 
-Quick start:
-  npx --yes hyperframes@latest remove-background photo.png -o assets/cutout.png
-  py gen_cover.py behind --img assets/cutout.png --back "..." --front "..." --accent-back 1 --color pink --tag "AI" --out cover1
+Reel, Shorts, thumbnail and feed covers with the headline **behind** the subject, in the YUV.AI Neon Studio look. Hebrew and English.
 
-## v3 — LIVE APP: https://hoodini.github.io/yuv-cover-studio/
-Liquid-glass UI. ONE photo upload -> in-browser AI cutout (imgly, no server, private) -> text behind/in front, stretch & slant typography, all formats (Reel/TikTok/Post/Square/YT thumb+banner/X/LinkedIn/FB) with safe-zone guides, RTL Hebrew first-class, AI prompt generator. Rebuild: py build_app.py
+| Hebrew | English | No photo |
+|---|---|---|
+| <img src="assets/example-depth-he.jpg" width="240" alt="Hebrew cover: the headline behind a macaw"> | <img src="assets/example-depth-en.jpg" width="240" alt="English cover: the headline behind a macaw"> | <img src="assets/example-type.jpg" width="240" alt="A type-only cover"> |
+
+The macaw is rendered from code in Blender, so the examples contain no stock photo.
+
+```powershell
+pip install playwright; playwright install chromium
+py gen_cover.py depth --cutout assets/demo-cutout.png --pre "One take" --main "FLY|*HIGHER*" --cut-h 42 --cut-y 17 --out cover
+```
+
+**Browser studio:** open `cover-studio.html`. Upload one photo, cut out the subject in the browser, type the headline, export any of nine formats.
+
+![The cover studio](assets/studio.jpg)
+
+- [SKILL.md](SKILL.md): how an agent uses it
+- [style-spec.md](style-spec.md): the look, measured
+- [prompts.md](prompts.md): prompts for AI scenes
+
+Fonts: Anton, Karantina and Assistant, all under the SIL Open Font License.

@@ -1,274 +1,210 @@
-# Builds cover-studio.html v3 — "YUV Cover Studio": liquid-glass UI, one-image AI cutout (in-browser),
-# text stretch/skew/behind-front, all social formats, RTL/Hebrew first-class, prompt generator.
+# Builds cover-studio.html: the cover studio in the Neon Studio look (design system v5).
+# One photo -> AI cutout in the browser -> the headline behind the subject, Hebrew first, every social format.
+# The page is one self-contained file: fonts are embedded, no logo or likeness is.
 import base64, sys
 sys.stdout.reconfigure(encoding="utf-8")
 def b64(p): return base64.b64encode(open(p, "rb").read()).decode()
 
 HTML = r'''<!doctype html><html lang="en"><head><meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>YUV Cover Studio — covers that stop the scroll</title>
+<title>YUV Cover Studio: the headline behind your subject</title>
 <meta property="og:title" content="YUV Cover Studio"/>
-<meta property="og:description" content="Poster-grade covers for Reels, TikTok, YouTube, X & LinkedIn — text behind your subject, AI cutout, RTL-first."/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Bebas+Neue&family=Archivo+Black&display=swap" rel="stylesheet">
+<meta property="og:description" content="Covers for Reels, TikTok, YouTube, X and LinkedIn: the headline behind your subject, AI cutout in the browser, Hebrew first."/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"AntonX";src:url(data:font/woff2;base64,__ANTON__) format("woff2");}
-@font-face{font-family:"RubikX";font-weight:900;src:url(data:font/woff2;base64,__RUBIK__) format("woff2");}
-:root{--pink:#FF1464;--cyan:#00E5FF;--violet:#7C3AED;--yel:#E9FF3D;--glass:rgba(255,255,255,.045);--bord:rgba(255,255,255,.09);}
+@font-face{font-family:"TitleHe";font-weight:700;src:url(data:font/woff2;base64,__KHE__) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F;}
+@font-face{font-family:"TitleHe";font-weight:700;src:url(data:font/woff2;base64,__KLA__) format("woff2");unicode-range:U+0000-0040,U+005B-0060,U+007B-00FF,U+2000-206F;}
+@font-face{font-family:"TitleHe";font-weight:700;src:url(data:font/woff2;base64,__ANTON__) format("woff2");unicode-range:U+0041-005A,U+0061-007A;size-adjust:69.8%;}
+@font-face{font-family:"LabelX";font-weight:800;src:url(data:font/woff2;base64,__AHE__) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F;}
+@font-face{font-family:"LabelX";font-weight:800;src:url(data:font/woff2;base64,__ALA__) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;}
+:root{--bg:#08080C;--panel:#14141B;--panel2:#1D1D26;--line:rgba(255,255,255,.1);--muted:#B9B9C9;--cyan:#17BCCF;--cyan2:#5DE1EE;--violet2:#7A6BFF;--neon:linear-gradient(90deg,#17BCCF,#7A6BFF);}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Inter,system-ui,sans-serif;background:#07070C;color:#EDEDF2;min-height:100vh;display:flex;overflow:hidden;}
-body::before,body::after{content:"";position:fixed;width:60vw;height:60vw;border-radius:50%;filter:blur(120px);opacity:.16;z-index:0;pointer-events:none;}
-body::before{background:var(--pink);top:-20vw;left:-15vw;}
-body::after{background:var(--cyan);bottom:-25vw;right:-15vw;}
-#side{position:relative;z-index:2;width:392px;height:100vh;overflow-y:auto;padding:20px 18px 40px;
-  background:var(--glass);backdrop-filter:blur(28px) saturate(150%);border-right:1px solid var(--bord);}
-#side::-webkit-scrollbar{width:6px}#side::-webkit-scrollbar-thumb{background:#2a2a36;border-radius:99px}
-#stage{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:26px;}
-#cv{max-height:92vh;max-width:100%;border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
-.brand img{width:42px;filter:drop-shadow(0 0 12px rgba(255,20,100,.5));}
-.brand h1{font-size:19px;font-weight:800;background:linear-gradient(95deg,#FF1464,#7C3AED 55%,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px;}
-.sub{font-size:11px;color:#8a8a98;margin:2px 0 14px;}
-.tabs{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--bord);border-radius:999px;padding:4px;margin-bottom:16px;}
-.tabs div{flex:1;text-align:center;padding:9px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.6px;color:#aab;transition:.25s;}
-.tabs div.on{background:linear-gradient(95deg,var(--pink),var(--violet) 60%,var(--cyan));color:#fff;box-shadow:0 6px 24px rgba(255,20,100,.35);}
-.card{background:var(--glass);border:1px solid var(--bord);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(20px);}
-.card h3{font-size:10.5px;letter-spacing:2.2px;color:#9fa3b8;margin-bottom:10px;display:flex;align-items:center;gap:8px;text-transform:uppercase;}
-.card h3::before{content:"";width:7px;height:7px;border-radius:99px;background:linear-gradient(95deg,var(--pink),var(--cyan));box-shadow:0 0 10px var(--pink);}
-label{display:block;font-size:10.5px;color:#9aa0b4;margin:9px 0 4px;letter-spacing:.4px;}
-input[type=text]{width:100%;padding:9px 12px;background:rgba(0,0,0,.35);border:1px solid var(--bord);color:#fff;border-radius:12px;font-size:13.5px;outline:none;transition:.2s;}
-input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12);}
-select{width:100%;padding:9px 12px;background:rgba(0,0,0,.35);border:1px solid var(--bord);color:#fff;border-radius:12px;font-size:13px;}
-input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--cyan));outline:none;}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--pink);box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer;}
-.row{display:flex;gap:10px;}.row>*{flex:1;min-width:0;}
+body{font-family:Inter,Assistant,system-ui,sans-serif;background:var(--bg);color:#fff;min-height:100vh;display:flex;overflow:hidden;}
+#side{width:400px;flex:none;height:100vh;overflow-y:auto;padding:24px 20px 40px;background:var(--bg);border-right:1px solid var(--line);}
+#side::-webkit-scrollbar{width:6px}#side::-webkit-scrollbar-thumb{background:var(--panel2);border-radius:99px}
+#stage{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(60% 50% at 85% 10%,rgba(23,188,207,.12),transparent 70%),radial-gradient(90% 60% at 50% 112%,rgba(42,34,150,.6),transparent 72%),var(--bg);}
+#cv{max-height:92vh;max-width:100%;border-radius:16px;outline:1px solid var(--line);}
+h1{font:500 30px/.96 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em;}
+.sub{font-size:13px;color:var(--muted);margin:8px 0 20px;}
+.tabs{display:flex;background:var(--panel);border-radius:999px;padding:4px;margin-bottom:16px;}
+.tabs button{flex:1;padding:10px;border:0;border-radius:999px;cursor:pointer;font:600 13px Inter,Assistant,sans-serif;color:var(--muted);background:none;}
+.tabs button.on{background:#fff;color:#0E0E14;}
+.card{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:12px;}
+.card h3{font:600 14px Inter,Assistant,sans-serif;color:var(--cyan2);margin-bottom:12px;}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;}
+input[type=text],select,textarea{width:100%;padding:11px 16px;background:var(--panel2);border:1px solid var(--line);color:#fff;border-radius:999px;font:500 14px Inter,Assistant,sans-serif;}
+textarea{height:170px;border-radius:16px;line-height:1.55;font-size:12px;margin-top:12px;}
+:focus-visible{outline:2px solid var(--cyan2);outline-offset:2px;}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:99px;background:var(--neon);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;cursor:pointer;}
+.row{display:flex;gap:12px;}.row>*{flex:1;min-width:0;}
 .fmt{display:flex;flex-wrap:wrap;gap:6px;}
-.fmt div{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--bord);font-size:10.5px;font-weight:700;cursor:pointer;color:#bbc;transition:.2s;letter-spacing:.3px;}
-.fmt div.on{background:linear-gradient(95deg,var(--pink),var(--violet));color:#fff;border-color:transparent;box-shadow:0 4px 18px rgba(255,20,100,.4);}
-.sw{display:flex;gap:8px;margin-top:2px;}
-.sw div{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.15s;}
-.sw div.on{border-color:#fff;transform:scale(1.18);box-shadow:0 0 14px currentColor;}
-.toggle{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#cdd;padding:7px 0;}
-.tg{width:40px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;cursor:pointer;transition:.25s;flex:none;}
-.tg::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s;}
-.tg.on{background:linear-gradient(95deg,var(--pink),var(--cyan));}
-.tg.on::after{left:21px;}
-.btn{width:100%;padding:13px;margin-top:10px;border:0;border-radius:999px;cursor:pointer;font-size:14px;font-weight:800;letter-spacing:.4px;color:#fff;
-  background:linear-gradient(95deg,var(--pink),var(--violet) 55%,var(--cyan));box-shadow:0 10px 32px rgba(255,20,100,.4);transition:.2s;}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,20,100,.55);}
-.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--bord);box-shadow:none;color:#dde;}
-.btn.magic{background:linear-gradient(95deg,#E9FF3D,#00E5FF);color:#07111a;}
-.up{border:1.5px dashed rgba(255,255,255,.22);border-radius:16px;padding:16px;text-align:center;font-size:12px;color:#9aa;cursor:pointer;transition:.2s;}
-.up:hover{border-color:var(--cyan);color:#fff;background:rgba(0,229,255,.05);}
-.up b{color:#fff;}
-#status{font-size:11px;color:var(--yel);min-height:15px;margin-top:6px;text-align:center;}
-textarea{width:100%;height:150px;padding:10px;background:rgba(0,0,0,.35);border:1px solid var(--bord);color:#dde;border-radius:12px;font-size:11px;line-height:1.55;}
-small{color:#778;font-size:10px;display:block;margin-top:4px;line-height:1.5;}
+.fmt button{padding:8px 13px;border-radius:999px;background:var(--panel2);border:1px solid transparent;font:600 12px Inter,sans-serif;cursor:pointer;color:var(--muted);}
+.fmt button.on{color:#fff;border-color:var(--cyan2);}
+.toggle{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#fff;padding:8px 0;}
+.tg{width:42px;height:24px;border:0;border-radius:99px;background:#3A3A48;position:relative;cursor:pointer;transition:background .2s;flex:none;}
+.tg::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;}
+.tg.on{background:var(--cyan);}.tg.on::after{left:21px;}
+.btn{width:100%;padding:14px;margin-top:10px;border:0;border-radius:999px;cursor:pointer;font:600 14px Inter,Assistant,sans-serif;color:#fff;background:var(--panel2);}
+.btn:hover{background:#2A2A36;}.btn:disabled{opacity:.45;cursor:default;}
+.btn.main{background:#fff;color:#0E0E14;}.btn.main:hover{background:#F3F3F7;}
+.up{width:100%;border:1.5px dashed rgba(255,255,255,.25);border-radius:16px;padding:20px;text-align:center;font:500 13px Inter,Assistant,sans-serif;color:var(--muted);cursor:pointer;background:none;}
+.up:hover{border-color:var(--cyan2);color:#fff;}.up b{color:#fff;display:block;margin-bottom:4px;}
+#status{font-size:12px;color:var(--cyan2);min-height:16px;margin-top:8px;text-align:center;}
+small{color:var(--muted);font-size:12px;display:block;margin-top:8px;line-height:1.5;}small button{all:unset;cursor:pointer;color:var(--cyan2);text-decoration:underline;}
 .hide{display:none!important;}
+@media(max-width:820px){body{flex-direction:column;overflow:auto;}#side{width:100%;height:auto;border-right:0;order:2;}#stage{padding:16px;order:1;}#cv{max-height:62vh;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style></head><body>
 <div id="side">
-  <div class="brand"><img src="data:image/png;base64,__LOGO__"/><div><h1>YUV COVER STUDIO</h1><div class="sub">poster-grade covers · text behind you · RTL first</div></div></div>
-  <div class="tabs"><div id="tabS" class="on" onclick="tab('S')">STUDIO</div><div id="tabP" onclick="tab('P')">AI PROMPTS</div></div>
-
+  <h1>YUV Cover Studio</h1><div class="sub">The headline goes behind your subject. Hebrew first.</div>
+  <div class="tabs"><button id="tabS" class="on" onclick="tab('S')">Studio</button><button id="tabP" onclick="tab('P')">AI prompts</button></div>
   <div id="paneS">
     <div class="card"><h3>Format</h3><div class="fmt" id="fmt"></div></div>
-
     <div class="card"><h3>Your image</h3>
-      <div class="up" onclick="document.getElementById('file').click()"><b>Upload one photo</b><br>we'll handle the layers &amp; masking</div>
+      <button class="up" onclick="$('file').click()"><b>Upload one photo</b>It stays in your browser</button>
       <input type="file" id="file" accept="image/*" class="hide" onchange="onPhoto(this)">
-      <button class="btn magic" id="magicBtn" onclick="magic()" disabled>✂ Magic Cutout (AI, in-browser)</button>
-      <div id="status"></div>
-      <div class="toggle">Photo as background <div class="tg on" id="tgBG" onclick="tog(this);draw()"></div></div>
-      <div class="row"><div><label>Subject size</label><input type="range" id="cutH" min="25" max="100" value="58" oninput="draw()"></div>
-      <div><label>Subject ⟷</label><input type="range" id="cutX" min="-40" max="40" value="0" oninput="draw()"></div></div>
-      <label>Backdrop (when photo bg is off)</label>
-      <select id="bgsel" onchange="draw()"><option value="sky">Vivid Sky</option><option value="sunset">Sunset</option><option value="ink">Rich Black</option><option value="cinema">Cinema duotone (pink/cyan)</option></select>
-      <small>Advanced: <a href="#" style="color:#7cf" onclick="document.getElementById('cutfile').click();return false">upload a ready cutout PNG</a></small>
-      <input type="file" id="cutfile" accept="image/png" class="hide" onchange="loadCut(this)">
+      <button class="btn" id="magicBtn" onclick="magic()" disabled>Cut out the subject</button>
+      <div id="status" role="status"></div>
+      <div class="toggle">Photo as background <button class="tg on" id="tgBG" role="switch" aria-checked="true" aria-label="Photo as background" onclick="tog(this);draw()"></button></div>
+      <div class="row"><div><label for="cutH">Subject size</label><input type="range" id="cutH" min="20" max="100" value="56" oninput="draw()"></div><div><label for="cutX">Left / right</label><input type="range" id="cutX" min="-40" max="40" value="0" oninput="draw()"></div><div><label for="cutY">Lift</label><input type="range" id="cutY" min="0" max="60" value="0" oninput="draw()"></div></div>
+      <label for="bgsel">Light on the stage</label>
+      <select id="bgsel" onchange="draw()"><option value="both">Cyan and violet</option><option value="cyan">Cyan from the right</option><option value="violet">Violet from the left</option></select>
+      <small>Already have a cutout? <button onclick="$('cutfile').click()">Upload a transparent PNG</button></small>
+      <input type="file" id="cutfile" accept="image/png,image/webp" class="hide" onchange="loadCut(this)">
     </div>
-
     <div class="card"><h3>Headline</h3>
-      <input type="text" id="l1" value="STEAL MY" oninput="draw()" placeholder="Line 1 — English or עברית">
-      <div class="row" style="margin-top:8px"><div class="sw" id="sw1"></div>
-        <div class="toggle" style="flex:none;gap:8px">behind <div class="tg on" id="bh1" onclick="tog(this);draw()"></div></div></div>
-      <input type="text" id="l2" value="PROMPTS" oninput="draw()" placeholder="Line 2" style="margin-top:10px">
-      <div class="row" style="margin-top:8px"><div class="sw" id="sw2"></div>
-        <div class="toggle" style="flex:none;gap:8px">behind <div class="tg on" id="bh2" onclick="tog(this);draw()"></div></div></div>
-      <div class="row"><div><label>Size</label><input type="range" id="hs" min="40" max="130" value="100" oninput="draw()"></div>
-      <div><label>Stretch ↕ (taller letters)</label><input type="range" id="stretch" min="100" max="230" value="138" oninput="draw()"></div></div>
-      <div class="row"><div><label>Slant</label><input type="range" id="skew" min="-14" max="6" value="-8" oninput="draw()"></div>
-      <div><label>Font</label><select id="fontsel" onchange="draw()"><option value="auto">Auto (Anton/Rubik)</option><option value="Bebas Neue">Bebas Neue</option><option value="Archivo Black">Archivo Black</option></select></div></div>
-      <div class="row"><div><label>Line 1 ↕</label><input type="range" id="y1" min="8" max="60" value="23" oninput="draw()"></div>
-      <div><label>Line 2 ↕</label><input type="range" id="y2" min="30" max="85" value="52" oninput="draw()"></div></div>
-      <label>Punch word (always in front)</label><input type="text" id="lf" value="" oninput="draw()" placeholder="e.g. עכשיו / NOW">
-      <div class="row"><div><label>Punch ↕</label><input type="range" id="yf" min="40" max="92" value="67" oninput="draw()"></div>
-      <div><label>Punch size</label><input type="range" id="sf" min="40" max="200" value="120" oninput="draw()"></div></div>
+      <label for="pre">Setup line (small)</label><input type="text" id="pre" value="לראות את" oninput="draw()" dir="auto">
+      <label for="l1">Line 1. Put *stars* around the one gradient word</label><input type="text" id="l1" value="*העולם*" oninput="draw()" dir="auto">
+      <label for="l2">Line 2</label><input type="text" id="l2" value="מלמעלה" oninput="draw()" dir="auto">
+      <div class="toggle">Behind the subject <button class="tg on" id="bh" role="switch" aria-checked="true" aria-label="Behind the subject" onclick="tog(this);draw()"></button></div>
+      <div class="row"><div><label for="hs">Size</label><input type="range" id="hs" min="40" max="100" value="100" oninput="draw()"></div><div><label for="stretch">Taller letters</label><input type="range" id="stretch" min="100" max="160" value="100" oninput="draw()"></div><div><label for="y1">Up / down</label><input type="range" id="y1" min="4" max="75" value="20" oninput="draw()"></div></div>
+      <label for="lf">Punch line in front</label><input type="text" id="lf" value="" oninput="draw()" dir="auto" placeholder="1-2 words, or empty">
+      <div class="row"><div><label for="yf">Punch up / down</label><input type="range" id="yf" min="40" max="92" value="68" oninput="draw()"></div><div><label for="sf">Punch size</label><input type="range" id="sf" min="40" max="160" value="95" oninput="draw()"></div></div>
     </div>
-
-    <div class="card"><h3>Poster extras</h3>
-      <div class="toggle">Ticker strips (ALL DAY ✦ …) <div class="tg on" id="tgTick" onclick="tog(this);draw()"></div></div>
-      <input type="text" id="ticker" value="ALL DAY,EVERY PLAY,NO LIMITS" oninput="draw()">
-      <div class="toggle">Power stack + icons <div class="tg on" id="tgStack" onclick="tog(this);draw()"></div></div>
-      <input type="text" id="stack" value="FOCUS,ENERGY,DISCIPLINE,VICTORY" oninput="draw()">
-      <div class="toggle">Brand chip + phoenix + handle <div class="tg on" id="tgBrand" onclick="tog(this);draw()"></div></div>
-      <div class="row"><div><input type="text" id="tag" value="AI PROMPTS" oninput="draw()"></div>
-      <div><input type="text" id="handle" value="@yuval_770 · YUV.AI" oninput="draw()"></div></div>
-      <div class="toggle">Safe-zone guide <div class="tg" id="tgGuide" onclick="tog(this);draw()"></div></div>
+    <div class="card"><h3>Signature</h3>
+      <div class="toggle">Show series tag and signature <button class="tg on" id="tgBrand" role="switch" aria-checked="true" aria-label="Show series tag and signature" onclick="tog(this);draw()"></button></div>
+      <div class="row"><div><label for="tag">Series tag</label><input type="text" id="tag" value="BLENDER" oninput="draw()" dir="auto"></div><div><label for="handle">Signature</label><input type="text" id="handle" value="YUV.AI" oninput="draw()"></div></div>
+      <small><button onclick="$('logofile').click()">Add your logo</button></small>
+      <input type="file" id="logofile" accept="image/*" class="hide" onchange="loadLogo(this)">
+      <div class="toggle">Show the grid-safe area <button class="tg" id="tgGuide" role="switch" aria-checked="false" aria-label="Show the grid-safe area" onclick="tog(this);draw()"></button></div>
     </div>
-
-    <button class="btn" onclick="exportPNG()">⬇ Export PNG</button>
-    <button class="btn ghost" onclick="demo()">✨ Load demo</button>
+    <button class="btn main" onclick="exportPNG()">Export PNG</button>
+    <button class="btn" onclick="demo()">Load the demo</button>
   </div>
-
   <div id="paneP" class="hide">
-    <div class="card"><h3>Prompt generator</h3>
-      <label>Engine</label><select id="eng"><option>Midjourney v7</option><option>Flux / Leonardo</option><option>Nano Banana 2 (best text)</option></select>
-      <label>Series</label><select id="pSeries"><option>HYPE</option><option>CINEMA</option></select>
-      <label>Subject</label><input type="text" id="pSub" value="a charismatic Israeli tech creator, short dark hair, black t-shirt with a colorful phoenix print">
-      <label>Action</label><input type="text" id="pAct" value="leaping mid-air reaching toward the camera">
-      <label>Environment</label><input type="text" id="pEnv" value="outdoor rooftop against a vivid blue sky with palm trees">
-      <label>Depth prop (crosses the frame, blurred)</label><input type="text" id="pProp" value="a glowing smartphone flying huge in the blurred foreground">
-      <div class="row"><div><label>Word 1</label><input type="text" id="pW1" value="STEAL MY"></div>
-      <div><label>Word 2</label><input type="text" id="pW2" value="PROMPTS"></div></div>
-      <label>Ticker</label><input type="text" id="pTick" value="ALL DAY,EVERY PLAY,NO LIMITS">
-      <button class="btn" onclick="genPrompt()">Generate</button>
-      <textarea id="pOut"></textarea>
-      <button class="btn ghost" onclick="navigator.clipboard.writeText(document.getElementById('pOut').value)">Copy</button>
-      <small>Pro flow: generate the scene WITHOUT text → upload here → Magic Cutout → type the headline (Hebrew works perfectly). AI photo drama + pixel-perfect type.</small>
+    <div class="card"><h3>Scene prompt</h3>
+      <label for="eng">Engine</label><select id="eng"><option>GPT Image</option><option>Nano Banana</option><option>Midjourney</option><option>Flux</option></select>
+      <label for="pSeries">Shot</label><select id="pSeries"><option value="hero">Hero, low angle</option><option value="portrait">Portrait, side light</option></select>
+      <label for="pSub">Subject</label><input type="text" id="pSub" value="a blue-and-gold macaw">
+      <label for="pAct">Action</label><input type="text" id="pAct" value="banking hard towards the camera, wings wide open">
+      <label for="pEnv">Place</label><input type="text" id="pEnv" value="a dark film studio with light haze">
+      <label for="pProp">Something crossing the frame, blurred</label><input type="text" id="pProp" value="a few loose feathers">
+      <button class="btn main" onclick="genPrompt()">Write the prompt</button>
+      <textarea id="pOut" aria-label="Prompt"></textarea>
+      <button class="btn" onclick="navigator.clipboard.writeText($('pOut').value)">Copy</button>
+      <small>The scene is generated without any text. Upload it here, cut out the subject and type the headline, so the letters are always exact, in Hebrew too. For a real person, attach their own photos.</small>
     </div>
   </div>
 </div>
-<div id="stage"><canvas id="cv"></canvas></div>
+<div id="stage"><canvas id="cv" role="img" aria-label="Cover preview"></canvas></div>
 
 <script>
-const ACC={yellow:"#E9FF3D",white:"#FFFFFF",pink:"#FF1464",cyan:"#00E5FF"};
-const FMTS=[["REEL / TIKTOK",1080,1920,"reel"],["POST 4:5",1080,1350,""],["SQUARE",1080,1080,""],["YT THUMB",1280,720,""],["YT BANNER",2560,1440,"yt"],["X HEADER",1500,500,""],["LINKEDIN",1584,396,""],["FB COVER",820,312,""]];
-const BGS={sky:["#1557C9","#2E8BE8","#8FD2FF"],sunset:["#2A1860","#B43A8E","#FF8A5C"],ink:["#181826","#0A0A0F","#0A0A0F"],cinema:["#181826","#0A0A0F","#0A0A0F"]};
+const FMTS=[["Reel / TikTok",1080,1920,"reel"],["Post 4:5",1080,1350,""],["Square",1080,1080,""],["YouTube",1280,720,""],["Link card",1200,630,""],["YT banner",2560,1440,"yt"],["X header",1500,500,""],["LinkedIn",1584,396,""],["Facebook",820,312,""]];
 const cv=document.getElementById("cv"),X=cv.getContext("2d");
-const S={bg:null,bgBlob:null,cut:null,fi:0,c1:"yellow",c2:"yellow"};
-const logo=new Image();logo.src="data:image/png;base64,__LOGO__";logo.onload=()=>draw();
+const S={bg:null,bgBlob:null,cut:null,logo:null,fi:0};
 const $=id=>document.getElementById(id);
 const heb=t=>/[֐-׿]/.test(t);
 const on=el=>el.classList.contains("on");
-function tog(el){el.classList.toggle("on");}
+function tog(el){el.setAttribute("aria-checked",el.classList.toggle("on"));}
 function tab(t){$("paneS").classList.toggle("hide",t!="S");$("paneP").classList.toggle("hide",t!="P");$("tabS").classList.toggle("on",t=="S");$("tabP").classList.toggle("on",t=="P");}
 // format pills
-const fmtBox=$("fmt");FMTS.forEach((f,i)=>{const d=document.createElement("div");d.textContent=f[0];if(i==0)d.classList.add("on");
+const fmtBox=$("fmt");FMTS.forEach((f,i)=>{const d=document.createElement("button");d.textContent=f[0];if(i==0)d.classList.add("on");
  d.onclick=()=>{S.fi=i;[...fmtBox.children].forEach(c=>c.classList.remove("on"));d.classList.add("on");setSize();draw();};fmtBox.appendChild(d);});
 function setSize(){const f=FMTS[S.fi];cv.width=f[1];cv.height=f[2];}
-// color swatches
-function swatches(boxId,key){const b=$(boxId);Object.entries(ACC).forEach(([k,v],i)=>{const d=document.createElement("div");d.style.background=v;d.style.color=v;
- if((key=="c1"&&k=="yellow")||(key=="c2"&&k=="yellow"))d.classList.add("on");
- d.onclick=()=>{S[key]=k;[...b.children].forEach(c=>c.classList.remove("on"));d.classList.add("on");draw();};b.appendChild(d);});}
-swatches("sw1","c1");swatches("sw2","c2");
 function onPhoto(inp){const f=inp.files[0];if(!f)return;S.bgBlob=f;const img=new Image();
- img.onload=()=>{S.bg=img;S.cut=null;$("magicBtn").disabled=false;$("status").textContent="Photo loaded — hit Magic Cutout ✂";draw();};
+ img.onload=()=>{S.bg=img;S.cut=null;$("magicBtn").disabled=false;$("status").textContent="Photo loaded. Now cut out the subject.";draw();};
  img.src=URL.createObjectURL(f);}
 function loadCut(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{S.cut=img;draw();};img.src=URL.createObjectURL(f);}
+function loadLogo(inp){const f=inp.files[0];if(!f)return;const img=new Image();img.onload=()=>{S.logo=img;draw();};img.src=URL.createObjectURL(f);}
 async function magic(){
  if(!S.bgBlob)return;$("magicBtn").disabled=true;
  try{
-  $("status").textContent="Loading AI model… first time ≈30-60s";
+  $("status").textContent="Loading the AI model. The first time takes up to a minute.";
   const mod=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");
-  const out=await mod.removeBackground(S.bgBlob,{progress:(k,c,t)=>{$("status").textContent="AI cutout: "+Math.round(c/Math.max(t,1)*100)+"%";}});
-  const img=new Image();img.onload=()=>{S.cut=img;$("status").textContent="Cutout ready ✓ — your text now lives behind you";draw();};
+  const out=await mod.removeBackground(S.bgBlob,{progress:(k,c,t)=>{$("status").textContent="Cutting out: "+Math.round(c/Math.max(t,1)*100)+"%";}});
+  const img=new Image();img.onload=()=>{S.cut=img;$("status").textContent="Done. The headline is behind the subject.";draw();};
   img.src=URL.createObjectURL(out);
- }catch(e){$("status").textContent="AI cutout failed ("+e.message+") — use Advanced upload";console.error(e);}
+ }catch(e){$("status").textContent="The cutout failed ("+e.message+"). Upload a transparent PNG instead.";console.error(e);}
  $("magicBtn").disabled=false;}
 function demo(){S.bg=null;S.cut=null;S.bgBlob=null;const img=new Image();
- img.onload=()=>{S.cut=img;draw();};img.onerror=()=>draw();img.src="assets/yuval-cutout.png";draw();}
+ $("cutH").value=42;$("cutY").value=21;$("cutX").value=0;img.onload=()=>{S.cut=img;draw();};img.src="data:image/webp;base64,__DEMO__";}
 function coverFit(img,W,H){const r=Math.max(W/img.width,H/img.height);return[(W-img.width*r)/2,(H-img.height*r)/2,img.width*r,img.height*r];}
-function star4(c,x,y,r){c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r*.3,y-r*.3);c.lineTo(x+r,y);c.lineTo(x+r*.3,y+r*.3);c.lineTo(x,y+r);c.lineTo(x-r*.3,y+r*.3);c.lineTo(x-r,y);c.lineTo(x-r*.3,y-r*.3);c.closePath();c.fill();}
-function famFor(t){const f=$("fontsel").value;if(f!="auto")return[`"${f}"`,400];return heb(t)?["RubikX",900]:["AntonX",400];}
-function bigLine(c,t,yPct,color,behind){if(!t)return;const W=cv.width,H=cv.height;
- const[fam,wt]=famFor(t);const st=parseInt($("stretch").value)/100;const sk=parseInt($("skew").value);
- let s=Math.round(H*0.22*parseInt($("hs").value)/100/st*1.6);
- c.font=wt+" "+s+"px "+fam;const up=t.toUpperCase();
- while(c.measureText(up).width>W-Math.round(W*.07)&&s>24){s-=4;c.font=wt+" "+s+"px "+fam;}
- c.save();c.translate(W/2,H*yPct/100);c.scale(1,st);c.transform(1,0,Math.tan(sk*Math.PI/180),1,0,0);
- c.fillStyle=color;c.textAlign="center";c.textBaseline="top";
- c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=Math.round(H*.02);c.shadowOffsetY=Math.round(H*.005);
- if(heb(t))c.direction="rtl";c.fillText(up,0,0);c.restore();c.direction="ltr";}
-function ticker(c,y,color){const W=cv.width;const ws=$("ticker").value.split(",").map(w=>w.trim()).filter(Boolean);if(!ws.length)return;
- const fs=Math.max(14,Math.round(W*0.025));c.font="800 "+fs+"px Inter, Arial";c.fillStyle=color;c.textBaseline="middle";
- let seq=[];for(let r=0;r<8;r++)ws.forEach(w=>seq.push(w));
- let tot=0;seq.forEach(w=>tot+=c.measureText(w.toUpperCase()).width+fs*2);
- let x=W/2-tot/2;c.save();c.beginPath();c.rect(0,y-fs,W,fs*2);c.clip();c.textAlign="left";
- seq.forEach(w=>{c.fillText(w.toUpperCase(),x,y);x+=c.measureText(w.toUpperCase()).width+fs*.6;star4(c,x+fs*.35,y,fs*.33);x+=fs*1.4;});c.restore();}
+// ---- type: every line fills the column; one *word* gets the gradient
+const parts=t=>t.split(/(\*[^*]+\*)/).filter(Boolean).map(p=>/^\*.+\*$/.test(p)?[p.slice(1,-1),1]:[p,0]);
+const plain=t=>t.replace(/\*/g,"");
+function font(t,s){return heb(t)?"700 "+s+"px TitleHe":"400 "+s+"px AntonX";}
+const up=t=>t.toUpperCase();
+function ink(c,t){const m=c.measureText(t);return m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;}
+// draws one line with its top at y, returns the height it used
+function line(c,raw,y,max,colW,gradOK){const t=plain(raw);if(!t.trim())return 0;const W=cv.width,st=+$("stretch").value/100,he=heb(t);
+ let s=max;c.font=font(t,s);const w=c.measureText(up(t)).width;if(w>colW)s=Math.floor(s*colW/w);c.font=font(t,s);
+ c.save();c.textBaseline="alphabetic";c.textAlign="left";c.direction=he?"rtl":"ltr";
+ const h=ink(c,up(t)),m=c.measureText(up(t)),asc=m.actualBoundingBoxAscent;const tot=m.width;
+ c.translate(W/2,y+asc*st);c.scale(1,st);let x=he?tot/2:-tot/2;c.textAlign=he?"right":"left";
+ for(const[p,g]of parts(raw)){const pw=c.measureText(up(p)).width;const l=he?x-pw:x;
+  if(g&&gradOK){const G=c.createLinearGradient(l,0,l+pw,0);G.addColorStop(0,"#17BCCF");G.addColorStop(1,"#7A6BFF");c.fillStyle=G;}else c.fillStyle="#fff";
+  c.fillText(up(p),x,0);x+=he?-pw:pw;}
+ c.restore();return h*st;}
+function title(c){const W=cv.width,H=cv.height,tall=H>=W,u=Math.min(W,H)/1080,k=+$("hs").value/100;let y=H*$("y1").value/100;
+ const pre=$("pre").value,both=[$("l1").value,$("l2").value];
+ if(pre.trim())y+=line(c,pre,y,(heb(pre)?118:74)*u*(tall?1:.85),W*.9,false)+34*u;
+ const max=H*(tall?.27:.46)*k*(both.every(v=>v.trim())&&!tall?.62:1);let used=0;
+ for(const t of both){const star=/\*[^*]+\*/.test(t);const h=line(c,t,y,max,W*.9*k,!used);if(star)used=1;if(h)y+=h+38*u;}}
+function glow(x,y,r,col,al,sx=1){const W=cv.width,H=cv.height;X.save();X.translate(W*x,H*y);X.scale(sx,1);const g=X.createRadialGradient(0,0,0,0,0,H*r);g.addColorStop(0,`rgba(${col},${al})`);g.addColorStop(1,`rgba(${col},0)`);X.fillStyle=g;X.fillRect(-W*3,-H*3,W*6,H*6);X.restore();}
 function draw(){
- const W=cv.width,H=cv.height;const cine=$("bgsel").value=="cinema";const usePhotoBG=on($("tgBG"))&&S.bg;
- X.clearRect(0,0,W,H);X.direction="ltr";
- // BG
- if(usePhotoBG){X.save();if(cine){X.filter="saturate(.8) contrast(1.1) brightness(.5) blur("+Math.round(W*.022)+"px)";const[x,y,w,h]=coverFit(S.bg,W,H);X.drawImage(S.bg,x-w*.09,y-h*.09,w*1.18,h*1.18);}
-  else{const[x,y,w,h]=coverFit(S.bg,W,H);X.drawImage(S.bg,x,y,w,h);}X.restore();}
- else{const g=X.createLinearGradient(0,0,0,H);const cs=BGS[$("bgsel").value];g.addColorStop(0,cs[0]);g.addColorStop(.45,cs[1]);g.addColorStop(1,cs[2]);X.fillStyle=g;X.fillRect(0,0,W,H);}
- if(cine){X.save();X.globalCompositeOperation="screen";
-  let g1=X.createRadialGradient(W*.08,H*.2,0,W*.08,H*.2,H*.55);g1.addColorStop(0,"rgba(255,20,100,.55)");g1.addColorStop(1,"rgba(255,20,100,0)");X.fillStyle=g1;X.fillRect(0,0,W,H);
-  let g2=X.createRadialGradient(W*.95,H*.45,0,W*.95,H*.45,H*.55);g2.addColorStop(0,"rgba(0,229,255,.5)");g2.addColorStop(1,"rgba(0,229,255,0)");X.fillStyle=g2;X.fillRect(0,0,W,H);X.restore();
-  X.fillStyle="rgba(0,0,0,.3)";X.fillRect(0,H*.72,W,H*.28);}
- // BEHIND text
- if(on($("tgTick"))&&!cine)ticker(X,H*parseInt($("y2").value)/100-H*.03,"rgba(255,255,255,.95)");
- if(on($("bh1")))bigLine(X,$("l1").value,parseInt($("y1").value),ACC[S.c1],true);
- if(on($("bh2")))bigLine(X,$("l2").value,parseInt($("y2").value),ACC[S.c2],true);
- // SUBJECT
- if(S.cut){const hgt=H*parseInt($("cutH").value)/100;const w=S.cut.width*(hgt/S.cut.height);
-  X.save();X.shadowColor="rgba(0,0,0,.6)";X.shadowBlur=Math.round(H*.025);X.shadowOffsetY=Math.round(H*.012);
-  X.drawImage(S.cut,W/2-w/2+W*parseInt($("cutX").value)/100,H-hgt,w,hgt);X.restore();}
- // FRONT text
- if(!on($("bh1")))bigLine(X,$("l1").value,parseInt($("y1").value),ACC[S.c1],false);
- if(!on($("bh2")))bigLine(X,$("l2").value,parseInt($("y2").value),ACC[S.c2],false);
- const lf=$("lf").value;
- if(lf){const[fam,wt]=famFor(lf);const sk=parseInt($("skew").value);let s=Math.round(H*parseInt($("sf").value)/1000);s=Math.max(24,s);
-  X.save();X.translate(W/2,H*parseInt($("yf").value)/100);X.transform(1,0,Math.tan(sk*Math.PI/180),1,0,0);
-  X.font=wt+" "+s+"px "+fam;X.fillStyle=S.c1=="white"?ACC.pink:"#FFFFFF";X.textAlign="center";X.textBaseline="top";
-  X.shadowColor="rgba(0,0,0,.8)";X.shadowBlur=Math.round(H*.02);if(heb(lf))X.direction="rtl";X.fillText(lf.toUpperCase(),0,0);X.restore();X.direction="ltr";}
- // chrome
- if(on($("tgTick")))ticker(X,Math.max(H*.155,40),"rgba(255,255,255,.92)");
- if(on($("tgStack"))&&$("stack").value.trim()){const acc=cine?"#FFFFFF":ACC[S.c1];const fs=Math.round(H*.021+10);
-  X.font="400 "+fs+"px AntonX";X.textAlign="right";X.fillStyle=acc;X.textBaseline="top";
-  const words=$("stack").value.split(",").map(w=>w.trim());const baseY=H*.76 - words.length*fs*1.28;
-  words.forEach((w,i)=>X.fillText(w.toUpperCase(),W-Math.round(W*.06),baseY+i*fs*1.28));
-  const iy=H*.76+fs*.4,ir=fs*.42;X.strokeStyle=acc;X.lineWidth=2;X.fillStyle=acc;
-  star4(X,W-Math.round(W*.06)-ir*5.4,iy,ir);
-  X.beginPath();X.arc(W-Math.round(W*.06)-ir*3.2,iy,ir,0,7);X.stroke();X.beginPath();X.ellipse(W-Math.round(W*.06)-ir*3.2,iy,ir*.45,ir,0,0,7);X.stroke();
-  X.beginPath();X.arc(W-Math.round(W*.06)-ir,iy,ir,0,7);X.stroke();X.beginPath();X.arc(W-Math.round(W*.06)-ir,iy,ir*.5,0,7);X.stroke();X.beginPath();X.arc(W-Math.round(W*.06)-ir,iy,ir*.16,0,7);X.fill();}
- if(on($("tgBrand"))){const fs=Math.round(H*.014+8);X.font="700 "+fs+"px 'Courier New',monospace";
-  const tg=$("tag").value.toUpperCase();const tw=X.measureText(tg).width;const cy=Math.max(H*.19,76);
-  X.fillStyle="rgba(8,8,12,.35)";X.strokeStyle="rgba(255,255,255,.9)";X.lineWidth=2;
-  rr(X,Math.round(W*.06),cy,tw+fs*1.6,fs*1.9,fs);X.fill();X.stroke();
-  X.fillStyle="#fff";X.textAlign="left";X.textBaseline="middle";X.fillText(tg,Math.round(W*.06)+fs*.8,cy+fs*.95);
-  const lw=Math.round(H*.05+26);if(logo.complete)X.drawImage(logo,W-Math.round(W*.06)-lw,cy-fs*.3,lw,lw);
-  X.font="600 "+Math.round(fs*.95)+"px 'Courier New',monospace";X.fillStyle="rgba(255,255,255,.85)";X.textAlign="center";
-  X.shadowColor="rgba(0,0,0,.8)";X.shadowBlur=10;X.fillText($("handle").value,W/2,H-Math.max(H*.045,22));X.shadowBlur=0;}
- // vignette + guide
- const v=X.createRadialGradient(W/2,H*.45,H*.3,W/2,H*.45,H*.78);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.36)");X.fillStyle=v;X.fillRect(0,0,W,H);
- if(on($("tgGuide"))){X.strokeStyle="rgba(255,255,255,.55)";X.setLineDash([14,10]);
-  const g=FMTS[S.fi][3];
-  if(g=="reel")X.strokeRect(0,(H-1350*H/1920)/2,W,1350*H/1920);
-  if(g=="yt")X.strokeRect((W-1546)/2,(H-423)/2,1546,423);
-  X.setLineDash([]);}
+ const W=cv.width,H=cv.height,tall=H>=W,u=Math.min(W,H)/1080,L=$("bgsel").value,photo=on($("tgBG"))&&S.bg;
+ X.globalAlpha=1;X.fillStyle="#08080C";X.fillRect(0,0,W,H);
+ if(photo){const[x,y,w,h]=coverFit(S.bg,W,H);X.drawImage(S.bg,x,y,w,h);
+  const g=X.createLinearGradient(0,H,0,0);g.addColorStop(0,"rgba(30,24,112,.92)");g.addColorStop(.26,"rgba(16,14,56,.8)");g.addColorStop(.48,"rgba(8,8,12,.5)");g.addColorStop(.7,"rgba(8,8,12,.12)");g.addColorStop(1,"rgba(8,8,12,.3)");X.fillStyle=g;X.fillRect(0,0,W,H);
+  if(S.cut&&on($("bh"))){X.fillStyle="rgba(8,8,12,.38)";X.fillRect(0,0,W,H);}}
+ else{const sx=W/H*1.1;if(L!="violet")glow(.84,.2,.42,"23,188,207",.24,Math.max(.7,sx));if(L!="cyan")glow(.1,.4,.4,"122,107,255",.28,Math.max(.7,sx));glow(.5,1.08,.62,"42,34,150",.85,Math.max(1,sx*1.3));}
+ if(on($("bh")))title(X);
+ if(S.cut){const hh=H*$("cutH").value/100,w=S.cut.width*hh/S.cut.height,lift=H*$("cutY").value/100;
+  X.drawImage(S.cut,W/2-w/2+W*$("cutX").value/100,H-hh-lift,w,hh);
+  if(!lift){const g=X.createLinearGradient(0,H,0,H*.76);g.addColorStop(0,"rgba(33,27,120,.95)");g.addColorStop(.5,"rgba(33,27,120,.5)");g.addColorStop(1,"rgba(33,27,120,0)");X.fillStyle=g;X.fillRect(0,0,W,H);}}
+ if(!on($("bh")))title(X);
+ const lf=$("lf").value;if(lf.trim())line(X,plain(lf),H*$("yf").value/100,(heb(lf)?200:130)*u*$("sf").value/100,W*.9,false);
+ if(on($("tgBrand"))){const reel=FMTS[S.fi][3]=="reel",top=reel?285/1920*H+12*u:H*.055,bot=H-(reel?285/1920*H+18*u:H*.05);
+  const tg=$("tag").value.trim();X.direction=heb(tg)?"rtl":"ltr";X.textBaseline="middle";
+  if(tg){const fs=30*u;X.font="800 "+fs+"px LabelX";const tw=X.measureText(tg).width;X.fillStyle="rgba(20,20,27,.72)";X.strokeStyle="rgba(255,255,255,.18)";X.lineWidth=1.5;rr(X,W*.06,top,tw+fs*1.6,fs*1.95,fs*.97);X.fill();X.stroke();X.fillStyle="#fff";X.textAlign="center";X.fillText(tg,W*.06+(tw+fs*1.6)/2,top+fs);}
+  const sg=$("handle").value.trim(),fs=32*u;X.direction="ltr";X.font="800 "+fs+"px LabelX";X.letterSpacing=(fs*.2)+"px";
+  const sw=sg?X.measureText(sg).width-fs*.2:0,lh=64*u,lw=S.logo?S.logo.width*lh/S.logo.height:0,gap=S.logo&&sg?14*u:0;let x=W/2-(sw+lw+gap)/2;
+  if(S.logo){X.drawImage(S.logo,x,bot-fs/2-lh/2,lw,lh);x+=lw+gap;}
+  X.textAlign="left";X.fillStyle="#fff";if(sg)X.fillText(sg,x,bot-fs/2);X.letterSpacing="0px";}
+ if(on($("tgGuide"))){X.strokeStyle="#5DE1EE";X.lineWidth=2;X.setLineDash([14,10]);const g=FMTS[S.fi][3];
+  if(g=="reel")X.strokeRect(1,(H-1350*H/1920)/2,W-2,1350*H/1920);if(g=="yt")X.strokeRect((W-1546)/2,(H-423)/2,1546,423);X.setLineDash([]);}
 }
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function exportPNG(){const g=on($("tgGuide"));if(g)tog($("tgGuide"));draw();
  cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);
-  a.download="yuv-cover-"+FMTS[S.fi][0].split(" ")[0].toLowerCase()+"-"+($("l2").value||$("l1").value||"x").replace(/\s+/g,"-")+".png";a.click();
+  a.download="yuv-cover-"+FMTS[S.fi][0].split(" ")[0].toLowerCase()+"-"+plain($("l2").value||$("l1").value||"x").replace(/\s+/g,"-")+".png";a.click();
   if(g)tog($("tgGuide"));draw();});}
 function genPrompt(){
- const e=$("eng").value,sr=$("pSeries").value,sub=$("pSub").value,act=$("pAct").value,env=$("pEnv").value,prop=$("pProp").value;
- const w1=$("pW1").value.toUpperCase(),w2=$("pW2").value.toUpperCase();
- const tick=$("pTick").value.split(",").map(s=>s.trim().toUpperCase()).join(" ✦ ");
- let core;
- if(sr=="HYPE")core=`ultra low-angle full-body action shot of ${sub}, ${act}, larger-than-life sports-editorial campaign poster, ${env}, vivid saturated colors, crisp rim light, premium ad-campaign retouching, ${prop} crossing the frame with motion blur for depth of field, GIANT condensed italic sans-serif typography in neon yellow: "${w1}" across the upper area and "${w2}" across the lower third, the subject's body and limbs overlapping the huge letters so the text reads both behind and in front of the figure, small repeated ticker caption "${tick}" in bold white spaced capitals, tiny thin line icons (four-point star, globe, target) in the bottom right corner, magazine poster composition, shot on medium format, hyper-detailed`;
- else core=`dramatic cinematic portrait of ${sub}, ${act}, ${env}, split lighting with hot pink light from the left and electric cyan light from the right, duotone color grade, crushed blacks, moody fog, symmetrical composition, GIANT condensed white sans-serif typography: "${w1}" at the top and "${w2}" across the middle, the words partially hidden BEHIND the subject's head so the figure overlaps the letters, minimal, premium film-poster look, 35mm cinematic still, hyper-detailed`;
- let out;
- if(e.startsWith("Midjourney"))out=core+" --ar 4:5 --style raw --v 7";
- else if(e.startsWith("Flux"))out="typographic poster, accurate legible text rendering. "+core+". 4:5 portrait";
- else out="Create a 4:5 portrait poster image. Render ALL text EXACTLY as written, correct spelling. "+core+". Keep the headline letters razor-sharp and perfectly legible.";
- $("pOut").value=out;}
-setSize();document.fonts.ready.then(draw);draw();
+ const e=$("eng").value,sub=$("pSub").value,act=$("pAct").value,env=$("pEnv").value,prop=$("pProp").value;
+ const light="near-black background, electric cyan rim light from one side and deep blue-violet light from behind, soft violet bokeh, neutral white key light on the subject, natural colours on the subject";
+ const shot=$("pSeries").value=="hero"?`low-angle hero shot of ${sub}, ${act}, ${env}, the subject large in the lower two thirds of the frame, ${prop} crossing the foreground out of focus`:`close cinematic portrait of ${sub}, ${act}, ${env}, side key light, the subject centred in the lower two thirds of the frame, ${prop} out of focus in the foreground`;
+ const core=`${shot}. ${light}. Clean empty dark space in the upper third for a headline. Photoreal, sharp subject, shallow depth of field. No text, no letters, no logos, no pink or magenta light, no gold or orange light.`;
+ $("pOut").value=e=="Midjourney"?core.replace(/ No text.*$/,"")+" --no text, letters, logo, pink, magenta, gold --ar 9:16 --style raw":"Vertical 9:16 image. "+core;}
+setSize();Promise.all([["700 80px TitleHe","אבג A1"],["400 80px AntonX","ABC"],["800 30px LabelX","אבג ABC"]].map(([f,t])=>document.fonts.load(f,t))).then(demo);
 </script></body></html>'''
 
 html = (HTML.replace("__ANTON__", b64("fonts/Anton-Regular.woff2"))
-            .replace("__RUBIK__", b64("fonts/Rubik-900.woff2"))
-            .replace("__LOGO__", b64("assets/logo-phoenix.png")))
+            .replace("__KHE__", b64("fonts/Karantina-700-hebrew.woff2"))
+            .replace("__KLA__", b64("fonts/Karantina-700-latin.woff2"))
+            .replace("__AHE__", b64("fonts/Assistant-800-hebrew.woff2"))
+            .replace("__ALA__", b64("fonts/Assistant-800-latin.woff2"))
+            .replace("__DEMO__", b64("assets/demo-cutout.webp")))
 open("cover-studio.html", "w", encoding="utf-8").write(html)
-print("cover-studio.html v3:", round(len(html)/1024), "KB")
+print("cover-studio.html:", round(len(html)/1024), "KB")

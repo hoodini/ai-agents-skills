@@ -1,65 +1,66 @@
 ---
 name: yuv-reel-covers
 description: >
-  Generate unified, on-brand Instagram Reel covers for Yuval (YUV.AI Neon Phoenix system) — the
-  signature look is a giant Hebrew headline BEHIND the subject cutout + a punch line IN FRONT
-  (depth effect), on rich black with a dim neural-net field, series-colored chip + phoenix mark.
-  Use whenever Yuval asks for an Instagram/Reel/TikTok/YouTube cover, thumbnail, עטיפה, קאבר,
-  תמבנייל, cover image for a video, or wants his Instagram grid to look consistent. One command
-  per cover; background removal included in the pipeline.
+  Covers for Instagram Reels, TikTok, YouTube and feed posts in the YUV.AI Neon Studio look: a huge
+  Hebrew or English headline BEHIND a cutout of the subject, an optional punch line IN FRONT, a black
+  studio stage with cyan and violet-blue light, and one word in the cyan-to-violet gradient. One command
+  per cover, plus an offline browser studio with AI cutout. Use for cover, reel cover, thumbnail,
+  עטיפה, קאבר, תמבנייל, or to make an Instagram grid look consistent.
 ---
 
 # yuv-reel-covers
 
-Unified Reel-cover system so the Instagram grid reads as ONE brand. Canvas 1080×1920, all key
-content inside the **3:4 grid-crop safe zone (y 285–1635)**.
+The look comes from the `yuv-design-system` skill (Neon Studio, v5). This skill adds only the cover
+layout and defines no colours of its own; if the two disagree, the design system wins.
 
-## v2 — Editorial Poster system (THE standard; read [style-spec.md](style-spec.md) first)
-Reverse-engineered from the SHELLY sports-editorial + cinematic posters Yuval loves. Two new
-templates in `gen_cover.py`: **`editorial`** (giant skewed condensed type front/behind the cutout,
-✦ ticker strips, power-word stack + line icons, neon yellow `#E9FF3D` on vivid sky/sunset/ink) and
-**`cinema`** (pink/cyan split-light duotone, white type behind the head). Auto-fits type to width,
-Hebrew (Rubik 900) and English (Anton) both supported.
-- **Cover Studio app** — LIVE at https://hoodini.github.io/yuv-cover-studio/ (also [cover-studio.html](cover-studio.html) for offline). Drop photo + cutout, type headline, live preview, Export 1080×1920 / 1080×1350 PNG.
-  Includes an **AI PROMPTS tab** that writes Midjourney/Flux/Nano-Banana-2 prompts in the exact
-  style ([prompts.md](prompts.md) has the master formulas + the hybrid pipeline).
-- Headless: `py gen_cover.py editorial --bg sky --cutout assets/yuval-cutout.png --back "STEAL MY|PROMPTS" --ticker "ALL DAY,EVERY PLAY,NO LIMITS" --stack "FOCUS,ENERGY,DISCIPLINE,VICTORY" --tag "AI" --cut-h 1060 --out my-cover`
+**Which cover skill:** covers of Yuval himself use his private `yuv-cover` skill (the "presenter" style:
+a generated portrait, a two-line title and official logos). Use this one for the depth effect, for
+subjects that are not Yuval, for any quick cover from a photo, and for the browser studio.
 
-## v1 templates (`behind` / `stack`) — legacy, still available below.
+## The formula (read [style-spec.md](style-spec.md) for the measures)
 
-## The formula (what makes the grid uniform)
-- **Always**: rich-black `#0A0A0A` ground + dim neural-net field + vignette. Never white, never a raw screenshot.
-- **Series chip** (top-left, mono, outline pill) + **phoenix mark** (top-right) — SAME positions every cover.
-- **Series colors** (this is the variety inside the uniformity):
-  pink `#FF1464` = news / hot takes / Claude · cyan `#00E5FF` = tutorials / dev · amber `#F9AD45` = fun / wildlife.
-- **`behind` template** (the signature): giant Rubik-900 headline (1–3 words, auto-sized), one word
-  in the series color, partially BEHIND the subject cutout; punch line IN FRONT at chest level
-  (`--front-top`, default 1285). Cutout gets a series-color rim glow.
-- **`stack` template** (no photo): giant glowing Anton/Rubik stacked text + Rubik subtitle — for
-  tool/code covers (e.g. "CLAUDE CODE / המדריך המלא").
-- Handle `@yuval_770 · YUV.AI` bottom-center, small mono.
+1. Black stage `#08080C`, cyan light from the right, violet from the left, violet-blue rising from below.
+   Or a full-bleed photo with a dark fade.
+2. A small white setup line, then a headline of 1-3 words that fills the width. Exactly one word in the
+   `#17BCCF → #7A6BFF` gradient, the rest white.
+3. The headline sits behind the subject; the subject overlaps part of it but every word stays readable.
+4. Optional punch line in front, below the face.
+5. Series tag top left on dark glass, signature bottom centre.
+6. Hebrew titles in Karantina 700, English titles in Anton uppercase. No slant, outline, shadow or sticker.
 
-## How to run (from this skill's folder or any project with assets/+fonts/ copied)
+## Make a cover
+
 ```powershell
-# 0) prereqs: Node 22+, FFmpeg. Builder is pure-stdlib Python (py on Windows, python3 on Mac).
-# 1) one-time per new photo — local AI background removal:
-npx --yes hyperframes@latest remove-background photo.png -o assets/cutout.png
-# 2) generate a cover (renders headless via HyperFrames -> PNG):
-py gen_cover.py behind --img assets/cutout.png --back "קלוד דסקטופ" --front "משנה הכל!" `
-   --accent-back 1 --color pink --tag "CLAUDE · AI" --out my-cover
-py gen_cover.py stack --back "CLAUDE CODE" --sub "המדריך המלא" --accent-back -2 --color cyan --tag DEV --out cc
+pip install playwright; playwright install chromium       # once
+npx --yes hyperframes@latest remove-background photo.png -o cutout.png   # once per photo, runs locally
+
+py gen_cover.py depth --cutout cutout.png --pre "לראות את" --main "*העולם*|מלמעלה" --tag "BLENDER" --out bird
+py gen_cover.py photo --photo scene.png --pre "סרט שלם" --main "*בקוד* בלבד" --out film
+py gen_cover.py type  --pre "THE FULL GUIDE" --main "CLAUDE *CODE*" --size 16x9 --out guide
 ```
-Args: `--accent-back N` = which word of the BACK text gets the series color (-1 none, -2 all);
-`--size-back` overrides auto-fit; `--front-top` moves the front line (keep at chest, never the face).
-A default cutout of Yuval (studio) ships in `assets/yuval-cutout.png`.
 
-## Rules for the agent
-1. Headline ≤3 words back + ≤2 words front. If longer — rewrite tighter; this is a poster, not a caption.
-2. Pick the series color by content type (mapping above) — don't mix colors in one cover.
-3. Front text must NOT cover the face — chest level only; adjust `--front-top` if the photo differs.
-4. New photo ⇒ remove-background FIRST (step 1); never paste a rectangular photo.
-5. Read the rendered PNG and check: headline readable behind the head, chip+phoenix inside safe zone,
-   nothing critical above y=285 or below y=1635.
-6. Hebrew glyphs come from the bundled Rubik subset — exotic punctuation may be missing; refetch with
-   builders/fetch_hebrew_fonts.py from yuv-video-director if needed.
+| Option | What it does |
+|---|---|
+| `--main` | the headline; `\|` breaks the line, `*word*` gets the gradient (one per cover) |
+| `--pre`, `--front` | the small line above; the punch line in front |
+| `--size` | `9x16` (default), `4x5`, `1x1`, `16x9`, `og` |
+| `--cut-h`, `--cut-x`, `--cut-y` | subject height, sideways shift and lift, in percent |
+| `--front-y` | top of the punch line, in percent |
+| `--logo`, `--sign` | your logo file beside the signature; the signature text (default YUV.AI) |
 
+The PNG lands in `out/`. The phoenix logo comes from the `assets/` of the private design system.
+
+**In the browser:** open [cover-studio.html](cover-studio.html). It works offline except for the UI
+fonts and the cutout model, which load from a CDN; the photo never leaves the browser. It covers nine
+formats and writes scene prompts. Rebuild it with `py build_app.py`.
+
+## Rules
+
+1. At most 3 words behind and 2 in front. If the line is longer, rewrite it.
+2. Nothing covers a face.
+3. A new photo is cut out first; never paste a rectangle.
+4. An AI scene is generated with no text in it ([prompts.md](prompts.md)); the type is set here, so
+   Hebrew is always exact.
+5. A real person is generated only from their own reference photos, never from a description.
+6. Open the PNG and check: the headline reads behind the subject, one gradient word, and on 9:16
+   everything important sits between y 285 and 1635 (the grid crop).
