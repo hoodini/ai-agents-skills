@@ -8,9 +8,9 @@ The **YUV.AI viral-short editor** — a Claude Code / Codex / agent-discoverable
 
 ## What you get
 
-- **Apple-style liquid-glass cards** with real CSS `backdrop-filter` (no PIL pre-bake).
-- **Word-by-word karaoke captions**: full sentence visible, inactive words at 45% opacity, active word slammed to 1.0 with a yellow accent + scale pop.
-- **Hebrew + English bilingual rendering**: Karantina + Assistant for Hebrew, Anton uppercase for English. Brand-name spelling auto-fixed.
+- **Dark glass cards** with real CSS `backdrop-filter` (no PIL pre-bake).
+- **Word-by-word karaoke captions**: full sentence visible, inactive words at 45% opacity, active word slammed to 1.0 in white or cyan + scale pop.
+- **Hebrew + English bilingual rendering**: Assistant + Karantina for Hebrew, Inter Tight + Anton for English. Brand-name spelling auto-fixed.
 - **MrBeast-paced cuts**: word-snapped boundaries, 30 ms audio fades, no static moments.
 - **GSAP motion graphics**: `back.out(1.7)` 3D tilt-pop card entrances, idle floats, scatter exits, marker highlights (sweep / circle / burst / scribble / sketchout).
 - **Audio-reactive captions** when the source is music.
@@ -38,24 +38,26 @@ These are all **agent-discoverable skills** — once placed in `~/.claude/skills
 
 ## Style preferences — automatic
 
-You don't have to repeat your brand on every video request. The skill takes Yuval Avidani's design system, **Phoenix Ink** (the `yuv-design-system` skill, the single source of truth), as its defaults:
+You don't have to repeat your brand on every video request. The skill takes Yuval Avidani's design system, **Neon Studio** (the `yuv-design-system` skill, the single source of truth), as its defaults:
 
 ### Typography
-- **English display / cards / captions:** Anton, UPPERCASE, weight 400, letter-spacing 0 (never negative)
-- **Hebrew display / captions:** Karantina 700 (condensed: ~1.25× size)
-- **Body / chip / secondary text:** Inter (English) / Assistant (Hebrew)
+- **Karaoke, hook words, stamps:** Anton uppercase (English), Karantina 700 (Hebrew, ~1.25× size)
+- **Card titles:** Inter Tight 500 sentence case (English), Assistant 700 (Hebrew)
+- **Body / chips:** Inter (English), Assistant (Hebrew)
 - **Code / terminal:** JetBrains Mono
 
 ### Color palette
-- **Stage:** night `#0E0D2A` → `#14123A` (the night sky with soft pink / violet / orange glows)
-- **Pink (brand thread):** `#FF2EA0` — glass-card borders, key-moment strips, emphasis words, the CTA
-- **Gold (marker / active word):** `#FFD66E` → `#F4B030`
-- **Text:** white, secondary `#CFCDEB`
+- **Stage:** near-black `#08080C` with a violet-blue wash and a soft cyan light
+- **Cards:** dark glass `rgba(20,20,27,.65)` with a blur and a thin light edge
+- **Text:** white, secondary `#B9B9C9`
+- **Active and accent words:** cyan `#5DE1EE`
+- **Gradient:** `#17BCCF` → `#7A6BFF`, one word or line at a time
+- **CTA:** a white pill with ink text
 
 ### Banned
-- The retired systems: Fly High purple + yellow, neon `#FF1464` + `#00E5FF`, Warm Editorial bone, Rubik for Hebrew
-- Blue / navy / slate accents (warm family only)
-- 8 px / 12 px "corporate-rounded" radii (use 0, 999px, or 40–56px)
+- Pink, magenta, gold, orange and yellow accents
+- Black outlines around type, drop shadows on the dark stage
+- 8 px / 12 px "corporate-rounded" radii (use 28–36px for cards, 999px for pills)
 - Default Tailwind palette names
 - Multicolor icon sets (Phosphor / Lucide single-stroke only)
 

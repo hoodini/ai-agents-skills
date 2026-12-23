@@ -1,6 +1,6 @@
 ---
 name: yuv-viral-video
-description: Edit any selfie or screen-share footage into a viral short-form video in YUV.AI's signature style — Apple-style liquid-glass cards (real CSS backdrop-filter), dark-mode polish, MrBeast-paced cuts, video-title karaoke captions, premium GSAP motion graphics, no fake content, never covering the speaker's face. Look and fonts come from yuv-design-system (Phoenix Ink): Hebrew in Karantina + Assistant, English in Anton uppercase. Always renders BOTH 9:16 and 16:9 and always saves with _V<N> suffix for backups. Trigger when the user drops a path to an .mp4/.mov/.mkv and says "edit this", "make it viral", "turn this into a short", or any Hebrew equivalent (ערוך סרטון, סרטון ויראלי, להפוך לוויראלי, ריל, שורט). The pipeline is the COMBINATION of two skills: video-use (transcription + word-snapped cuts + base extraction) and hyperframes (HTML/CSS/GSAP visual composition + render). Do NOT use for podcast-only audio edits.
+description: Edit any selfie or screen-share footage into a viral short-form video in YUV.AI's signature style — dark glass cards (real CSS backdrop-filter), dark-mode polish, MrBeast-paced cuts, video-title karaoke captions, premium GSAP motion graphics, no fake content, never covering the speaker's face. Look and fonts come from yuv-design-system (Neon Studio, v5): near-black glass, white text, cyan and violet-blue light, Hebrew in Assistant + Karantina, English in Inter Tight + Anton. Always renders BOTH 9:16 and 16:9 and always saves with _V<N> suffix for backups. Trigger when the user drops a path to an .mp4/.mov/.mkv and says "edit this", "make it viral", "turn this into a short", or any Hebrew equivalent (ערוך סרטון, סרטון ויראלי, להפוך לוויראלי, ריל, שורט). The pipeline is the COMBINATION of two skills: video-use (transcription + word-snapped cuts + base extraction) and hyperframes (HTML/CSS/GSAP visual composition + render). Do NOT use for podcast-only audio edits.
 ---
 
 # Yuv-Viral-Video
@@ -8,7 +8,7 @@ description: Edit any selfie or screen-share footage into a viral short-form vid
 The signature YUV.AI viral-short pipeline. **Two skills working together**:
 
 - **`video-use`** — transcribes the source via ElevenLabs Scribe, picks word-snapped cuts, extracts and concats segments into a `base.mp4`. This is the cuts + base layout layer.
-- **`hyperframes`** — takes the base as a background video and adds the visual composition layer in HTML/CSS/GSAP: liquid-glass cards with real `backdrop-filter`, GSAP motion graphics with `back.out` springy easing, word-by-word karaoke captions, scene transitions, and renders to MP4 via Chromium.
+- **`hyperframes`** — takes the base as a background video and adds the visual composition layer in HTML/CSS/GSAP: dark glass cards with real `backdrop-filter`, GSAP motion graphics with `back.out` springy easing, word-by-word karaoke captions, scene transitions, and renders to MP4 via Chromium.
 
 **You MUST use both.** Do not invent your own PIL-based cards, do not pre-bake blur into PNGs, do not write your own ffmpeg compositor. The hyperframes skill exists specifically to do the visual layer at Hollywood quality.
 
@@ -51,7 +51,7 @@ Final renders land at `~/Documents/yuv-projects/videos/<slug>/renders/final_*_V<
 
 ---
 
-## Style preferences (from `yuv-design-system`, Phoenix Ink v3)
+## Style preferences (from `yuv-design-system`, Neon Studio v5)
 
 This skill is the **video instantiation** of Yuval Avidani's brand system. **`yuv-design-system` is the only source of colours, fonts, logos and motion rules**; the tables below are a summary of it for this pipeline. If they ever differ, yuv-design-system wins. They override any companion-skill defaults that conflict.
 
@@ -59,36 +59,40 @@ This skill is the **video instantiation** of Yuval Avidani's brand system. **`yu
 
 | Role | English | Hebrew | Rule |
 |---|---|---|---|
-| Display / cards / karaoke captions | **Anton** (uppercase, weight 400, letter-spacing `0` — never negative) | **Karantina 700** (condensed: size it ~1.25× what you'd give Assistant) | Always uppercase for English, never title case. |
-| Body / glass-card body copy / chip text | **Inter** (400 / 500 / 600 / 700) | **Assistant** (500 / 700 / 800) | Use only when the card has secondary body copy beneath the display title. Line-height 1.4 inside cards. |
-| Numbers / counters / stats | **Anton** | **Karantina 700** | Treat numbers as display text, never body. |
+| Karaoke words, stamps, hook words (short lockups over footage) | **Anton** (uppercase, letter-spacing `0`) | **Karantina 700** (condensed: size it ~1.25× what you'd give Assistant) | One to three words. Anton is always uppercase. |
+| Card titles and any longer line | **Inter Tight 500**, sentence case, `-.045em` | **Assistant 700**, `-.02em` | The default headline. |
+| Body / glass-card body copy / chip text | **Inter** (400 / 500) | **Assistant** (500 / 700 / 800) | Use only when the card has secondary body copy beneath the display title. Line-height 1.4 inside cards. |
+| Numbers / counters / stats | **Anton** | **Karantina 700** | White, treated as display text, never body. |
 | Code / mono (terminal cards, paths) | **JetBrains Mono** | — | For typewriter-style code reveals. |
 
 **Hebrew direction:** `dir="rtl"` on every Hebrew caption container. Use `python-bidi`'s `get_display()` only in PIL fallback paths; CSS handles RTL natively. Logical CSS properties (`margin-inline-*`, `padding-inline-*`) preferred over physical (`margin-left`).
 
-**Banned:** Rubik, Heebo and Suez One (retired), serif fonts as defaults, system-ui stack, Anton on Hebrew text (renders as hollow X — Anton is Latin-only).
+**Banned:** Rubik, Heebo and Suez One (retired), handwriting and serif fonts, system-ui stack, Anton on Hebrew text (renders as hollow X — Anton is Latin-only).
 
-### Color palette (Phoenix Ink, inside the MP4)
+### Color palette (Neon Studio, inside the MP4)
 
 | Role | Value | Use |
 |---|---|---|
-| Stage / dark BG | night `#0E0D2A` → `#14123A` (the night sky: `#0A0922 → #15133C` with soft pink / violet / orange glows) | Layout-B backgrounds, letterbox fill, end card |
-| Text | `#FFFFFF`, secondary `#CFCDEB` | Captions, card text |
-| Brand thread | pink `#FF2EA0` (on night text: `#FF8FCC`) | Glass-card border accents, key-moment strip stroke, emphasis words, the CTA pill |
-| Marker / active word | gold `#FFD66E` (marker block: `linear-gradient(180deg,#FFD66E,#F4B030)` with ink `#1C1A4B` text) | Active karaoke word, one key word per card |
-| Tiny accents | violet `#8B6CFF`, cyan `#5DE4E9`, orange `#FF8F3A` | Glows and small marks only |
+| Stage | near-black `#08080C` with a violet-blue wash (`rgba(42,34,150,.55)` rising from the bottom) and a soft cyan light | Layout-B backgrounds, letterbox fill, end card |
+| Glass | `rgba(20,20,27,.65)` + `backdrop-filter: blur(24px)`, 1.5px `rgba(255,255,255,.18)` edge | Cards, chips, key-moment strips |
+| Text | `#FFFFFF`, secondary `#B9B9C9` | Captions, card text, big numbers |
+| Active / accent word, small labels | cyan `#5DE1EE` | Active English word, accent Hebrew word, one label per card |
+| Gradient `--neon` | `linear-gradient(90deg,#17BCCF,#7A6BFF)` | At most one word per card, progress lines, the strip edge |
+| CTA | white pill, ink `#0E0E14` text | The one action |
+| Data | cyan `#17BCCF`, violet `#7A6BFF`, `#5DE1EE`, `#4645AA` | Bars, flow nodes. Real product logos keep their own colours |
 
 **Banned in any rendered output:**
 
-- Every retired system listed at the top of yuv-design-system: Fly High purple `#5E17EB` + yellow `#FFEC00`, neon `#FF1464` + `#00E5FF`, Liquid Glass magenta + `#16D6E8`, Warm Editorial bone/cream.
-- Pure black stages (`#000`, `#0A0A0A`, `#0c0e16`) — use night.
+- Pink, magenta, gold, orange and yellow accents, and every retired system listed at the top of yuv-design-system.
+- Black outlines around type and drop shadows on the dark stage. Contrast comes from the glass or from a fade behind the text.
+- Navy or purple-navy stages: the stage is `#08080C`.
 - Default Tailwind palette names (`slate-*`, `zinc-*`, `gray-*`, `emerald-*`, `cyan-*`, `indigo-*`, `violet-*`, `rose-*`).
 - Multicolor icon sets — Phosphor or Lucide single-stroke only.
 
 ### Layout & motion defaults
 
-- **Border radius:** glass cards use `36–56px` (signature soft-rounded). Pill CTAs `999px`. Never the 8/12px corporate-rounded middle ground.
-- **Shadows:** pink-tinted on light surfaces (`0 18px 40px rgba(255,46,160,.07)`), deep night on dark ones (`0 26px 60px rgba(14,13,42,.45)`); never the default blue-black `rgba(0,0,0,.1)`.
+- **Border radius:** glass cards use `28–36px` at 1080p. Pill CTAs `999px`. Never the 8/12px corporate-rounded middle ground.
+- **Shadows:** none on the dark stage. On a paper surface, only on hover.
 - **Whitespace:** generous. Cards never fill more than 60% of the frame's free zone.
 - **Asymmetry over grid-perfect.** Offset cards. Overlap. One element breaking the grid.
 - **Grain:** 1–2% noise on any preview / catalog page (not inside the rendered MP4 — would compress to mush).
@@ -96,7 +100,7 @@ This skill is the **video instantiation** of Yuval Avidani's brand system. **`yu
 
 ### Inheritance rule
 
-If you are building any auxiliary surface (a preview page, a catalog, a dashboard, a render-status UI), apply `yuv-design-system` in full: night hero / paper and cloud sections, pink accent, gold marker, its components, the real phoenix and wordmark, the canonical links. It is the canonical source of truth for all Yuval-brand visuals.
+If you are building any auxiliary surface (a preview page, a catalog, a dashboard, a render-status UI), apply `yuv-design-system` in full: the black stage and paper reading bands, white pill buttons, one gradient word, its components, the real phoenix and wordmark, the canonical links. It is the canonical source of truth for all Yuval-brand visuals.
 
 If you are rendering the MP4 itself, apply the table above. Same brand, two delivery surfaces. Every shareable video ends on the phoenix + wordmark + links (yuv-design-system §8–§9).
 
@@ -180,10 +184,10 @@ final_<aspect>_V<N>.mp4
 
 These are correctness rules. Deviation produces silent failures or angry users.
 
-1. **Hebrew display = Karantina 700, Hebrew body = Assistant. English = Anton uppercase.** Never mix. Never substitute. The fonts are bundled in `assets/fonts/` (Karantina-Bold, Assistant-Bold/ExtraBold, Anton) because download URLs change. In hyperframes CSS, declare `font-family: Karantina` (weight 700) for Hebrew display, `Assistant` for Hebrew body and `Anton` for English; the compiler embeds them automatically.
-2. **Real CSS backdrop-filter for glass.** `backdrop-filter: blur(40px) saturate(160%)` on the card body. Do NOT pre-bake blur into a PNG. Do NOT use semi-transparent fills as a stand-in for blur — they look flat.
+1. **Karaoke and hook words: Karantina 700 (Hebrew), Anton uppercase (English). Card text: Assistant (Hebrew), Inter Tight / Inter (English).** Never mix. Never substitute. The fonts are bundled in `assets/fonts/` (Karantina-Bold, Assistant-Bold/ExtraBold, Anton) because download URLs change. In hyperframes CSS, declare `font-family: Karantina` (weight 700) for Hebrew display, `Assistant` for Hebrew body and `Anton` for English; the compiler embeds them automatically.
+2. **Real CSS backdrop-filter for glass.** `backdrop-filter: blur(24px) saturate(140%)` over `rgba(20,20,27,.65)` on the card body. Do NOT pre-bake blur into a PNG. Do NOT use semi-transparent fills as a stand-in for blur — they look flat.
 3. **3D-tilt entrance for cards.** GSAP entrance: `scale 0.85 → 1.0`, `rotationY -12deg → 0`, `y +60 → 0` with `ease: "back.out(1.7)"` and `transformPerspective: 900`. No flat fade-ins.
-4. **Word-by-word karaoke synced to the transcript.** Active word: `scale 1.0` + accent color. Past/future words: `scale 1.0` at 55% opacity. Per-word `gsap.fromTo(scale 1.5 → 1.0, ease "back.out(2)", duration 0.16)` on activation.
+4. **Word-by-word karaoke synced to the transcript.** Active word: `scale 1.0`, white, or cyan `#5DE1EE` for an English or accent word. Past/future words: `scale 1.0` at 55% opacity. Per-word `gsap.fromTo(scale 1.5 → 1.0, ease "back.out(2)", duration 0.16)` on activation.
 5. **Subtitles applied LAST.** The karaoke layer has the highest z-index. No card should overlap it.
 6. **Per-segment extract → `-c copy` concat.** The video-use skill enforces this; mirror it. Single-pass filtergraphs cause double-encode of every segment.
 7. **30 ms audio fades at every segment boundary.** `afade=t=in:st=0:d=0.03,afade=t=out:st={dur-0.03}:d=0.03`. Without this, audible pops at every cut.
@@ -220,21 +224,19 @@ Source: vertical or horizontal with the speaker filling the frame. There's no "s
 
 If the source is HYBRID (some beats are full speaker, others screen-share), pick the archetype per beat. Set `"layout": "A"` or `"layout": "B"` per range in `edl.json`.
 
-## Apple-style liquid-glass cards (the hyperframes layer)
+## Dark glass cards (the hyperframes layer)
 
 **The card style is non-negotiable.** Build it in HTML/CSS, not PIL.
 
 ```css
 .card {
   position: absolute;
-  border-radius: 56px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(40px) saturate(160%);
-  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border-radius: 36px;
+  background: rgba(20, 20, 27, 0.65);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
   border: 1.5px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    0 26px 60px rgba(14, 13, 42, 0.5),
-    inset 0 2px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
   padding: 60px 50px;
   display: flex;
   flex-direction: column;
@@ -243,9 +245,6 @@ If the source is HYBRID (some beats are full speaker, others screen-share), pick
   gap: 24px;
   transform-origin: center;
   will-change: transform, opacity;
-}
-.card.dark {
-  background: rgba(20, 18, 58, 0.62);
 }
 ```
 
@@ -277,14 +276,13 @@ CSS:
 .cap-word {
   font: 700 135px Karantina;           /* ~1.25× the old 108px: Karantina is condensed */
   color: rgba(255, 255, 255, 0.55);    /* dim future/past */
-  text-shadow: 0 8px 18px rgba(14,13,42,.85), 0 0 28px rgba(14,13,42,.7);
-  -webkit-text-stroke: 4px #0E0D2A;
+  text-shadow: 0 2px 26px rgba(8,8,12,.75);   /* a soft dark halo over footage, not an outline */
   transform-origin: center bottom;
 }
-.cap-word.en { font: 400 124px Anton; letter-spacing: 0; color: rgba(255, 214, 110, 0.6); }
+.cap-word.en { font: 400 124px Anton; letter-spacing: 0; color: rgba(93, 225, 238, 0.55); }
 .cap-word.active { color: #FFFFFF; }
-.cap-word.en.active { color: #FFD66E; }
-.cap-word.accent.active { color: #FF8FCC; text-shadow: 0 0 20px rgba(255,46,160,.55); }
+.cap-word.en.active { color: #5DE1EE; }
+.cap-word.accent.active { color: #5DE1EE; }
 ```
 
 GSAP per-word:
@@ -326,7 +324,7 @@ Keep amounts subtle. Anything ≥0.10 outside of WOW-class beats reads as "too m
 
 ## Bottom key-moment strips
 
-A small glass strip across the bottom summarising the current beat in 1–4 words. Hebrew on the right (RTL), English on the left (Anton uppercase), pink border. Appears only on key beats — not every beat.
+A small glass strip across the bottom summarising the current beat in 1–4 words. Hebrew on the right (RTL), English on the left (Anton uppercase), a thin cyan-to-violet edge. Appears only on key beats — not every beat.
 
 ```css
 .km-strip {
@@ -335,9 +333,10 @@ A small glass strip across the bottom summarising the current beat in 1–4 word
   bottom: 30px;
   height: 110px;
   border-radius: 30px;
-  background: rgba(20, 18, 58, 0.62);
-  backdrop-filter: blur(30px);
-  border: 1.5px solid rgba(255, 46, 160, 0.55);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#14141B, #14141B) padding-box,
+    linear-gradient(90deg, #17BCCF, #7A6BFF) border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -419,7 +418,7 @@ If the user drops a video and asks for an edit, the output:
 3. Has every card text traceable to a real spoken word in the transcript.
 4. Renders both 9:16 AND 16:9.
 5. Saves with `_V<N>` so the previous version is preserved.
-6. Uses Karantina + Assistant for Hebrew, Anton uppercase for English, and Phoenix Ink colours. Always.
+6. Uses the Neon Studio fonts and colours from `yuv-design-system`. No pink, no gold. Always.
 7. Never covers the speaker's face.
 8. Uses **hyperframes** for the visual composition (real CSS backdrop-filter, GSAP springy easing, Hollywood-grade animation).
 

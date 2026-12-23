@@ -17,12 +17,12 @@ def blank(w, h):
 
 
 def apple_glass_card(W, H, x, y, w, h, radius=52, content_fn=None,
-                     tint=(255, 255, 255, 38), border_alpha=110,
-                     shadow_alpha=170, highlight_alpha=80):
-    """Render an Apple-style glass card on a transparent WxH canvas."""
+                     tint=(20, 20, 27, 166), border_alpha=46,
+                     shadow_alpha=0, highlight_alpha=26):
+    """Render a dark glass card (Neon Studio) on a transparent WxH canvas."""
     img = blank(W, H)
 
-    # 1. Drop shadow
+    # 1. Drop shadow (off by default: Neon Studio puts no shadows on black)
     sl = blank(W, H)
     sd = ImageDraw.Draw(sl)
     sd.rounded_rectangle([x + 4, y + 14, x + w + 4, y + h + 14],
@@ -30,7 +30,7 @@ def apple_glass_card(W, H, x, y, w, h, radius=52, content_fn=None,
     sl = sl.filter(ImageFilter.GaussianBlur(radius=24))
     img = Image.alpha_composite(img, sl)
 
-    # 2. Body — translucent white tint
+    # 2. Body: near-black glass
     body = blank(W, H)
     bd = ImageDraw.Draw(body)
     bd.rounded_rectangle([x, y, x + w, y + h], radius=radius, fill=tint)
@@ -86,17 +86,18 @@ def make_dark_bg(W, H, speaker_box=None):
     """Solid dark gradient background + soft drop shadow at speaker_box.
     speaker_box = (x, y, w, h, radius) or None.
     """
-    bg = Image.new("RGB", (W, H), (14, 13, 42))
+    bg = Image.new("RGB", (W, H), (8, 8, 12))
     # Smooth top-left to bottom-right gradient
-    grad = Image.new("RGB", (W, H), (14, 13, 42))
+    grad = Image.new("RGB", (W, H), (8, 8, 12))
     pixels = grad.load()
     for y in range(H):
         for x in range(W):
             t = (x / W + y / H) / 2
-            # Phoenix Ink night sky: #15133C (top-left) -> #0A0922 (bottom-right)
-            r = int(10 + 11 * (1 - t))
-            g = int(9 + 10 * (1 - t))
-            b = int(34 + 26 * (1 - t))
+            # Neon Studio stage: #08080C (top-left) into a violet-blue wash (bottom-right)
+            k = max(0.0, t - 0.35) / 0.65
+            r = int(8 + 22 * k)
+            g = int(8 + 18 * k)
+            b = int(12 + 72 * k)
             pixels[x, y] = (r, g, b)
     bg = grad.convert("RGBA")
 
@@ -107,7 +108,7 @@ def make_dark_bg(W, H, speaker_box=None):
     vig_mask = vig_mask.filter(ImageFilter.GaussianBlur(radius=120))
     # Invert so edges are dark, center is transparent
     inverted = vig_mask.point(lambda v: max(0, 90 - int(v * 0.35)))
-    edge = Image.new("RGBA", (W, H), (5, 4, 20, 255))
+    edge = Image.new("RGBA", (W, H), (8, 8, 12, 255))
     edge.putalpha(inverted)
     bg = Image.alpha_composite(bg, edge)
 
@@ -139,24 +140,23 @@ RAD_BANNER = 36
 RAD_CARD   = 52
 RAD_PIP    = 56  # bigger for speaker frame
 
-# Brand color reference. YUV.AI colours come from yuv-design-system (Phoenix Ink):
-# pink #FF2EA0, gold #FFD66E ("yellow" is kept as an alias), violet #8B6CFF, night #0E0D2A.
+# Brand color reference. YUV.AI colours come from yuv-design-system (Neon Studio, v5).
 # Third-party brand colours (facebook, whatsapp, claude...) stay as their owners define them.
 COLORS = {
-    "gold":      (255, 214, 110),
+    "cyan":      (23, 188, 207),   # #17BCCF
+    "cyan_2":    (93, 225, 238),   # #5DE1EE  labels, active words, thin accents on black
+    "violet":    (70, 69, 170),    # #4645AA
+    "violet_2":  (122, 107, 255),  # #7A6BFF
+    "white":     (255, 255, 255),
+    "muted":     (185, 185, 201),  # #B9B9C9  secondary text on black
+    "ink":       (14, 14, 20),     # #0E0E14  text on a white pill
+    "threat":    (255, 45, 85),    # #FF2D55  only for "stop / don't" moments
+    "bg":        (8, 8, 12),       # #08080C
     "facebook":  (24, 119, 242),
     "instagram": (228, 64, 95),
     "whatsapp":  (37, 211, 102),
     "claude":    (215, 121, 70),
     "anthropic": (215, 121, 70),
-    "yellow":    (255, 214, 110),
-    "pink":      (255, 46, 160),
-    "green":     (37, 211, 102),
-    "red":       (255, 80, 80),
-    "blue":      (90, 170, 255),
-    "purple":    (139, 108, 255),
-    "bg_dark":   (14, 13, 42),
-    "bone":      (255, 255, 255),
 }
 
 

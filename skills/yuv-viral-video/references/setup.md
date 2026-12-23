@@ -15,11 +15,11 @@ This skill builds on top of the **video-use** skill (cuts, transcription, motion
 
 ## Bundled fonts
 
-The skill ships these because download URLs change and CDN paths break. Fonts follow `yuv-design-system` §2 (Phoenix Ink):
+The skill ships these because download URLs change and CDN paths break. Fonts follow `yuv-design-system` §2 (Neon Studio):
 
 ```
 assets/fonts/Anton-Regular.ttf        — Anton (display, English)
-assets/fonts/Karantina-Bold.ttf       — Karantina 700 (Hebrew display, karaoke, numbers; Latin included)
+assets/fonts/Karantina-Bold.ttf       — Karantina 700 (Hebrew karaoke and hook words; Latin included)
 assets/fonts/Assistant-ExtraBold.ttf  — Assistant 800 (Hebrew card text)
 assets/fonts/Assistant-Bold.ttf       — Assistant 700 (Hebrew labels)
 assets/fonts/OFL-*.txt                — licences

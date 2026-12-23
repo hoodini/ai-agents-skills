@@ -27,8 +27,9 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: HE,Karantina,135,&H00FFFFFF,&H00FFFFFF,&H00111111,&H00000000,1,0,0,0,100,100,0,0,1,9,4,2,0,0,40,1
-Style: EN,Anton,124,&H0000E5FF,&H0000E5FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,11,4,2,0,0,40,1
+; EN words and accent words: cyan #5DE1EE
+Style: HE,Karantina,135,&H00FFFFFF,&H00FFFFFF,&H000C0808,&H00000000,1,0,0,0,100,100,0,0,1,9,4,2,0,0,40,1
+Style: EN,Anton,124,&H00EEE15D,&H00EEE15D,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,11,4,2,0,0,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -43,8 +44,9 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: HE,Karantina,112,&H00FFFFFF,&H00FFFFFF,&H00111111,&H00000000,1,0,0,0,100,100,0,0,1,7,3,2,0,440,80,1
-Style: EN,Anton,104,&H0000E5FF,&H0000E5FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,3,2,0,440,80,1
+; EN words and accent words: cyan #5DE1EE
+Style: HE,Karantina,112,&H00FFFFFF,&H00FFFFFF,&H000C0808,&H00000000,1,0,0,0,100,100,0,0,1,7,3,2,0,440,80,1
+Style: EN,Anton,104,&H00EEE15D,&H00EEE15D,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,3,2,0,440,80,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -110,7 +112,7 @@ def main():
                 text = pop + r"}" + clean.upper()
             elif is_accent:
                 style = "HE"
-                text = pop + r"\c&H0000E5FF&\t(0,80,\frz-3)\t(80,160,\frz3)\t(160,220,\frz0)}" + clean
+                text = pop + r"\c&H00EEE15D&\t(0,80,\frz-3)\t(80,160,\frz3)\t(160,220,\frz0)}" + clean
             else:
                 style = "HE"
                 text = pop + r"}" + clean

@@ -53,8 +53,7 @@ def brand_icon(W, H, cx, cy, size, color, letter, font):
     d2 = ImageDraw.Draw(img)
     d2.ellipse([cx - size // 2, cy - size // 2, cx + size // 2, cy + size // 2],
                fill=color + (255,), outline=(255, 255, 255, 220), width=3)
-    t_text(img, (cx, cy + 2), letter, font, fill=(255, 255, 255, 255),
-           stroke=(0, 0, 0, 200), stroke_w=3)
+    t_text(img, (cx, cy + 2), letter, font, fill=(255, 255, 255, 255))
     return img
 
 
@@ -68,16 +67,16 @@ def _key_moment_card_9x16(W, H, label_he, label_en):
         # English on right, Hebrew on left (visual balance)
         if label_en:
             t_text(c, (x + 200, y + h // 2), label_en, f_en,
-                   fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=3, anchor="lm")
+                   fill=(93, 225, 238, 255), anchor="lm")
         if label_he:
             t_text(c, (x + w - 60, y + h // 2), rtl(label_he), f_he,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2, anchor="rm")
+                   fill=(255, 255, 255, 255), anchor="rm")
         # left accent stripe
         d = ImageDraw.Draw(c)
-        round_fill(d, x + 30, y + 30, 14, h - 60, (255, 214, 110, 255), radius=7)
+        round_fill(d, x + 30, y + 30, 14, h - 60, (93, 225, 238, 255), radius=7)
         return c
     img = apple_glass_card(W, H, k["x"], k["y"], k["w"], k["h"], k["radius"],
-                           tint=(0, 0, 0, 130), content_fn=content)
+                           tint=(20, 20, 27, 166), content_fn=content)
     mask = make_glass_mask(W, H, k["x"], k["y"], k["w"], k["h"], k["radius"])
     return img, mask
 
@@ -90,15 +89,15 @@ def _key_moment_card_16x9(W, H, label_he, label_en):
         f_he = ImageFont.truetype(ASSISTANT_XB, 46)
         if label_en:
             t_text(c, (x + 200, y + h // 2), label_en, f_en,
-                   fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=3, anchor="lm")
+                   fill=(93, 225, 238, 255), anchor="lm")
         if label_he:
             t_text(c, (x + w - 60, y + h // 2), rtl(label_he), f_he,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2, anchor="rm")
+                   fill=(255, 255, 255, 255), anchor="rm")
         d = ImageDraw.Draw(c)
-        round_fill(d, x + 30, y + 25, 14, h - 50, (255, 214, 110, 255), radius=7)
+        round_fill(d, x + 30, y + 25, 14, h - 50, (93, 225, 238, 255), radius=7)
         return c
     img = apple_glass_card(W, H, k["x"], k["y"], k["w"], k["h"], k["radius"],
-                           tint=(0, 0, 0, 130), content_fn=content)
+                           tint=(20, 20, 27, 166), content_fn=content)
     mask = make_glass_mask(W, H, k["x"], k["y"], k["w"], k["h"], k["radius"])
     return img, mask
 
@@ -118,23 +117,23 @@ def cards_9x16(out_dir):
         f_he = ImageFont.truetype(ASSISTANT_XB, 44)
         # tagline
         t_text(c, (x + w // 2, y + 80), rtl("סקיל חדש"), f_lab,
-               fill=(255, 214, 110, 255))
+               fill=(93, 225, 238, 255))
         # main brand
         t_text(c, (x + w // 2, y + 220), "META", f_title,
-               fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(255, 255, 255, 255))
         t_text(c, (x + w // 2, y + 320), "ADS", f_title,
-               fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(255, 255, 255, 255))
         # accent
         d = ImageDraw.Draw(c)
-        round_fill(d, x + w // 2 - 80, y + 410, 160, 8, (255, 214, 110, 255), radius=4)
+        round_fill(d, x + w // 2 - 80, y + 410, 160, 8, (93, 225, 238, 255), radius=4)
         # quote
         t_text(c, (x + w // 2, y + 490), rtl("בניתי עם קלוד"), f_he,
-               fill=(220, 220, 230, 255))
+               fill=(185, 185, 201, 255))
         return c
 
     H_R = 600
     img = apple_glass_card(W, H, LX, LY, LW, H_R, RAD_CARD,
-                           tint=(255, 255, 255, 32), content_fn=reveal_content)
+                           tint=(20, 20, 27, 166), content_fn=reveal_content)
     img.save(out_dir / "reveal.png")
     make_glass_mask(W, H, LX, LY, LW, H_R, RAD_CARD).save(out_dir / "reveal_mask.png")
 
@@ -146,7 +145,7 @@ def cards_9x16(out_dir):
         f_he = ImageFont.truetype(ASSISTANT_XB, 36)
         f_letter = ImageFont.truetype(ANTON, 50)
         t_text(c, (x + w // 2, y + 80), rtl("לנהל את הכל"), f_lab,
-               fill=(255, 214, 110, 255))
+               fill=(93, 225, 238, 255))
         chips = [
             ("FACEBOOK",  rtl("פייסבוק"),   COLORS["facebook"],  "f"),
             ("INSTAGRAM", rtl("אינסטגרם"),  COLORS["instagram"], "IG"),
@@ -166,14 +165,14 @@ def cards_9x16(out_dir):
             icon = brand_icon(W, H, cx_l + 80, cy + ch // 2, 90, color, letter, f_letter)
             c = Image.alpha_composite(c, icon)
             t_text(c, (cx_l + 165, cy + ch // 2 - 8), en, f_en,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2, anchor="lm")
+                   fill=(255, 255, 255, 255), anchor="lm")
             t_text(c, (cx_l + chip_w - 30, cy + ch // 2 - 8), he, f_he,
-                   fill=(220, 220, 230, 255), anchor="rm")
+                   fill=(185, 185, 201, 255), anchor="rm")
         return c
 
     H_P = 700
     img = apple_glass_card(W, H, LX, LY, LW, H_P, RAD_CARD,
-                           tint=(255, 255, 255, 32), content_fn=platforms_content)
+                           tint=(20, 20, 27, 166), content_fn=platforms_content)
     img.save(out_dir / "platforms.png")
     make_glass_mask(W, H, LX, LY, LW, H_P, RAD_CARD).save(out_dir / "platforms_mask.png")
 
@@ -184,20 +183,20 @@ def cards_9x16(out_dir):
         f_en = ImageFont.truetype(ANTON, 90)
         f_he = ImageFont.truetype(ASSISTANT_XB, 40)
         t_text(c, (x + w // 2, y + 80), rtl("משימות מתוזמנות"), f_lab,
-               fill=(255, 214, 110, 255))
+               fill=(93, 225, 238, 255))
         t_text(c, (x + w // 2, y + 220), "AUTO", f_en,
-               fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(93, 225, 238, 255))
         t_text(c, (x + w // 2, y + 320), "IMPROVE", f_en,
-               fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(93, 225, 238, 255))
         d = ImageDraw.Draw(c)
-        round_fill(d, x + w // 2 - 100, y + 410, 200, 8, (255, 214, 110, 255), radius=4)
+        round_fill(d, x + w // 2 - 100, y + 410, 200, 8, (93, 225, 238, 255), radius=4)
         t_text(c, (x + w // 2, y + 490), rtl("תוך כדי ריצה"), f_he,
                fill=(255, 255, 255, 255))
         return c
 
     H_A = 600
     img = apple_glass_card(W, H, LX, LY, LW, H_A, RAD_CARD,
-                           tint=(0, 0, 0, 130), content_fn=auto_content)
+                           tint=(20, 20, 27, 166), content_fn=auto_content)
     img.save(out_dir / "auto.png")
     make_glass_mask(W, H, LX, LY, LW, H_A, RAD_CARD).save(out_dir / "auto_mask.png")
 
@@ -205,12 +204,12 @@ def cards_9x16(out_dir):
     img = blank(W, H)
     halo = blank(W, H)
     dh = ImageDraw.Draw(halo)
-    dh.ellipse([LX - 20, 800, LX + LW + 20, 1200], fill=(255, 90, 0, 200))
+    dh.ellipse([LX - 20, 800, LX + LW + 20, 1200], fill=(20, 18, 74, 235))
     halo = halo.filter(ImageFilter.GaussianBlur(radius=80))
     img = Image.alpha_composite(img, halo)
     f_huge = ImageFont.truetype(KARANTINA, int((220) * 1.25))
     t_text(img, (LX + LW // 2, 1000), rtl("מטורף"), f_huge,
-           fill=(255, 214, 110, 255), stroke=(0, 0, 0, 255), stroke_w=10)
+           fill=(93, 225, 238, 255))
     img.save(out_dir / "wow.png")
 
     # ---------- CTA: actual quote ----------
@@ -220,22 +219,22 @@ def cards_9x16(out_dir):
         f_he_big = ImageFont.truetype(KARANTINA, int((80) * 1.25))
         f_en = ImageFont.truetype(ANTON, 84)
         d = ImageDraw.Draw(c)
-        # pink pill header
-        round_fill(d, x + 30, y + 60, w - 60, 130, COLORS["pink"] + (255,), radius=65)
+        # white pill header
+        round_fill(d, x + 30, y + 60, w - 60, 130, (255, 255, 255, 255), radius=65)
         t_text(c, (x + w // 2, y + 125), rtl("טירוף"), f_he_big,
-               fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(14, 14, 20, 255))
         # body
         t_text(c, (x + w // 2, y + 280), "META ADS", f_en,
-               fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=4)
-        round_fill(d, x + w // 2 - 80, y + 350, 160, 6, (255, 214, 110, 255), radius=3)
+               fill=(93, 225, 238, 255))
+        round_fill(d, x + w // 2 - 80, y + 350, 160, 6, (93, 225, 238, 255), radius=3)
         f_sub = ImageFont.truetype(ASSISTANT_XB, 36)
         t_text(c, (x + w // 2, y + 430), rtl("מה שעושים במשרדי פרסום"), f_sub,
-               fill=(220, 220, 230, 255))
+               fill=(185, 185, 201, 255))
         return c
 
     H_C = 540
     img = apple_glass_card(W, H, LX, LY, LW, H_C, RAD_CARD,
-                           tint=(0, 0, 0, 130), content_fn=cta_content)
+                           tint=(20, 20, 27, 166), content_fn=cta_content)
     img.save(out_dir / "cta.png")
     make_glass_mask(W, H, LX, LY, LW, H_C, RAD_CARD).save(out_dir / "cta_mask.png")
 
@@ -266,18 +265,18 @@ def cards_16x9(out_dir):
         f_lab = ImageFont.truetype(ASSISTANT_B, 30)
         f_title = ImageFont.truetype(ANTON, 130)
         f_he = ImageFont.truetype(ASSISTANT_XB, 50)
-        t_text(c, (x + w // 2, y + 70), rtl("סקיל חדש"), f_lab, fill=(255, 214, 110, 255))
+        t_text(c, (x + w // 2, y + 70), rtl("סקיל חדש"), f_lab, fill=(93, 225, 238, 255))
         t_text(c, (x + w // 2, y + 230), "META ADS", f_title,
-               fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=5)
+               fill=(255, 255, 255, 255))
         d = ImageDraw.Draw(c)
-        round_fill(d, x + w // 2 - 100, y + 310, 200, 8, (255, 214, 110, 255), radius=4)
+        round_fill(d, x + w // 2 - 100, y + 310, 200, 8, (93, 225, 238, 255), radius=4)
         t_text(c, (x + w // 2, y + 390), rtl("בניתי עם קלוד"), f_he,
-               fill=(220, 220, 230, 255))
+               fill=(185, 185, 201, 255))
         return c
 
     H_R = 500
     img = apple_glass_card(W, H, LX, LY, LW, H_R, RAD_CARD,
-                           tint=(255, 255, 255, 32), content_fn=reveal_content)
+                           tint=(20, 20, 27, 166), content_fn=reveal_content)
     img.save(out_dir / "reveal.png")
     make_glass_mask(W, H, LX, LY, LW, H_R, RAD_CARD).save(out_dir / "reveal_mask.png")
 
@@ -288,7 +287,7 @@ def cards_16x9(out_dir):
         f_en = ImageFont.truetype(ANTON, 60)
         f_he = ImageFont.truetype(ASSISTANT_XB, 40)
         f_letter = ImageFont.truetype(ANTON, 56)
-        t_text(c, (x + w // 2, y + 60), rtl("לנהל את הכל"), f_lab, fill=(255, 214, 110, 255))
+        t_text(c, (x + w // 2, y + 60), rtl("לנהל את הכל"), f_lab, fill=(93, 225, 238, 255))
         chips = [
             ("FACEBOOK",  rtl("פייסבוק"),   COLORS["facebook"],  "f"),
             ("INSTAGRAM", rtl("אינסטגרם"),  COLORS["instagram"], "IG"),
@@ -308,14 +307,14 @@ def cards_16x9(out_dir):
             icon = brand_icon(W, H, cx_l + 90, cy + ch // 2, 96, color, letter, f_letter)
             c = Image.alpha_composite(c, icon)
             t_text(c, (cx_l + 200, cy + ch // 2 - 6), en, f_en,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2, anchor="lm")
+                   fill=(255, 255, 255, 255), anchor="lm")
             t_text(c, (cx_l + chip_w - 50, cy + ch // 2 - 6), he, f_he,
-                   fill=(220, 220, 230, 255), anchor="rm")
+                   fill=(185, 185, 201, 255), anchor="rm")
         return c
 
     H_P = 660
     img = apple_glass_card(W, H, LX, LY, LW, H_P, RAD_CARD,
-                           tint=(255, 255, 255, 32), content_fn=platforms_content)
+                           tint=(20, 20, 27, 166), content_fn=platforms_content)
     img.save(out_dir / "platforms.png")
     make_glass_mask(W, H, LX, LY, LW, H_P, RAD_CARD).save(out_dir / "platforms_mask.png")
 
@@ -325,17 +324,17 @@ def cards_16x9(out_dir):
         f_lab = ImageFont.truetype(ASSISTANT_B, 30)
         f_en = ImageFont.truetype(ANTON, 130)
         f_he = ImageFont.truetype(ASSISTANT_XB, 50)
-        t_text(c, (x + w // 2, y + 60), rtl("משימות מתוזמנות"), f_lab, fill=(255, 214, 110, 255))
+        t_text(c, (x + w // 2, y + 60), rtl("משימות מתוזמנות"), f_lab, fill=(93, 225, 238, 255))
         t_text(c, (x + w // 2, y + 230), "AUTO-IMPROVE", f_en,
-               fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=5)
+               fill=(93, 225, 238, 255))
         d = ImageDraw.Draw(c)
-        round_fill(d, x + w // 2 - 120, y + 320, 240, 8, (255, 214, 110, 255), radius=4)
+        round_fill(d, x + w // 2 - 120, y + 320, 240, 8, (93, 225, 238, 255), radius=4)
         t_text(c, (x + w // 2, y + 400), rtl("תוך כדי ריצה"), f_he, fill=(255, 255, 255, 255))
         return c
 
     H_A = 510
     img = apple_glass_card(W, H, LX, LY, LW, H_A, RAD_CARD,
-                           tint=(0, 0, 0, 130), content_fn=auto_content)
+                           tint=(20, 20, 27, 166), content_fn=auto_content)
     img.save(out_dir / "auto.png")
     make_glass_mask(W, H, LX, LY, LW, H_A, RAD_CARD).save(out_dir / "auto_mask.png")
 
@@ -344,12 +343,12 @@ def cards_16x9(out_dir):
     halo = blank(W, H)
     dh = ImageDraw.Draw(halo)
     cxw, cyw = 600, 540
-    dh.ellipse([cxw - 700, cyw - 280, cxw + 700, cyw + 280], fill=(255, 90, 0, 200))
+    dh.ellipse([cxw - 700, cyw - 280, cxw + 700, cyw + 280], fill=(20, 18, 74, 235))
     halo = halo.filter(ImageFilter.GaussianBlur(radius=80))
     img = Image.alpha_composite(img, halo)
     f_huge = ImageFont.truetype(KARANTINA, int((240) * 1.25))
     t_text(img, (cxw, cyw), rtl("מטורף"), f_huge,
-           fill=(255, 214, 110, 255), stroke=(0, 0, 0, 255), stroke_w=10)
+           fill=(93, 225, 238, 255))
     img.save(out_dir / "wow.png")
 
     # ---------- CTA ----------
@@ -359,19 +358,19 @@ def cards_16x9(out_dir):
         f_he_big = ImageFont.truetype(KARANTINA, int((100) * 1.25))
         f_en = ImageFont.truetype(ANTON, 100)
         f_sub = ImageFont.truetype(ASSISTANT_XB, 40)
-        round_fill(d, x + 60, y + 60, w - 120, 150, COLORS["pink"] + (255,), radius=75)
+        round_fill(d, x + 60, y + 60, w - 120, 150, (255, 255, 255, 255), radius=75)
         t_text(c, (x + w // 2, y + 140), rtl("טירוף"), f_he_big,
-               fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=4)
+               fill=(14, 14, 20, 255))
         t_text(c, (x + w // 2, y + 290), "META ADS", f_en,
-               fill=(255, 214, 110, 255), stroke=(0, 0, 0, 220), stroke_w=4)
-        round_fill(d, x + w // 2 - 100, y + 370, 200, 6, (255, 214, 110, 255), radius=3)
+               fill=(93, 225, 238, 255))
+        round_fill(d, x + w // 2 - 100, y + 370, 200, 6, (93, 225, 238, 255), radius=3)
         t_text(c, (x + w // 2, y + 450), rtl("מה שעושים במשרדי פרסום"), f_sub,
-               fill=(220, 220, 230, 255))
+               fill=(185, 185, 201, 255))
         return c
 
     H_C = 540
     img = apple_glass_card(W, H, LX, LY, LW, H_C, RAD_CARD,
-                           tint=(0, 0, 0, 130), content_fn=cta_content)
+                           tint=(20, 20, 27, 166), content_fn=cta_content)
     img.save(out_dir / "cta.png")
     make_glass_mask(W, H, LX, LY, LW, H_C, RAD_CARD).save(out_dir / "cta_mask.png")
 

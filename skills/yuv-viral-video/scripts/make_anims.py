@@ -41,10 +41,10 @@ def ease_out_back(t, k=1.6):
 # ---- METRICS bar chart ----
 # 4 categories said in video: המרות / הוצאות / תקציבים / קליקים
 BARS = [
-    ("המרות",   COLORS["yellow"]),
-    ("הוצאות",  (255, 90, 30)),
-    ("תקציבים", COLORS["whatsapp"]),
-    ("קליקים",  COLORS["pink"]),
+    ("המרות",   COLORS["cyan"]),
+    ("הוצאות",  COLORS["violet_2"]),
+    ("תקציבים", COLORS["cyan_2"]),
+    ("קליקים",  COLORS["violet"]),
 ]
 
 
@@ -52,12 +52,12 @@ def render_bars_frame(W, H, area, fi, total_frames, title_text, vertical_layout=
     img = blank(W, H)
     x, y, w, h = area
     img = Image.alpha_composite(img, apple_glass_card(W, H, x, y, w, h, RAD_CARD,
-                                                      tint=(255, 255, 255, 30)))
+                                                      tint=(20, 20, 27, 166)))
     f_title = ImageFont.truetype(KARANTINA, int((max(40, h // 16) * 1.25)))
     f_label = ImageFont.truetype(ASSISTANT_B, max(30, h // 22))
     title_h = h // 9
     t_text(img, (x + w // 2, y + title_h // 2 + 30), title_text, f_title,
-           fill=(255, 214, 110, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+           fill=(255, 255, 255, 255))
 
     if vertical_layout:
         # 4 horizontal bars (good for narrow vertical card)
@@ -101,7 +101,7 @@ def render_bars_frame(W, H, area, fi, total_frames, title_text, vertical_layout=
             # Label inside the bar (right-aligned, RTL Hebrew)
             t_text(img, (bx + bar_w_max - 20, by + bar_h // 2),
                    rtl(he_raw), f_label,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 220), stroke_w=2,
+                   fill=(255, 255, 255, 255),
                    anchor="rm")
     else:
         # Horizontal vertical bars (4 columns) for wide card
@@ -146,7 +146,7 @@ def render_bars_frame(W, H, area, fi, total_frames, title_text, vertical_layout=
                 bar_layer.putalpha(mask)
                 img = Image.alpha_composite(img, bar_layer)
             t_text(img, (bx + bar_w // 2, baseline_y + 50), rtl(he_raw), f_label,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+                   fill=(255, 255, 255, 255))
     return img
 
 
@@ -155,18 +155,18 @@ def render_bars_frame(W, H, area, fi, total_frames, title_text, vertical_layout=
 FLOW_NODES = [
     ("META ADS",    "מערכת",      COLORS["facebook"],  "f"),
     ("CLAUDE",      "סוכן",        COLORS["claude"],    "C"),
-    ("AUTOMATIC",   "אוטומטית",    COLORS["yellow"],    "↑"),
-    ("CAMPAIGNS",   "קמפיינים",    COLORS["green"],     "✓"),
+    ("AUTOMATIC",   "אוטומטית",    COLORS["cyan"],      "↑"),
+    ("CAMPAIGNS",   "קמפיינים",    COLORS["violet_2"],  "✓"),
 ]
 
 
 def render_flow_v_frame(W, H, x, y, w, h, fi, total_frames):
     img = blank(W, H)
     img = Image.alpha_composite(img, apple_glass_card(W, H, x, y, w, h, RAD_CARD,
-                                                      tint=(255, 255, 255, 30)))
+                                                      tint=(20, 20, 27, 166)))
     f_title = ImageFont.truetype(KARANTINA, int((max(36, h // 22) * 1.25)))
     t_text(img, (x + w // 2, y + 50), rtl("איך זה עובד"), f_title,
-           fill=(255, 214, 110, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+           fill=(255, 255, 255, 255))
 
     n = len(FLOW_NODES)
     node_size = 96
@@ -200,11 +200,11 @@ def render_flow_v_frame(W, H, x, y, w, h, fi, total_frames):
                    fill=color + (255,), outline=(255, 255, 255, 220), width=3)
         if p > 0.7:
             t_text(img, (cx, ny + node_size // 2 + 2), letter, f_letter,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+                   fill=(255, 255, 255, 255))
             t_text(img, (cx + node_size, ny + node_size // 2 - 14), en, f_en,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2, anchor="lm")
+                   fill=(255, 255, 255, 255), anchor="lm")
             t_text(img, (cx + node_size, ny + node_size // 2 + 30), rtl(he_raw), f_he,
-                   fill=(220, 220, 230, 255), anchor="lm")
+                   fill=(185, 185, 201, 255), anchor="lm")
         if i > 0:
             prev_ny = node_y_top + (i - 1) * (node_size + gap)
             prev_bottom = prev_ny + node_size
@@ -222,14 +222,14 @@ def render_flow_v_frame(W, H, x, y, w, h, fi, total_frames):
                     seg_bot = min(head_y, dash_y + 14)
                     if seg_bot > seg_top:
                         d.line([(cx, seg_top), (cx, seg_bot)],
-                               fill=(255, 214, 110, 240), width=6)
+                               fill=(93, 225, 238, 240), width=6)
                     dash_y += 22
                 if ap > 0.85:
                     d.polygon(
                         [(cx, head_y + 14),
                          (cx - 14, head_y - 8),
                          (cx + 14, head_y - 8)],
-                        fill=(255, 214, 110, 240),
+                        fill=(93, 225, 238, 240),
                     )
     return img
 
@@ -237,10 +237,10 @@ def render_flow_v_frame(W, H, x, y, w, h, fi, total_frames):
 def render_flow_h_frame(W, H, x, y, w, h, fi, total_frames):
     img = blank(W, H)
     img = Image.alpha_composite(img, apple_glass_card(W, H, x, y, w, h, RAD_CARD,
-                                                      tint=(255, 255, 255, 30)))
+                                                      tint=(20, 20, 27, 166)))
     f_title = ImageFont.truetype(KARANTINA, int((44) * 1.25))
     t_text(img, (x + w // 2, y + 50), rtl("איך זה עובד"), f_title,
-           fill=(255, 214, 110, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+           fill=(255, 255, 255, 255))
     n = len(FLOW_NODES)
     node_size = 110
     avail_w = w - 160
@@ -272,11 +272,11 @@ def render_flow_h_frame(W, H, x, y, w, h, fi, total_frames):
                    fill=color + (255,), outline=(255, 255, 255, 220), width=3)
         if p > 0.7:
             t_text(img, (nx + node_size // 2, cy + 2), letter, f_letter,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+                   fill=(255, 255, 255, 255))
             t_text(img, (nx + node_size // 2, cy + node_size // 2 + 30), en, f_en,
-                   fill=(255, 255, 255, 255), stroke=(0, 0, 0, 200), stroke_w=2)
+                   fill=(255, 255, 255, 255))
             t_text(img, (nx + node_size // 2, cy + node_size // 2 + 75), rtl(he_raw), f_he,
-                   fill=(220, 220, 230, 255))
+                   fill=(185, 185, 201, 255))
         if i > 0:
             prev_nx = node_x_left + (i - 1) * (node_size + gap)
             prev_right = prev_nx + node_size
@@ -294,14 +294,14 @@ def render_flow_h_frame(W, H, x, y, w, h, fi, total_frames):
                     seg_r = min(head_x, dash_x + 14)
                     if seg_r > seg_l:
                         d.line([(seg_l, cy), (seg_r, cy)],
-                               fill=(255, 214, 110, 240), width=6)
+                               fill=(93, 225, 238, 240), width=6)
                     dash_x += 22
                 if ap > 0.85:
                     d.polygon(
                         [(head_x + 14, cy),
                          (head_x - 8, cy - 12),
                          (head_x - 8, cy + 12)],
-                        fill=(255, 214, 110, 240),
+                        fill=(93, 225, 238, 240),
                     )
     return img
 
