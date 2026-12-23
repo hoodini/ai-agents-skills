@@ -818,14 +818,30 @@ def arc(p0, p1, t0, t1, g=9.81):
     return fn
 
 
+def gait_leg(u, a, pz):
+    """One leg of the walk at cycle position u (0..1, mid-swing at 0) and stride amount a, hips at height pz: thigh and shank
+    angles. The foot stays planted on the ground for 58% of the cycle and rolls up on its toe, so the hips can travel level."""
+    u = u % 1.0
+    if 0.21 <= u < 0.79:
+        k = (u - 0.21) / 0.58
+        x, z = 0.33 - 0.75 * k, 0.055 - 0.015 * min(1.0, k * 6) + 0.10 * smooth(clamp01((k - 0.62) / 0.38))
+    else:
+        k = ((u - 0.79) % 1.0) / 0.42
+        e = smooth(k)
+        x, z = -0.42 + 0.75 * e, 0.14 - 0.085 * e + 0.05 * sin(pi * k)
+    x, dz = x * a, pz - (0.04 + (z - 0.04) * a)
+    d = min(hypot(x, dz), 0.938)
+    knee = pi - acos(max(-1.0, min(1.0, (0.44 ** 2 + 0.50 ** 2 - d * d) / (2 * 0.44 * 0.50))))
+    return atan2(x, dz) + acos(max(-1.0, min(1.0, (0.44 ** 2 + d * d - 0.50 ** 2) / (2 * 0.44 * d)))), -knee
+
+
 def bake_char(ch):
     fn = ch['fn']
     sc = ch['scale']
-    cyc = 1.53 * sc                                           # metres travelled per full walk cycle
     names = ('rx', 'ry', 'rz', 'psi', 'pz', 'pel_rz', 'tor_rx', 'tor_rz', 'hd_rx', 'hd_rz', 'uaL_rx', 'uaL_ry',
              'uaR_rx', 'uaR_ry', 'faL', 'faR', 'thL', 'thR', 'shL', 'shR')
     A = {k: [0.0] * NF for k in names}
-    s = ch['phase0'] * cyc / (2 * pi)
+    s = ch['phase0'] / (2 * pi)                               # walk cycles so far
     psi_prev = None
     p_prev = None
     for i in range(NF):
@@ -840,9 +856,9 @@ def bake_char(ch):
             if d.length > 0.5:
                 d = Vector((0, 0, 0))
         v = d.length / H
-        s += v * H
-        ph = 2 * pi * s / cyc
-        amp = min(v / (1.25 * sc), 1.15)
+        amp = min((v / (1.30 * sc)) ** 0.6, 1.08)
+        s += v * H / (1.29 * sc * max(amp, 0.35))             # 1.29 m per cycle at a normal pace: long, calm steps
+        ph = 2 * pi * s
         cut = p_prev is not None and (p - p_prev).length > 0.5
         psi = P.get('psi')
         free = psi is None
@@ -864,7 +880,15 @@ def bake_char(ch):
         shL = -(0.10 + 0.85 * amp * max(0.0, cp) ** 1.5) - q
         shR = -(0.10 + 0.85 * amp * max(0.0, -cp) ** 1.5) - q
         reach = max(0.44 * cos(thL) + 0.50 * cos(thL + shL), 0.44 * cos(thR) + 0.50 * cos(thR + shR))
-        pz = 0.04 + reach + P.get('jump', 0.0)
+        pz = 0.04 + reach
+        w = 1.0 - clamp01(max(q, P.get('kneel', 0.0)) / 0.15)
+        if w > 0:                                             # upright: planted feet, level hips (about 2 cm of rise and fall)
+            hz = 0.970 - 0.026 * amp + 0.012 * amp * cos(2 * ph)
+            gl, gr = gait_leg(s, amp, hz), gait_leg(s + 0.5, amp, hz)
+            thL, shL = thL * (1 - w) + gl[0] * w, shL * (1 - w) + gl[1] * w
+            thR, shR = thR * (1 - w) + gr[0] * w, shR * (1 - w) + gr[1] * w
+            pz = pz * (1 - w) + hz * w
+        pz += P.get('jump', 0.0)
         kn = P.get('kneel', 0.0)
         if kn > 0:                                            # down on both knees
             thL = thL * (1 - kn) + 0.14 * kn
@@ -872,12 +896,12 @@ def bake_char(ch):
             shL = shL * (1 - kn) - 1.74 * kn
             shR = shR * (1 - kn) - 1.74 * kn
             pz = pz * (1 - kn) + 0.56 * kn
-        lean = P.get('lean', 0.0) + 0.03 * amp
-        pel_rz = -0.07 * amp * sp
-        tor_rz = 0.17 * amp * sp + P.get('tor_rz', 0.0)
-        swing = 0.42 * amp * sp
-        dL = (-swing, radians(5), 0.15 + 0.30 * amp * max(0.0, -sp) + 0.10 * amp)
-        dR = (swing, -radians(5), 0.15 + 0.30 * amp * max(0.0, sp) + 0.10 * amp)
+        lean = P.get('lean', 0.0) + 0.02 * amp
+        pel_rz = -0.03 * amp * sp
+        tor_rz = 0.05 * amp * sp + P.get('tor_rz', 0.0)
+        swing = 0.27 * amp * sp                               # arms hang and swing from the shoulder, elbows nearly still
+        dL = (-swing, radians(8), 0.18 + 0.10 * amp * max(0.0, -sp))
+        dR = (swing, -radians(8), 0.18 + 0.10 * amp * max(0.0, sp))
         Minv = None
         if ('handR' in P) or ('handL' in P) or ('look' in P):
             Minv = (Matrix.Translation(p) @ Matrix.Rotation(psi, 4, 'Z') @ Matrix.Diagonal((sc, sc, sc, 1.0)) @
@@ -898,7 +922,7 @@ def bake_char(ch):
 
         aL, aR = arm(dL, 'armL', 'handL', -1), arm(dR, 'armR', 'handR', 1)
         hd_rx = P.get('head_pitch', 0.0)
-        hd_rz = P.get('head_yaw', 0.0) - 0.10 * amp * sp
+        hd_rz = P.get('head_yaw', 0.0) - 0.02 * amp * sp
         lk = P.get('look')
         if lk is not None and lk[1] > 0:
             rel = Minv @ Vector(lk[0]) - Vector((0, 0, 0.72))
