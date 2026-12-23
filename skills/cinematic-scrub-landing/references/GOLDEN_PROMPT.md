@@ -50,10 +50,12 @@ You are building a single-page Vite + React + TypeScript + Tailwind v3 landing p
 
 ### PHASE 0 — Read the inputs and propose the design
 
+> **YUV.AI exception:** if the page is for YUV.AI itself, skip the palette and font extraction below and take every colour, font and component from the `yuv-design-system` skill (Neon Studio, v5). The extraction rules are for other brands.
+
 Before writing any code, output a brief plan (≤200 words) covering:
 - The extracted **5-color palette** (background, primary accent, secondary accent, supporting tone, ink/text). Extract from the logo and product image if no PALETTE was given. The palette must be **internally cohesive** — all warm OR all cool, never mixed. If the brand is warm (food, nature, nostalgia, animals) → no blues, teals, mints, or cyans. If the brand is cool (tech, finance, medical, sci-fi) → no warm tones except small accents.
 - The **typography trinity** (display / body / handwritten-accent) appropriate to LANGUAGE:
-  - `he`: Rubik (display) + Assistant (body) + Suez One (accent)
+  - `he`: Assistant 700 (display) + Assistant 400 (body); Karantina 700 only for a short lockup over a photo
   - `en`: Anton (display) + Inter (body) + Caveat (accent)
   - `ar`: Cairo (display) + Tajawal (body) + Reem Kufi (accent)
   - `es`/`fr`/`it`/`de`: Anton or Bebas Neue (display) + Inter (body) + Caveat (accent)
@@ -356,7 +358,7 @@ This template bakes in every painful lesson from the Bamba build:
 - **The original mistake of using a partial scrim to bleed the hero through all sections** produced a horrific, monotonous result. The corrected approach — each section fully opaque with its own brand identity — is now PHASE 7 + hard rule #3. Any future model is forced into the better pattern.
 - **The narrative arc** is what separates a portfolio page from a story. Bamba's arc was *longing → joy → nostalgia → contemplation → action*. The prompt forces you (or Claude) to articulate the arc up front so it actually drives the section choices.
 - **The decorative motif system** (peanut SVGs for Bamba, paws for animals, circuits for tech) gives each project its own character without requiring custom illustrations.
-- **Typography trinity per language** prevents the "default to Helvetica" failure mode. Hebrew gets Rubik/Assistant/Suez One. English gets Anton/Inter/Caveat. Etc.
+- **Typography trinity per language** prevents the "default to Helvetica" failure mode. Hebrew gets Assistant, with Karantina for a short lockup. English gets Anton/Inter/Caveat. Etc.
 - **Polaroid, stamp, ribbon, highlight-circle, ghost-text** — six reusable visual primitives that compose into "warm/editorial/premium" without ever feeling corporate.
 - **No backgrounds-on-floating-text** rule fixes the readability issue that surfaced when the original yellow section had headings sitting naked on top of the yellow.
 - **Hard rule #25 (don't add features)** prevents scope creep into contact forms / signup modals / cookie banners that the user didn't ask for.

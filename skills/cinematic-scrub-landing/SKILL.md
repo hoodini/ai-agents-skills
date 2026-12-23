@@ -77,10 +77,12 @@ The full text-template (with the same YAML block and prompt body) is in [`refere
 
 Before writing any code, output:
 
+> **YUV.AI exception:** if the page is for YUV.AI itself, skip the palette and font extraction below and take every colour, font and component from the `yuv-design-system` skill (Neon Studio, v5). The extraction rules are for other brands.
+
 1. **Extracted 5-color palette**: `background` (deepest ink), `cream` (warm off-white text — NEVER `#FFFFFF`), `accent` (primary brand color), `accent2` (secondary brand color), `support` (tertiary tone). Extract from the logo + product image if no `PALETTE` was given. **The palette must be internally cohesive** — all warm OR all cool, never mixed. Warm brands (food, nature, nostalgia, animals) → no blues, teals, mints, cyans. Cool brands (tech, finance, medical, sci-fi) → no warm tones except a tiny accent.
 
 2. **Typography trinity** (display / body / handwritten-accent) for the language:
-   - `he`: Rubik (display) + Assistant (body) + Suez One (accent)
+   - `he`: Assistant 700 (display) + Assistant 400 (body); Karantina 700 only for a short lockup over a photo
    - `en`: Anton (display) + Inter (body) + Caveat (accent)
    - `ar`: Cairo (display) + Tajawal (body) + Reem Kufi (accent)
    - `es` / `fr` / `it` / `de`: Anton or Bebas Neue (display) + Inter (body) + Caveat (accent)
