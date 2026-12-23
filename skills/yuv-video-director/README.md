@@ -5,7 +5,7 @@
 Turns an idea, a script, or a real video file into a finished, on-brand MP4 by orchestrating
 **HyperFrames** (HTML → deterministic render) · **Lottie** (content-synced transparent motion
 graphics) · **ManimCE** (math / neural-net animation) · **faster-whisper** (Hebrew/English
-transcription + approval gate) — wrapped in the **YUV.AI Neon Phoenix** brand via `frame.md`.
+transcription + approval gate) — wrapped in the **YUV.AI Neon Studio** brand (from `yuv-design-system`) via `frame.md`.
 
 Real outputs shipped with this exact skill:
 - 📺 **Channel-12 news clip, branded** — Hebrew karaoke captions + 6 transparent Lotties that
@@ -44,7 +44,7 @@ Captions: `py -m pip install faster-whisper`. The skill degrades gracefully if M
    [assets/gen_content_lotties.py](assets/gen_content_lotties.py) or author new ones in its pattern.
 3. Overlays are **fully transparent** (no chips — drop-shadow only); the thesis concept gets a
    bigger, longer **hero beat**. Captions: ≤2 lines (char-budget per ratio), below any chyron,
-   karaoke per word, punch-words pink.
+   karaoke per word, punch words cyan.
 4. Name-super open + phoenix/links outro ([references/brand-kit.md](references/brand-kit.md)) +
    synthesized music bed under the voice. Render both ratios. Gates: lint 0 errors → validate
    (catches missing-lottie 404s!) → render → Read spot frames.
@@ -98,9 +98,9 @@ assets/
     explainer-template.tpl
     gen_music_bed.py /              synthesized music: calm bed / teaser drive
     gen_music_teaser.py
-    fetch_hebrew_fonts.py           full-alphabet Rubik woff2 fetcher (renderer can't auto-resolve)
+    fetch_hebrew_fonts.py           full-alphabet Assistant + Karantina + JetBrains Mono woff2 fetcher (renderer can't auto-resolve)
   neural-net-field.js             seekable neural-net phoenix canvas background
-  FRAME.md                        Neon Phoenix video frame spec
+  FRAME.md                        Neon Studio video frame spec (derived from yuv-design-system)
   logo-phoenix.png / Anton-Regular.woff2
 ```
 
@@ -111,9 +111,9 @@ assets/
    from teaser-explainer.md.
 2. **Missing lottie = silent failure**: lint won't catch a missing JSON — **`validate` will**
    (console 404). Run it before every render.
-3. **Transparency check**: render the lottie grid over an odd-colored page (`#2d1a3a`); any opaque
+3. **Transparency check**: render the lottie grid over an odd-colored page (`#2d4a1a`); any opaque
    canvas box shows instantly.
-4. **Hebrew fonts**: the renderer doesn't auto-resolve Rubik/Anton — fetch woff2 with a
+4. **Hebrew fonts**: the renderer doesn't auto-resolve Karantina/Assistant/Anton — fetch woff2 with a
    `text=<full alphabet>` Google-Fonts subset and `@font-face` it. New strings ⇒ refetch.
 5. **Track-index collisions**: same-track clips must not overlap (captions 20+, lotties 60+).
 6. **PowerShell cwd resets every call** — `Set-Location` in every command; use `py`, never `python`.

@@ -12,9 +12,9 @@ When the brief is "Netflix teaser", "award-winning trailer", "psychological", "c
 6–10s  BUILD       "What if one agent…" / "…could build the whole thing?" tension rising
 10–12s HOLD        "W A T C H ." letter-spacing expands; the field starts to IGNITE (gain ramps 0.3→1)
 12s    THE DROP    big chromatic flash → the REAL logo scales in + the text-to-lottie BURST blooms
-                   + "YUV.AI" rainbow. The payoff. (FRAME.md "Neural-Net Phoenix Cover")
+                   + "YUV.AI" in the gradient. The payoff. (FRAME.md "Phoenix Cover")
 17–26s PROOF RUSH  fast slams: HYPERFRAMES · MANIM · (Manim clip beat) · LOTTIE · FRAME.MD  (FOMO)
-26–31s CLIFFHANGER slow again: "An agent made this teaser." / "So can yours." (yours = pink-glow)
+26–31s CLIFFHANGER slow again: "An agent made this teaser." / "So can yours." (yours = gradient)
 31–40s END CARD    logo + "LET'S FLY HIGH" + the full LINK SET + CTA pill → fade
 ```
 Build → rest → **drop** → rush → **hold** → card. The drop only hits because the open was restrained.

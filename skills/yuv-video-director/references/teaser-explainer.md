@@ -11,7 +11,7 @@ not a lecture. Worked example shipped: the 46.3s "מה זה רשת נוירונ�
 6.4–21.9  CONTENT BURSTS word-slam ("נוירון.") → 4s of the BEST manim moment → slam ("רשת.") → 4s →
                         slam ("אימון.") → 5s. Each burst gets ONE short caption pill.
 21.9–29.4 FACE-OFF      split screen: brain lottie | machine lottie, alternating lines
-                        (cyan vs pink), then the unifier ("אותו רעיון.") in gradient.
+                        (cyan vs violet), then the unifier ("אותו רעיון.") in gradient.
 29.4–34.6 FOMO MONTAGE  3 real-life examples, 1.3s each, text + small lottie, hard cuts
                         ("הטלפון מזהה פנים / הרופא מאבחן מוקדם / המכונית רואה"), then "וזה רק ההתחלה."
 34.6–40.8 CLIFFHANGER   soft dip → SLOW (the contrast IS the drama): question → hero lottie +
@@ -30,7 +30,7 @@ Read), pick the 4–5 most ACTIVE seconds per chapter, and window them with `dat
 ```
 Sequential windows can share track 0. Introduce each window with a 0.7s word-slam.
 Bundled scene: [../assets/what_is_nn.py](../assets/what_is_nn.py) (neuron → 4-6-6-2 network →
-training/LOSS, 34.5s, no LaTeX, Segoe UI, brand palette).
+training/LOSS, 34.5s, no LaTeX, brand palette).
 
 ## Content-synced transparent Lottie beats (the core craft)
 The Lotties must ILLUSTRATE WHAT IS BEING SAID, exactly when it is said — that is the whole point.
@@ -42,7 +42,7 @@ The Lotties must ILLUSTRATE WHAT IS BEING SAID, exactly when it is said — that
    window reads. Generator with 6 production-grade examples (WhatsApp-collapse, decode-beam,
    eye-read, ghost-line hero, orb-extract, brain-fire):
    [../assets/gen_content_lotties.py](../assets/gen_content_lotties.py) → JSONs in assets/.
-5. VERIFY transparency: render a test grid over an ODD-colored page (#2d1a3a) — any opaque canvas
+5. VERIFY transparency: render a test grid over an ODD-colored page (#2d4a1a) — any opaque canvas
    bg shows instantly. Sample 3 timestamps; every animation must read in all three.
 
 ## The seek-modulo fix (CRITICAL gotcha)

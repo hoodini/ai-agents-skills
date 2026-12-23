@@ -6,7 +6,7 @@
  *   tl.to(proxy, { t: DURATION, ease: "none", onUpdate: () => drawNet(proxy.t) }, 0);
  *   drawNet(0);  // initial frame
  *
- * Warm-left / cool-right gradient = the phoenix (amber wing -> pink/violet body -> cyan wing).
+ * Cyan-left / violet-right gradient (yuv-design-system --neon): cyan wing -> blended body -> violet wing.
  * No Date.now()/Math.random() — seeded mulberry32 — so the same t always yields the same frame.
  * Requires a <canvas id="net" width="1920" height="1080"> on the page.
  */
@@ -21,7 +21,7 @@ function mulberry32(a) {
   };
 }
 const rnd = mulberry32(20260609);
-const STOPS = [[249,173,69],[240,102,78],[222,96,146],[124,58,237],[78,125,183],[0,229,255]];
+const STOPS = [[93,225,238],[23,188,207],[122,107,255]]; // --cyan-2, --cyan, --violet-2
 function col(u) {
   u = Math.max(0, Math.min(0.999, u));
   const s = u * (STOPS.length - 1), i = Math.floor(s), f = s - i, a = STOPS[i], b = STOPS[i + 1];
@@ -30,8 +30,8 @@ function col(u) {
 const N = 74, nodes = [];
 for (let i = 0; i < N; i++) {
   let x, y, u;
-  if (i < 25) { const a = rnd(); x = 840 - a*640 + (rnd()-0.5)*70; y = 470 - a*300 + (rnd()-0.5)*130; u = a*0.26; }          // warm left wing
-  else if (i < 50) { const a = rnd(); x = 1080 + a*640 + (rnd()-0.5)*70; y = 470 - a*300 + (rnd()-0.5)*130; u = 0.74 + a*0.26; } // cool right wing
+  if (i < 25) { const a = rnd(); x = 840 - a*640 + (rnd()-0.5)*70; y = 470 - a*300 + (rnd()-0.5)*130; u = a*0.26; }          // cyan left wing
+  else if (i < 50) { const a = rnd(); x = 1080 + a*640 + (rnd()-0.5)*70; y = 470 - a*300 + (rnd()-0.5)*130; u = 0.74 + a*0.26; } // violet right wing
   else { const a = rnd(); x = 960 + (rnd()-0.5)*200; y = 360 + a*440 + (rnd()-0.5)*70; u = 0.30 + a*0.42; }                       // body + tail
   nodes.push({ x, y, seed: rnd()*6.2832, u });
 }

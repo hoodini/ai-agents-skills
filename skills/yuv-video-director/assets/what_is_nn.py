@@ -9,26 +9,33 @@ Output: media/videos/what_is_nn/1080p30/WhatIsNN.mp4
 from manim import *
 import numpy as np
 
-INK      = "#0A0A0A"
-PINK     = "#FF1464"
-CYAN     = "#00E5FF"
-WHITEISH = "#F5F5F7"
-AMBER    = "#F9AD45"
-# phoenix gradient stops, warm -> cool
-PHX = ["#F9AD45", "#F0664E", "#DE6092", "#7C3AED", "#4E7DB7", "#00E5FF"]
+import manimpango
 
+FONT = next((f for f in ("Inter Tight", "Inter", "Segoe UI") if f in manimpango.list_fonts()), "sans-serif")
+
+# Neon Studio colours (yuv-design-system section 1)
+BG        = "#08080C"   # studio black
+PANEL     = "#14141B"
+PANEL2    = "#1D1D26"
+CYAN      = "#17BCCF"   # main light
+CYAN2     = "#5DE1EE"   # cyan text on black
+VIOLET2   = "#7A6BFF"   # second light
+WHITEISH  = "#FFFFFF"
+DIM       = "#B9B9C9"   # secondary text on black
+# --neon stops, cyan -> violet
+PHX = ["#5DE1EE", "#17BCCF", "#4994E7", "#7A6BFF"]
 
 def phx(u):
     u = max(0.0, min(0.999, u))
     return PHX[int(u * len(PHX))]
 
 
-config.background_color = INK
+config.background_color = BG
 
 
 class WhatIsNN(Scene):
     def construct(self):
-        Text.set_default(font="Segoe UI")
+        Text.set_default(font=FONT)
         self._mark("chapter1-neuron")
         self.chapter_neuron()
         self._mark("chapter2-network")
@@ -57,11 +64,11 @@ class WhatIsNN(Scene):
         in_pos = [np.array([-4.8, 1.7, 0.0]),
                   np.array([-4.8, 0.0, 0.0]),
                   np.array([-4.8, -1.7, 0.0])]
-        in_glows = VGroup(*[Dot(p, radius=0.18, color=CYAN, fill_opacity=0.22,
+        in_glows = VGroup(*[Dot(p, radius=0.18, color=VIOLET2, fill_opacity=0.22,
                                 stroke_width=0) for p in in_pos])
-        in_dots = VGroup(*[Dot(p, radius=0.09, color=CYAN) for p in in_pos])
+        in_dots = VGroup(*[Dot(p, radius=0.09, color=VIOLET2) for p in in_pos])
         x_labels = VGroup(*[
-            Text(f"x{i + 1}", font_size=24, color=CYAN).next_to(d, LEFT, buff=0.28)
+            Text(f"x{i + 1}", font_size=24, color=VIOLET2).next_to(d, LEFT, buff=0.28)
             for i, d in enumerate(in_dots)
         ])
 
@@ -81,12 +88,12 @@ class WhatIsNN(Scene):
             n = n / np.linalg.norm(n)
             if n[1] < 0:
                 n = -n
-            w_labels.add(Text(f"w{i + 1}", font_size=20, color=AMBER)
+            w_labels.add(Text(f"w{i + 1}", font_size=20, color=CYAN2)
                          .move_to(mid + n * 0.34))
 
-        n_glow = Dot(C, radius=0.85, color=PINK, fill_opacity=0.13, stroke_width=0)
+        n_glow = Dot(C, radius=0.85, color=CYAN, fill_opacity=0.13, stroke_width=0)
         neuron = Circle(radius=0.5, color=WHITEISH, stroke_width=3.5,
-                        fill_color=PINK, fill_opacity=0.10).move_to(C)
+                        fill_color=CYAN, fill_opacity=0.10).move_to(C)
         sum_lbl = Text("sum", font_size=20, color=WHITEISH).move_to(C)
 
         for grp, z in [(lines, 0), (in_glows, 1), (n_glow, 1), (in_dots, 2),
@@ -115,7 +122,7 @@ class WhatIsNN(Scene):
             pulses = VGroup()
             for l in lines:
                 p = VGroup(
-                    Dot(radius=0.13, color=CYAN, fill_opacity=0.35, stroke_width=0),
+                    Dot(radius=0.13, color=VIOLET2, fill_opacity=0.35, stroke_width=0),
                     Dot(radius=0.065, color=WHITEISH),
                 ).move_to(l.get_start())
                 p.set_z_index(4)
@@ -126,10 +133,10 @@ class WhatIsNN(Scene):
                             lag_ratio=0.22),
                 run_time=1.7,
             )
-            # arrival -> neuron flash (scale 1 -> 1.25 -> 1, WHITEISH -> PINK -> WHITEISH)
+            # arrival -> neuron flash (scale 1 -> 1.25 -> 1, WHITEISH -> CYAN -> WHITEISH)
             self.play(
                 FadeOut(pulses),
-                neuron.animate.scale(1.25).set_stroke(color=PINK),
+                neuron.animate.scale(1.25).set_stroke(color=CYAN),
                 n_glow.animate.scale(1.25).set_fill(opacity=0.30),
                 run_time=0.3,
             )
@@ -144,15 +151,15 @@ class WhatIsNN(Scene):
         # output arrow + traveling output pulse
         a_start = C + RIGHT * 0.62
         a_end = C + RIGHT * 3.4
-        arrow = Arrow(a_start, a_end, buff=0, color=PINK, stroke_width=5,
+        arrow = Arrow(a_start, a_end, buff=0, color=CYAN, stroke_width=5,
                       max_tip_length_to_length_ratio=0.10)
-        out_lbl = Text("out", font_size=22, color=PINK).next_to(a_end, UP, buff=0.25)
+        out_lbl = Text("out", font_size=22, color=CYAN2).next_to(a_end, UP, buff=0.25)
         arrow.set_z_index(0)
         out_lbl.set_z_index(3)
         self.play(GrowArrow(arrow), FadeIn(out_lbl, shift=LEFT * 0.15), run_time=0.7)
 
         out_pulse = VGroup(
-            Dot(radius=0.13, color=PINK, fill_opacity=0.35, stroke_width=0),
+            Dot(radius=0.13, color=CYAN, fill_opacity=0.35, stroke_width=0),
             Dot(radius=0.065, color=WHITEISH),
         ).move_to(a_start)
         out_pulse.set_z_index(4)
@@ -196,7 +203,7 @@ class WhatIsNN(Scene):
             grp = VGroup()
             for a in positions[li]:
                 for b in positions[li + 1]:
-                    e = Line(a, b, stroke_width=1.0, color=CYAN, stroke_opacity=0.18)
+                    e = Line(a, b, stroke_width=1.0, color=VIOLET2, stroke_opacity=0.18)
                     grp.add(e)
                     edges.add(e)
             edge_layers.append(grp)
@@ -248,7 +255,7 @@ class WhatIsNN(Scene):
         loss_lbl = Text("LOSS", font_size=22, color=WHITEISH, weight=BOLD)
         loss_lbl.move_to([-6.0, 3.25, 0])
         loss_num = DecimalNumber(2.40, num_decimal_places=2, mob_class=Text,
-                                 font_size=34, color=PINK)
+                                 font_size=34, color=CYAN2)
         loss_num.next_to(loss_lbl, RIGHT, buff=0.3)
         loss_lbl.set_z_index(3)
         loss_num.set_z_index(3)
@@ -273,11 +280,11 @@ class WhatIsNN(Scene):
                   run_time=0.9)
         self.wait(0.4)
 
-        # one slow golden glow pulse over the whole network, then hold
+        # one slow cyan glow pulse over the whole network, then hold
         self.play(
-            *[d.animate.set_color(AMBER) for d in dots],
-            *[g.animate.set_color(AMBER) for g in glows],
-            *[e.animate.set_stroke(color=AMBER) for e in edges],
+            *[d.animate.set_color(CYAN2) for d in dots],
+            *[g.animate.set_color(CYAN2) for g in glows],
+            *[e.animate.set_stroke(color=CYAN2) for e in edges],
             rate_func=there_and_back,
             run_time=2.4,
         )

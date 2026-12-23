@@ -17,14 +17,14 @@ pycairo + manimpango ship wheels — **no LaTeX needed** if you author with `Tex
 (Pango), NOT `Tex` / `MathTex` (those need a TeX distro). Avoid LaTeX to dodge the Windows hurdle.
 
 ## Authoring rules (brand + reliability)
-- `config.background_color = "#0A0A0A"`; colors pink `#FF1464`, cyan `#00E5FF`, rainbow stops for nodes.
-- **Fonts:** `Text.set_default(font="Segoe UI")` at the top of `construct` — the Pango default is a
-  serif and reads off-brand. (Anton via Pango needs a .ttf registered; Segoe UI is a clean always-present sans.)
+- `config.background_color = "#08080C"` (studio black); cyan `#17BCCF` leads (`#5DE1EE` for text), violet `#7A6BFF` is the second colour, and nodes run along the cyan-to-violet gradient.
+- **Fonts:** `Text.set_default(font=FONT)` at the top of `construct` — the Pango default is a
+  serif and reads off-brand. The template picks Inter Tight or Inter when installed and falls back to Segoe UI.
 - Build neural nets from `Dot` + `Line`; fake glow with a larger low-opacity `Dot` behind each node;
   set `z_index` so edges < glows < dots < labels.
 - **Swap notes by fade, not `Transform`** — morphing different-length `Text` looks garbled.
 - Avoid `corner_radius=` on `SurroundingRectangle`; avoid `get_stroke_opacity()*x` (use a fixed value);
-  bars use `set_color_by_gradient(PINK, CYAN)` not `set_fill(color=[...])`.
+  bars use `set_color_by_gradient(CYAN, VIOLET2)` not `set_fill(color=[...])`.
 - **Numbers come from the script** — don't fabricate stats; the user supplied 7B/70B/175B → 14/140/350 GB.
 
 ## Render

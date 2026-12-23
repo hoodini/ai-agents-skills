@@ -75,8 +75,8 @@ for i,(words,cs,cd) in enumerate(chunks):
     for j,w in enumerate(words):
         spans.append(f'<span id="c{i}w{j}">{w}</span>')
         wt=round(cs+(acc/total)*cd*0.82,2)
-        pink=any(p in w for p in PUNCH); c="#FF1464" if pink else "#FFFFFF"
-        sh="0 0 16px rgba(255,20,100,.6)" if pink else "0 0 10px rgba(255,255,255,.22)"
+        punch=any(p in w for p in PUNCH); c="#5DE1EE" if punch else "#FFFFFF"  # cyan-2 on the punch words
+        sh="0 0 16px rgba(23,188,207,.55)" if punch else "0 0 10px rgba(255,255,255,.22)"
         caps_js.append(f'tl.set("#c{i}w{j}",{{color:"{c}",textShadow:"{sh}"}},{wt});'); acc+=len(w)
     caps_html.append(f'<div id="cap{i}" class="cap clip" data-start="{cs}" data-duration="{cd}" data-track-index="{20+i}">{" ".join(spans)}</div>')
     caps_js.append(f'tl.from("#cap{i}",{{yPercent:30,opacity:0,duration:0.26,ease:"power2.out",overwrite:"auto"}},{cs});')

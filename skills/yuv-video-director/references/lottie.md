@@ -14,8 +14,8 @@ HyperFrames render — not just the Skottie preview.**
 - Shape layers (`ty:4`) with a group (`ty:"gr"`) → `el`/`sh` + `fl`/`st` + a trailing `tr` transform.
 - Animate via the **layer transform** `ks` (scale `s`, opacity `o`) with keyframes carrying `i`/`o`
   bezier handles — lottie-web needs them.
-- Colors are normalized RGBA arrays: pink `#FF1464` → `[1, 0.0784, 0.3922, 1]`, cyan `#00E5FF` → `[0, 0.898, 1, 1]`.
-- Template: **[../assets/neural-pulse.json](../assets/neural-pulse.json)** (cyan core + expanding pink/cyan rings, loops, renders in lottie-web — verified).
+- Colors are normalized RGBA arrays from yuv-design-system: cyan `#17BCCF` → `[0.09, 0.737, 0.812, 1]`, light cyan `#5DE1EE` → `[0.365, 0.882, 0.933, 1]`, violet `#7A6BFF` → `[0.478, 0.42, 1, 1]`.
+- Template: **[../assets/neural-pulse.json](../assets/neural-pulse.json)** (violet core + expanding cyan and violet rings, loops, renders in lottie-web — verified).
 
 ## Wiring into HyperFrames (the contract)
 ```html

@@ -19,7 +19,7 @@ Single word, full-screen, Anton uppercase, scale-punch in, **hard cut out** (no 
 const slam = (sel, t) => tl.from(sel, { scale:0.35, opacity:0, duration:0.2, ease:"back.out(2.2)", overwrite:"auto" }, t);
 slam("#e1 .slam", 6.7);   // "HYPERFRAMES"
 ```
-Each slam is its own ~0.6–0.9s clip. Rainbow-`grad` the brand words, neon-glow the punch words.
+Each slam is its own ~0.6–0.9s clip. The brand word takes the cyan-to-violet gradient, punch words are light cyan; the loud gradient tile appears at most once.
 Alternate color/size between consecutive slams so they don't blur together.
 
 ## Structure that works (the shipped teaser)
@@ -29,7 +29,7 @@ Alternate color/size between consecutive slams so they don't blur together.
 6.7  ENGINES — HYPERFRAMES · MANIM · LOTTIE · FRAME.MD                                (4 slams, ~0.85s)
 10.2 BRAIN  — "TRAIN" / "FREEZE" slams → Manim clip beat                              (2 slams + 5s clip)
 16.4 PROOF  — code editor reveals the real HTML                                       (rest beat ~3.6s)
-20.0 CLIMAX — "LET'S FLY HIGH" rainbow slam + burst + CTA → fade                      (~7s payoff)
+20.0 CLIMAX — phoenix + "LET'S FLY HIGH" slam + burst + CTA → fade                         (~7s payoff)
 ```
 Build → rest → build → rest → payoff. Stabs at: every slam-in, the clip-ins, the title.
 

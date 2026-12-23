@@ -1,29 +1,37 @@
 """
 YUV.AI — "How a neural network learns vs. the human brain"
-ManimCE scene, neon neural-net (logo) styling on rich black.
+ManimCE scene, Neon Studio colours on studio black.
 Render: py -m manim render -qh --fps 30 manim/neural_brain.py NeuralBrain
 """
 from manim import *
 import math
 
-INK   = "#0A0A0A"
-PINK  = "#FF1464"
-CYAN  = "#00E5FF"
-WHITEISH = "#F5F5F7"
-DIM   = "#8A8A93"
-# phoenix gradient stops, warm -> cool (matches the logo)
-PHX = ["#F9AD45", "#F0664E", "#DE6092", "#7C3AED", "#4E7DB7", "#00E5FF"]
+import manimpango
+
+FONT = next((f for f in ("Inter Tight", "Inter", "Segoe UI") if f in manimpango.list_fonts()), "sans-serif")
+
+# Neon Studio colours (yuv-design-system section 1)
+BG        = "#08080C"   # studio black
+PANEL     = "#14141B"
+PANEL2    = "#1D1D26"
+CYAN      = "#17BCCF"   # main light
+CYAN2     = "#5DE1EE"   # cyan text on black
+VIOLET2   = "#7A6BFF"   # second light
+WHITEISH  = "#FFFFFF"
+DIM       = "#B9B9C9"   # secondary text on black
+# --neon stops, cyan -> violet
+PHX = ["#5DE1EE", "#17BCCF", "#4994E7", "#7A6BFF"]
 
 def phx(u):
     u = max(0.0, min(0.999, u))
     return PHX[int(u * (len(PHX)))]
 
-config.background_color = INK
+config.background_color = BG
 
 
 class NeuralBrain(Scene):
     def construct(self):
-        Text.set_default(font="Segoe UI")
+        Text.set_default(font=FONT)
         self.title_card()
         ann, ann_edges, ann_label = self.build_ann()
         brain, brain_edges, brain_label = self.build_brain()
@@ -64,7 +72,7 @@ class NeuralBrain(Scene):
     # ---------------------------------------------------------------
     def title_card(self):
         t1 = Text("HOW A NEURAL NETWORK LEARNS", font_size=46, color=WHITEISH, weight=BOLD)
-        t2 = Text("vs. the human brain", font_size=30, color=CYAN)
+        t2 = Text("vs. the human brain", font_size=30, color=VIOLET2)
         g = VGroup(t1, t2).arrange(DOWN, buff=0.25).move_to(ORIGIN)
         self.play(Write(t1), run_time=1.0)
         self.play(FadeIn(t2, shift=UP*0.2), run_time=0.6)
@@ -94,7 +102,7 @@ class NeuralBrain(Scene):
             for a in positions[li]:
                 for b in positions[li + 1]:
                     edges.add(Line(a, b, stroke_width=1.0, color=CYAN, stroke_opacity=0.18))
-        label = Text("ARTIFICIAL NEURAL NETWORK", font_size=22, color=PINK, weight=BOLD)
+        label = Text("ARTIFICIAL NEURAL NETWORK", font_size=22, color=CYAN2, weight=BOLD)
         label.next_to([x0 + span_x / 2, 0, 0], DOWN, buff=2.0).set_y(-3.45).set_x(x0 + span_x/2)
         return (positions, glows, dots), edges, label
 
@@ -112,16 +120,16 @@ class NeuralBrain(Scene):
             pts.append([cx + dx * 1.25, cy + dy * 1.7, 0])
         glows, dots = VGroup(), VGroup()
         for p in pts:
-            glows.add(Dot(p, radius=0.16, color=PINK, fill_opacity=0.20, stroke_width=0))
-            dots.add(Dot(p, radius=0.07, color="#FF7AB6"))
+            glows.add(Dot(p, radius=0.16, color=VIOLET2, fill_opacity=0.20, stroke_width=0))
+            dots.add(Dot(p, radius=0.07, color=VIOLET2))
         # organic connections (curved-ish via straight lines to nearest few)
         edges = VGroup()
         for i, a in enumerate(pts):
             d = sorted(range(len(pts)), key=lambda j: (pts[j][0]-a[0])**2 + (pts[j][1]-a[1])**2)
             for j in d[1:4]:
                 if j > i:
-                    edges.add(Line(a, pts[j], stroke_width=1.2, color="#FF7AB6", stroke_opacity=0.22))
-        label = Text("THE HUMAN BRAIN", font_size=22, color=CYAN, weight=BOLD)
+                    edges.add(Line(a, pts[j], stroke_width=1.2, color=VIOLET2, stroke_opacity=0.22))
+        label = Text("THE HUMAN BRAIN", font_size=22, color=VIOLET2, weight=BOLD)
         label.set_x(cx).set_y(-3.45)
         self.brain_pts = pts
         return (glows, dots), edges, label
@@ -135,7 +143,7 @@ class NeuralBrain(Scene):
         # loss readout
         loss = ValueTracker(2.40)
         loss_lbl = Text("LOSS", font_size=18, color=DIM).set_x(-4.6).set_y(2.7)
-        loss_num = always_redraw(lambda: Text(f"{loss.get_value():.2f}", font_size=30, color=PINK)
+        loss_num = always_redraw(lambda: Text(f"{loss.get_value():.2f}", font_size=30, color=CYAN2)
                                  .next_to(loss_lbl, RIGHT, buff=0.25))
         self.play(FadeIn(loss_lbl), FadeIn(loss_num), run_time=0.4)
         # three "epochs": edges flicker stroke width/opacity (gradient descent)
@@ -161,14 +169,14 @@ class NeuralBrain(Scene):
         self.play(*[e.animate.set_stroke(width=3.0, opacity=0.75) for e in edges[:8]], run_time=0.9)
         # grow NEW synapses
         new_edges = VGroup(
-            Line(pts[1], pts[8], stroke_width=2.6, color=CYAN, stroke_opacity=0.7),
-            Line(pts[3], pts[11], stroke_width=2.6, color=CYAN, stroke_opacity=0.7),
-            Line(pts[5], pts[14], stroke_width=2.6, color=CYAN, stroke_opacity=0.7),
-            Line(pts[0], pts[6], stroke_width=2.6, color="#FF7AB6", stroke_opacity=0.7),
+            Line(pts[1], pts[8], stroke_width=2.6, color=CYAN2, stroke_opacity=0.7),
+            Line(pts[3], pts[11], stroke_width=2.6, color=CYAN2, stroke_opacity=0.7),
+            Line(pts[5], pts[14], stroke_width=2.6, color=CYAN2, stroke_opacity=0.7),
+            Line(pts[0], pts[6], stroke_width=2.6, color=VIOLET2, stroke_opacity=0.7),
         )
         self.play(LaggedStart(*[Create(e) for e in new_edges], lag_ratio=0.2), run_time=1.2)
         self.brain_new = new_edges
-        know = Text("knowledge lives in the structure itself", font_size=22, color=CYAN).set_x(4.2).set_y(2.7)
+        know = Text("knowledge lives in the structure itself", font_size=22, color=VIOLET2).set_x(4.2).set_y(2.7)
         self.play(FadeIn(know, shift=UP*0.2), run_time=0.6)
         self.wait(0.4)
         self.play(FadeOut(know), run_time=0.4)
@@ -178,8 +186,8 @@ class NeuralBrain(Scene):
                         font_size=27, color=WHITEISH).set_y(-2.55)
         self.play(FadeOut(self.note), FadeIn(new_note), run_time=0.5)
         self.note = new_note
-        frozen = Text("FROZEN", font_size=24, color=CYAN, weight=BOLD).set_x(-3.1).set_y(2.7)
-        box = SurroundingRectangle(frozen, color=CYAN, buff=0.18)
+        frozen = Text("FROZEN", font_size=24, color=VIOLET2, weight=BOLD).set_x(-3.1).set_y(2.7)
+        box = SurroundingRectangle(frozen, color=VIOLET2, buff=0.18)
         self.play(*[e.animate.set_stroke(opacity=0.10) for e in ann_edges],
                   Create(box), FadeIn(frozen), run_time=0.8)
         self.freeze_objs = VGroup(frozen, box)
@@ -199,13 +207,13 @@ class NeuralBrain(Scene):
         groups = VGroup()
         for i, (p, gb, frac) in enumerate(rows):
             y = y0 - i * 1.15
-            pnum = Text(p, font_size=40, color=PINK, weight=BOLD).set_x(-5.2).set_y(y)
+            pnum = Text(p, font_size=40, color=CYAN2, weight=BOLD).set_x(-5.2).set_y(y)
             arrow = Text("→", font_size=34, color=DIM).set_x(-3.9).set_y(y)
-            size = Text(gb, font_size=30, color=CYAN).set_x(-2.7).set_y(y)
-            track = Rectangle(width=5.0, height=0.34, color="#23232B",
-                              fill_color="#16161C", fill_opacity=1, stroke_width=1).set_x(2.0).set_y(y)
+            size = Text(gb, font_size=30, color=VIOLET2).set_x(-2.7).set_y(y)
+            track = Rectangle(width=5.0, height=0.34, color=PANEL2,
+                              fill_color=PANEL, fill_opacity=1, stroke_width=1).set_x(2.0).set_y(y)
             bar = Rectangle(width=5.0*frac, height=0.34, fill_opacity=1, stroke_width=0)
-            bar.set_color_by_gradient(PINK, CYAN)
+            bar.set_color_by_gradient(CYAN, VIOLET2)
             bar.set_x(2.0 - 5.0/2 + (5.0*frac)/2).set_y(y)
             groups.add(VGroup(pnum, arrow, size, track, bar))
         self.play(LaggedStart(*[FadeIn(g[:4]) for g in groups], lag_ratio=0.15), run_time=1.0)
@@ -213,9 +221,9 @@ class NeuralBrain(Scene):
 
         # consequences
         cons = VGroup(
-            Text("↑ accuracy", font_size=26, color=CYAN),
-            Text("↑ knowledge", font_size=26, color=CYAN),
-            Text("↓ hallucinations", font_size=26, color=PINK),
+            Text("↑ accuracy", font_size=26, color=VIOLET2),
+            Text("↑ knowledge", font_size=26, color=VIOLET2),
+            Text("↓ hallucinations", font_size=26, color=CYAN2),
             Text("↑ cost & size", font_size=26, color=DIM),
         ).arrange(RIGHT, buff=0.7).set_y(-2.7)
         self.play(LaggedStart(*[FadeIn(c, shift=UP*0.2) for c in cons], lag_ratio=0.15), run_time=1.0)
@@ -225,7 +233,7 @@ class NeuralBrain(Scene):
     def closing(self):
         l1 = Text("Both learn by reshaping connections.", font_size=38, color=WHITEISH, weight=BOLD)
         l2 = Text("One freezes when training ends — the other never stops.",
-                  font_size=30, color=CYAN)
+                  font_size=30, color=VIOLET2)
         g = VGroup(l1, l2).arrange(DOWN, buff=0.35).move_to(ORIGIN)
         self.play(Write(l1), run_time=1.1)
         self.play(FadeIn(l2, shift=UP*0.2), run_time=0.8)

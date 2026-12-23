@@ -12,20 +12,21 @@ casings; `frame.md` wins). Bind its palette/typography onto `:root`; use its **e
 never invent. After authoring, verify every hex in the HTML is in the spec and every font matches.
 
 ## The YUV.AI frame
-Use the bundled **[../assets/FRAME.md](../assets/FRAME.md)** — YUV.AI Neon Phoenix:
-- canvas **rich-black `#0A0A0A`** (default) or **white** — never grey
-- **pink `#FF1464`** + **cyan `#00E5FF`** in a **lead/counter** relationship (one leads per frame)
-- **rainbow** (amber→pink→violet→cyan) **only** in the phoenix mark + the neural-net field — never a UI wash; UI gradients are **pink→cyan**
-- **Anton** uppercase (`letter-spacing:0`) + **Inter** body + **JetBrains Mono** readouts
-- glow in moderation (hero + primary CTA + 1–2 accents)
-- a **Fly High throughline** per video: HUD strip, phoenix mark, "LET'S FLY HIGH", flight copy
+Use the bundled **[../assets/FRAME.md](../assets/FRAME.md)** — YUV.AI Neon Studio, a translation
+of `yuv-design-system` (that skill wins on any difference; never add a colour or font here):
+- grounds: **studio black** `#08080C` with violet and cyan light, or **paper white** for dense frames
+- light and accents: **cyan** `#17BCCF` / `#5DE1EE` and **violet-blue** `#4645AA` / `#7A6BFF`, nothing else
+- **one gradient word** (`#17BCCF → #7A6BFF`) per headline at most
+- Hebrew **Assistant 700**; English **Inter Tight 500** + **Inter** + **JetBrains Mono**; Karantina and Anton only for short lockups
+- cards radius 28–36 with no shadow on black, pills 999; a **white pill** with the glow ring for the one call to action
+- the **real phoenix** resolving from blocks, the mark and name bottom-end, the link set on the closer
 
-The full spec carries six **Frame Treatments** (cover, feature stat, statement, catalog, pipeline,
-closing) and a pre-render self-audit. Format = YAML frontmatter (colors / typography ramp in `cqw`
+The full spec carries seven **Frame Treatments** (cover, feature number, statement, card catalog,
+pipeline, loud tile, closing) and a pre-render self-audit. Format = YAML frontmatter (colors / typography ramp in `cqw`
 / components) + markdown. In a fixed-1920 composition, author px directly (`cqw × 19.2 = px`).
 
 ## Adapting another frame.md pack (e.g. HeyGen's gallery)
 HeyGen ships frame packs (Coral, Capsule, Cartesian…) at hyperframes.dev/design. To rebrand one to
 YUV.AI: keep its **structure** (frontmatter keys, treatments, the container-type:size law, the
-"numerals come from the script" rule) and **swap the atoms** — colors → Neon tokens, Bebas/serif →
-Anton, add the neural-net field + glow + lead/counter rules. The bundled FRAME.md was built this way.
+"numerals come from the script" rule) and **swap the atoms** for the yuv-design-system tokens and
+fonts. The bundled FRAME.md was built this way.

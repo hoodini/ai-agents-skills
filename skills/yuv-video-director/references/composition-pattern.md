@@ -8,7 +8,7 @@ The canonical `index.html` that combines all engines (this is exactly what shipp
 z0   #net      — neural-net phoenix field (full duration, canvas, seekable)
 z5   #mvid     — Manim render as <video class="clip" muted playsinline>  (body beat)
 z10  .scene    — HyperFrames intro/outro clips (transparent bg, .scrim for contrast)
-z50  #flash    — neon pink→cyan flash transition on each scene boundary
+z50  #flash    — a quick dip to black on each scene boundary
 z60  #fade     — black, fades in only on the final 0.6s
 ```
 The Manim video is opaque, so it covers the field during its window — run the field full-duration

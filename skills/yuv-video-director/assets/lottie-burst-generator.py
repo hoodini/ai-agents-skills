@@ -1,6 +1,6 @@
-"""Generate a looping 'phoenix-burst' Bodymovin Lottie (radiating rainbow rays + rings).
+"""Generate a looping 'phoenix-burst' Bodymovin Lottie (radiating cyan and violet rays + rings).
 Loops every CYCLE frames across OP frames so HyperFrames' goToAndStop(t*1000) shows a live
-burst at any composition time. Renders in lottie-web (verified). Full phoenix palette."""
+burst at any composition time. Renders in lottie-web (verified). Neon Studio colours."""
 import json, math
 
 W = H = 400
@@ -10,10 +10,9 @@ CYCLE = 60          # 2s per burst
 CYCLES = 22
 OP = CYCLE * CYCLES  # 1320 frames ≈ 44s, covers any comp time
 
-# phoenix palette stops as normalized RGBA
+# Neon Studio lights (yuv-design-system section 1) as normalized RGBA
 PHX = [
-    (0xF9,0xAD,0x45),(0xF7,0x88,0x44),(0xF0,0x66,0x4E),(0xDE,0x60,0x92),
-    (0xFF,0x14,0x64),(0x8B,0x45,0x9A),(0x7C,0x3A,0xED),(0x4E,0x7D,0xB7),(0x00,0xE5,0xFF),
+    (0x5D,0xE1,0xEE),(0x17,0xBC,0xCF),(0x7A,0x6B,0xFF),(0x46,0x45,0xAA),(0x7A,0x6B,0xFF),(0x17,0xBC,0xCF),
 ]
 def rgba(c): return [round(c[0]/255,4), round(c[1]/255,4), round(c[2]/255,4), 1]
 
@@ -81,8 +80,8 @@ for i in range(RAYS):
     })
     ind += 1
 
-# 3 expanding rings, staggered, alternating pink/cyan/amber
-ring_cols = [(0xFF,0x14,0x64),(0x00,0xE5,0xFF),(0xF9,0xAD,0x45)]
+# 3 expanding rings, staggered, cyan / violet / light cyan
+ring_cols = [(0x17,0xBC,0xCF),(0x7A,0x6B,0xFF),(0x5D,0xE1,0xEE)]
 for r in range(3):
     c = ring_cols[r]
     op_kf = kf_ring_opacity()
