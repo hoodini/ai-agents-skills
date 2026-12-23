@@ -558,9 +558,16 @@ def dummy_meshes(K):
     if K.get('stubble'):
         h.ell((0, 0.045, 0.045), (0.086, 0.086, 0.06), (0.52, 0.42, 0.36), 10, 6)
     hat = K.get('hat')
-    if hat == 'kippah':                                      # knitted kippah on the back of the crown
-        h.ell((0, -0.06, 0.25), (0.066, 0.066, 0.022), (0.80, 0.70, 0.52), 12, 6)
-        h.ell((0, -0.06, 0.252), (0.045, 0.045, 0.022), (0.50, 0.38, 0.26), 12, 6)
+    if hat == 'kippah':                                      # small knitted kippah, flat on the back of the crown
+        def on_hair(r, k, up, n=16):                         # a point on the hair ellipsoid, r from the kippah's centre
+            a = 2 * math.pi * k / n
+            x, y = r * math.cos(a), -0.078 + r * math.sin(a)
+            return (x, y, 0.15 + 0.11 * math.sqrt(1 - (x / 0.10) ** 2 - ((y + 0.018) / 0.112) ** 2) + up)
+        beige, brown = (0.62, 0.49, 0.33), (0.26, 0.17, 0.10)
+        for r0, r1, u0, u1, col in ((0.001, 0.015, 0.006, 0.006, beige), (0.015, 0.024, 0.006, 0.006, brown),
+                                    (0.024, 0.038, 0.006, 0.005, beige), (0.038, 0.046, 0.005, -0.002, brown)):
+            for k in range(16):
+                h.poly((on_hair(r0, k, u0), on_hair(r1, k, u1), on_hair(r1, k + 1, u1), on_hair(r0, k + 1, u0)), col)
     elif hat == 'cap':
         h.ell((0, -0.01, 0.17), (0.104, 0.116, 0.10), tone(K['top'], 0.7))
         h.box(-0.08, 0.08, 0.08, 0.20, 0.175, 0.19, tone(K['top'], 0.7))
