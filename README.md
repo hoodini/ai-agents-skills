@@ -175,7 +175,7 @@ The YUV.AI design system is at version 5 and lives in a private repo. The looks 
 
 Builds open-slide presentation decks in Yuval Avidani's signature style: 4-act narrative arc (Boarding → Ascent → Cruise → Descent), Yuval voice (plain-language, no jargon, ≤8–12 word bullets, define every name), the flight-themed `JourneyBar` unifying every slide, reusable `UseCase` / `CaseStudy` / `LessonsGrid` templates, and an automatic orchestration of nano-banana cinematic hero images + Hyperframes video moments + Mermaid technical diagrams.
 
-The deck uses the YUV.AI Neon Studio look: black stage, white type, cyan and violet-blue light, paper pages for reading. For another brand, swap the design tokens at the top of the templates.
+The deck uses the YUV.AI Neon Studio look: black stage, white type, cyan and violet-blue light, paper pages for reading. For another brand, swap the tokens listed in its SKILL.md.
 
 🔗 **[View yuv-decks →](skills/yuv-decks/SKILL.md)**
 
