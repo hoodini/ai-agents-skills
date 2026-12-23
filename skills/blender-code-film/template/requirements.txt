@@ -1,0 +1,6 @@
+numpy
+scipy
+numba
+opencv-python
+OpenEXR
+Pillow
