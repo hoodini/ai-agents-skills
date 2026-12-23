@@ -157,7 +157,7 @@ The hero video lives fixed across the whole page — moving the mouse left-right
 - **Clickable scroll-spy navbar** + scroll-to-top button + favicon set from the logo
 - **12-step verification gate** before reporting done
 
-Reference implementation: <https://github.com/hoodini/bamba> (Israeli RTL site for the snack "במבה" — the original build this skill was distilled from).
+Distilled from a real build: a right-to-left Israeli site for the snack "במבה".
 
 🔗 **[View cinematic-scrub-landing →](skills/cinematic-scrub-landing/SKILL.md)**
 
@@ -179,7 +179,7 @@ The structure is the part to reuse. The colours inside the skill are an older YU
 
 🔗 **[View yuv-decks →](skills/yuv-decks/SKILL.md)**
 
-Reference implementation: <https://github.com/hoodini/build-agents-that-ship> (the NICE pre-hackathon "Build Agents That Ship" deck, May 2026).
+Distilled from a real talk: the NICE pre-hackathon "Build Agents That Ship" deck, May 2026.
 
 ---
 
@@ -614,7 +614,7 @@ Agent Skills work with these AI coding agents:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yuval-avidani/ai-agents-skills.git
+git clone https://github.com/hoodini/ai-agents-skills.git
 ```
 
 ### 2. Copy Skills to Your Project
