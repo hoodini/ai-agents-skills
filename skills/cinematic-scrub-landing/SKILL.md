@@ -204,7 +204,7 @@ Must include:
 
 - `html { scroll-behavior: smooth; }` + `section[id] { scroll-margin-top: 90px; }` so anchored sections don't land under the fixed nav.
 - `body` background = `background` color (fallback if video fails). Cursor = `crosshair`. Default font = body sans.
-- `.liquid-glass` / `.liquid-glass-strong` — backdrop-blur + saturate + inset-light border + masked gradient edge highlight. Strong variant uses an inset glow tinted with `accent`.
+- `.dark-glass` / `.dark-glass-strong` — backdrop-blur + saturate + inset-light border + masked gradient edge highlight. Strong variant uses an inset glow tinted with `accent`.
 - `.glass-pill` — compact rounded pill with the same glass treatment for nav items and small badges.
 - `.cta-primary` — brand CTA: `linear-gradient(135deg, accent-light, accent, accent-shade)` + accent-color glow shadow that intensifies on hover + `translateY(-1px)` lift.
 - `.brand-mark` — small square/circle for tiny logo marks if no SVG is provided.
@@ -361,7 +361,7 @@ Cream paper background with subtle dotted micro-pattern (masked at edges). Giant
 
 ![roast](assets/04-dark-pricing.png)
 
-Dark background with radial accent + accent2 glows in opposite corners, plus the masked grid texture. Floating motif SVGs at very low opacity. Headline panel: `liquid-glass-strong` rounded panel with accent-glow heading. Side label: `glass-pill` with thematic icon + one-line phrase. Body: **three pricing cards with three DIFFERENT visual treatments** (this variety is essential — never three identical cards):
+Dark background with radial accent + accent2 glows in opposite corners, plus the masked grid texture. Floating motif SVGs at very low opacity. Headline panel: `dark-glass-strong` rounded panel with accent-glow heading. Side label: `glass-pill` with thematic icon + one-line phrase. Body: **three pricing cards with three DIFFERENT visual treatments** (this variety is essential — never three identical cards):
 1. **Light card** — cream paper with accent border, peanut-brown dark text, dashed-stamp badge top-right, classic price numeral, dark CTA button.
 2. **Highlighted card** — accent-color gradient background, slightly larger (negative margin top to lift), `.ribbon` at top-right, accent2 huge price numeral, accent2 CTA with intense glow.
 3. **Dark card** — dark with accent2 trim, accent2 numeral with glow, motif icon, `cta-primary` button.
@@ -387,7 +387,7 @@ For tech / SaaS / B2B where one of the beats is "how it works". Dark background,
 3. **Each non-hero section is fully opaque** with its own background class. Never use a partial scrim to "let the hero peek through" all sections — that's monotony pretending to be art.
 4. **Each section has its own visual identity.** Different background, different palette emphasis, different layout pattern. Five sections must not look like five variations of one card grid.
 5. **The narrative arc drives section order.** Start with the emotion `BRAND_CONTEXT` establishes; end with action.
-6. **Headlines stay readable on busy backgrounds.** Every floating text block (heading, quote, subtitle, cursor cue, badge) is wrapped in a panel — `liquid-glass-strong` over dark sections, white/cream card over light sections, `glass-pill` for small cues. No text floats naked over busy textures.
+6. **Headlines stay readable on busy backgrounds.** Every floating text block (heading, quote, subtitle, cursor cue, badge) is wrapped in a panel — `dark-glass-strong` over dark sections, white/cream card over light sections, `glass-pill` for small cues. No text floats naked over busy textures.
 7. **Headline max sizes**: hero ≤ 78px desktop (so the product/subject stays visible). Section headings ≤ 108px. Final CTA ≤ 148px (nothing else competes).
 8. **Palette cohesion**: warm brand → no cool tones except tiny accents; cool brand → no warm tones except tiny accents. **Never use `#FFFFFF` for text** — always use the project's `cream` value.
 9. **Logo treatment**: use the logo file as-is. Don't invert, don't tint, don't crop, don't wrap in a competing colored box. Sizing: nav `h-9` / hero attribution `h-12` / final-CTA attribution `h-16` / mini-footer `h-6`.
