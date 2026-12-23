@@ -5,20 +5,20 @@
 ### An agent skill + interactive webapp that turn any video into a captioned cinematic showcase — with a human-in-the-loop transcript review the agent waits for automatically.
 
 <p>
-  <img alt="status" src="https://img.shields.io/badge/status-beta-ff3da6?style=for-the-badge"/>
-  <img alt="languages" src="https://img.shields.io/badge/captions-EN%20%2B%20HE%20%2B%20any-ffd24a?style=for-the-badge"/>
-  <img alt="ai" src="https://img.shields.io/badge/AI-faster--whisper%20%2B%20WebLLM-00ff8a?style=for-the-badge"/>
-  <img alt="license" src="https://img.shields.io/badge/license-MIT-8b5cf6?style=for-the-badge"/>
+  <img alt="status" src="https://img.shields.io/badge/status-beta-17BCCF?style=for-the-badge"/>
+  <img alt="languages" src="https://img.shields.io/badge/captions-EN%20%2B%20HE%20%2B%20any-7A6BFF?style=for-the-badge"/>
+  <img alt="ai" src="https://img.shields.io/badge/AI-faster--whisper%20%2B%20WebLLM-4645AA?style=for-the-badge"/>
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-2A2A58?style=for-the-badge"/>
 </p>
 
 <table>
 <tr>
-<td><img src="screenshots/01-parallax-behind-subject.jpg" alt="Hebrew red display text woven behind the speaker"/></td>
-<td><img src="screenshots/03-editorial-emphasis-glass.jpg" alt="Editorial emphasis caption in a liquid-glass pill"/></td>
+<td><img src="screenshots/01-editorial-emphasis.jpg" alt="Hebrew caption in a dark glass pill, the key word larger and in cyan"/></td>
+<td><img src="screenshots/04-highlight-marker.jpg" alt="Hebrew caption with a cyan block behind each word"/></td>
 </tr>
 <tr>
-<td><img src="screenshots/02-matrix-decode-glass.jpg" alt="Matrix-decode caption in green"/></td>
-<td><img src="screenshots/05-outro-behind-text.jpg" alt="Outro behind-subject Hebrew text"/></td>
+<td><img src="screenshots/02-matrix-decode.jpg" alt="Matrix-decode caption resolved, in cyan monospace"/></td>
+<td><img src="screenshots/03-bold-underline.jpg" alt="Hebrew caption with a cyan-to-violet underline under each word"/></td>
 </tr>
 </table>
 
@@ -51,33 +51,37 @@ is what makes this feel different from anything else in the open-source space.
 | 5 | **You** | Open the URL. The editor auto-loads the transcript + video. Edit inline (RTL aware, video synced, autosaving). Optionally enable in-browser **WebLLM** to get AI-suggested fixes per segment (Qwen 2.5-3B / Llama-3.2-3B over WebGPU). |
 | 6 | **You** | Click **`✓ APPROVE & RENDER`**. |
 | 7 | **Agent** | Server writes `transcript_review.txt` to the project and exits 0 → the agent's background task fires automatically. |
-| 8 | **Agent** | Redistributes word timings, regenerates the caption sub-composition (liquid-glass pills, alternating editorial + matrix styles), optionally runs background-removal for behind-subject text, and renders the final MP4. |
+| 8 | **Agent** | Redistributes word timings, regenerates the caption sub-composition (dark glass pills, alternating editorial + matrix styles), optionally runs background-removal for behind-subject text, and renders the final MP4. |
 
 No `continue` typed. No file moved. No npm scripts run. The user clicks one button.
 
 ---
+
+## The look
+
+The templates wear **Neon Studio**, the YUV.AI design system: near-black glass pills, white Assistant (Hebrew) or Inter (English), punch words in cyan `#5DE1EE`, and the cyan-to-violet gradient for fills and underlines. For another brand, change the colours at the top of `gen_body.py` and `host-template.html`.
 
 ## The captions are not subtitles
 
 Renders include the full HyperFrames caption library — selectable per project, soon
 selectable **per segment** (see [Roadmap](#roadmap)):
 
-- **Editorial Emphasis** — dual-font (sans body + italic serif emphasis word) on a frosted glass pill.
-- **Matrix Decode** — letters scramble for ~180 ms then resolve, in Matrix green with a soft glow.
+- **Editorial Emphasis** — the key word is larger, heavier and in cyan, on a dark glass pill.
+- **Matrix Decode** — letters scramble for ~180 ms then resolve, in cyan monospace.
 - **Kinetic Slam** — full-screen single-word slams with alternating entrance directions.
-- **Parallax Layers** — the killer one. Massive red display text that *passes behind* the
+- **Parallax Layers** — the killer one. Massive white display text that *passes behind* the
   subject. We background-remove the talking-head clip, drop the text on `z-index: 1`, put the
   alpha-masked subject on `z-index: 2` — text weaves around their head.
 
-Plus a **liquid blob background** (drifting magenta / cyan / gold orbs, screen-blended so
+Plus a **liquid blob background** (drifting cyan / violet / blue orbs, screen-blended so
 they glow on dark talking-heads and vanish on white app UI), **liquid morph transitions** at
 section cuts, **camera punch-ins** synced to caption beats, and **subtle film grain +
 vignette** during cinematic segments.
 
 <table>
 <tr>
-<td><img src="screenshots/06-liquid-blobs.jpg" alt="Liquid blob background glowing on a dark scene"/><br/><sub>Liquid blob background — glows on dark, invisible over white</sub></td>
-<td><img src="screenshots/04-talking-head-outro.jpg" alt="Talking-head outro with caption pill"/><br/><sub>Liquid-glass pill caption over the talking-head outro</sub></td>
+<td><img src="screenshots/05-neon-glow.jpg" alt="Neon glow caption style"/><br/><sub>Neon Glow: white text with a violet bloom</sub></td>
+<td><img src="screenshots/06-typewriter.jpg" alt="Typewriter caption style"/><br/><sub>Typewriter: a cyan caret after each word</sub></td>
 </tr>
 </table>
 
@@ -193,7 +197,7 @@ to get a context-aware fix suggestion. Accept or dismiss inline.
 
 Click the 🎨 chip below any segment. A modal opens with **15 caption styles** in a
 3-column grid. **Hover any card to play its preview** — every style has a working
-video preview (4 from the official HyperFrames catalog, 11 bundled locally as
+video preview (2 from the official HyperFrames catalog, 13 bundled locally as
 ~50 KB MP4s).
 
 Pick what fits the moment. Examples:
@@ -374,7 +378,7 @@ skills/video-edit/
 │   ├── make_review.py            ← apply corrections + emit transcript_review.txt
 │   ├── apply_review.py           ← ingest edits, redistribute word timings
 │   ├── serve_review.py           ← the local HTTP review server (Approve & Render)
-│   ├── gen_body.py               ← liquid-glass caption-body generator
+│   ├── gen_body.py               ← dark glass caption-body generator
 │   ├── host-template.html        ← HyperFrames host composition (full layered render)
 │   ├── liquid-blobs.html         ← drifting blob background sub-composition
 │   ├── caption-parallax-outro-en.html
@@ -397,9 +401,9 @@ This skill has produced:
   Editorial Emphasis → Parallax Layers → Matrix Decode → Kinetic Slam CTA) showcasing each
   HyperFrames caption style. Background-removed subject, behind-text effect, viewfinder HUD.
 - A 2-minute-47-second tutorial featuring talking-head intro, screen-recording body, talking-head
-  outro, and an animated end card. Captions in liquid-glass pills shifted left to clear a
+  outro, and an animated end card. Captions in glass pills shifted left to clear a
   bottom-right webcam PiP, with behind-subject text on both the intro and outro talking-heads.
-- A 2-minute-59-second Hebrew showcase with full RTL captions, Rubik typography, behind-subject
+- A 2-minute-59-second Hebrew showcase with full RTL captions, behind-subject
   "שבוע טוב / נתראה / תגיבו" Hebrew text on the outro talking-head, and Whisper-mishear
   corrections (e.g. `קלוט → קלוד`, `המאמם → המהמם`, `אישות → שוט`).
 
@@ -415,8 +419,8 @@ All three were rendered end-to-end from the same agent skill with no manual scri
   3-column modal with all 15 HyperFrames styles. Click to assign, saves to
   `caption_styles.json` sidecar + inline `::style=<id>` markers in `transcript_review.txt`.
   Round-trips through `apply_review.py` → `gen_body.py`.
-- [x] **Style-preview grid** — every style card has a working video preview. 4 use the
-  official HyperFrames catalog on heygen CDN, 11 ship as ~50 KB local clips under
+- [x] **Style-preview grid** — every style card has a working video preview. 2 use the
+  official HyperFrames catalog on heygen CDN, 13 ship as ~50 KB local clips under
   `transcript-editor/previews/`. Hover any card to play.
 - [x] **Render adapters for all 15 styles** — 13 render natively in the body pill
   (editorial-emphasis, matrix-decode, typewriter, neon-glow, split-reveal, mask-wipe,

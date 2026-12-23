@@ -1,6 +1,6 @@
 ---
 name: video-edit
-description: Edit any video into a captioned showcase — transcribe (any language, defaults to large-v3), present a transcript_review.txt for the user to fix mishears BEFORE rendering, then build a HyperFrames composition with liquid-glass caption pills, liquid blob background, liquid morph wipes, optional behind-subject text via background removal, and render the final video. Use whenever the user provides a video file and asks to edit it, caption it, add subtitles, fix existing captions, make a reel/promo/captioned tutorial, or "do the same" pattern as a prior captioned video. Supports English, Hebrew, and any Whisper-supported language. **Renders both 16:9 (YouTube / horizontal) and 9:16 (TikTok / Instagram Reels / YouTube Shorts) from the SAME 16:9 source** — vertical mode uses a centered footage strip with a blurred backdrop + liquid blobs and a vertical-tuned caption pill, no need to re-shoot. THE PIPELINE PAUSES FOR USER APPROVAL on the transcript before final render — this is the support mechanism for getting captions perfect (especially Hebrew). Pairs with hyperframes, hyperframes-cli, hyperframes-registry, and yuv-design-system skills.
+description: Edit any video into a captioned showcase — transcribe (any language, defaults to large-v3), present a transcript_review.txt for the user to fix mishears BEFORE rendering, then build a HyperFrames composition with dark glass caption pills, liquid blob background, liquid morph wipes, optional behind-subject text via background removal, and render the final video. Use whenever the user provides a video file and asks to edit it, caption it, add subtitles, fix existing captions, make a reel/promo/captioned tutorial, or "do the same" pattern as a prior captioned video. Supports English, Hebrew, and any Whisper-supported language. **Renders both 16:9 (YouTube / horizontal) and 9:16 (TikTok / Instagram Reels / YouTube Shorts) from the SAME 16:9 source** — vertical mode uses a centered footage strip with a blurred backdrop + liquid blobs and a vertical-tuned caption pill, no need to re-shoot. THE PIPELINE PAUSES FOR USER APPROVAL on the transcript before final render — this is the support mechanism for getting captions perfect (especially Hebrew). Pairs with hyperframes, hyperframes-cli, hyperframes-registry, and yuv-design-system skills.
 ---
 
 # Video Edit — Captioned Showcase Pipeline
@@ -15,7 +15,7 @@ This is the more general video sibling to `yuv-viral-video`. The split:
 - `yuv-viral-video` — opinionated YUV.AI viral-short pipeline (MrBeast pacing, signature editorial style)
 - `video-edit` — general captioned editor with transcript-review-before-render (Hebrew + English + any Whisper language)
 
-For YUV.AI-branded captioned video, pair this skill with `yuv-design-system` (Neon mode for type/palette decisions). For generic / third-party captioned video, this skill works standalone.
+For YUV.AI-branded captioned video, pair this skill with `yuv-design-system` (Neon Studio, v5: the templates here already wear it). For generic / third-party captioned video, this skill works standalone.
 
 ## When to invoke
 
@@ -79,7 +79,7 @@ Final render lands at `~/Documents/yuv-projects/videos/<slug>/renders/<name>_FIN
    ```bash
    ffmpeg -y -i source.mp4 -c:v libx264 -preset medium -crf 18 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart -c:a copy footage.mp4
    ```
-9. **Re-load the (edited) transcript** and generate the body sub-composition via `references/gen_body.py`. The generator emits the full `compositions/components/caption-body.html` with editorial + matrix alternating in liquid-glass pills, anchored lower-left-of-centre (clears bottom-right webcam PiPs).
+9. **Re-load the (edited) transcript** and generate the body sub-composition via `references/gen_body.py`. The generator emits the full `compositions/components/caption-body.html` with editorial + matrix alternating in dark glass pills, anchored lower-left-of-centre (clears bottom-right webcam PiPs).
 10. **Wire the host `index.html`** from `references/host-template.html`. Layer order (z-index, NOT track-index):
     - z0: footage `.cam-bg`
     - z1: liquid blob background (`compositions/liquid-blobs.html`, `mix-blend-mode: screen`, full duration)
@@ -87,6 +87,7 @@ Final render lands at `~/Documents/yuv-projects/videos/<slug>/renders/<name>_FIN
     - z3: subject cut-out `.cam-out` / `.cam-sub` (with matching `data-media-start`)
     - z6: body captions
     - z46: progress bar + flash + liquid morph wipe
+    If a segment uses `kinetic-slam` or `parallax-layers`, install the component (`npx hyperframes add caption-kinetic-slam`, `npx hyperframes add caption-parallax-layers`) and run `python references/brand_registry_captions.py` in the project folder. They arrive in gold and red; the script puts them in the brand colours and fonts.
 11. **Lint** — `npx hyperframes lint`. Must be 0 errors. Common fixes: GSAP/CSS transform conflict on the wipe element (use `xPercent/yPercent` or remove the CSS transform); overlapping tweens on the same property (add `overwrite: "auto"`).
 12. **Render** — `npx hyperframes render --quality standard --fps 30 --output renders/<name>_FINAL.mp4`. Standard is the right delivery target — `high` roughly doubles render time. Verify with 6–8 spot-check frames from across the timeline before reporting done.
 
@@ -106,7 +107,8 @@ To deliver **both** 16:9 and 9:16 in one go, run two render commands (in paralle
 ## Critical rules
 
 - **Never render the final without explicit transcript approval.** The review step is the whole point.
-- For Hebrew: `large-v3` + `language="he"` + `direction: rtl` + Rubik (700 + 900 for editorial dual-weight emphasis).
+- For Hebrew: `large-v3` + `language="he"` + `direction: rtl` + Assistant (700 + 800 for editorial dual-weight emphasis); Karantina 700 only for big display words (outro, behind-subject).
+- **Brand:** the templates use Neon Studio: dark glass pill, white text, punch words in cyan `#5DE1EE`, the cyan-to-violet gradient for fills. No pink, no gold, no green. For another brand, swap the colours, not the structure.
 - Caption pills always need an opaque dark backing — bare light text vanishes on white app UI.
 - Centre caption pills horizontally but shift the centre x-coord left (e.g. `left: 720px`) when the footage has a bottom-right webcam PiP.
 - The behind-subject cut-out clip MUST carry `data-media-start` matching its `data-start` (or matching the offset from the source if the clip was extracted), or the cut-out plays from frame 0 and desyncs.
@@ -123,7 +125,7 @@ To deliver **both** 16:9 and 9:16 in one go, run two render commands (in paralle
 | `references/serve_review.py` | **Local review server** — auto-loads editor, blocks until user clicks Approve & Render, then writes `transcript_review.txt` and exits (signals the agent) |
 | `references/make_review.py` | Apply corrections + emit `transcript_review.txt` (file-mode fallback) |
 | `references/apply_review.py` | Parse edited review file, redistribute word timings, update `transcript.json` |
-| `references/gen_body.py` | Caption-body generator (editorial + matrix in liquid-glass pills) |
+| `references/gen_body.py` | Caption-body generator (editorial + matrix in dark glass pills) |
 | `references/host-template.html` | **16:9** host composition with liquid effects + transition wipe |
 | `references/host-template-vertical.html` | **9:16** host (1080×1920) — TikTok / Reels / Shorts layout: blurred bg, centered 16:9 footage strip, captions below, brand chip top-right |
 | `references/gen_body_vertical.py` | Caption-body generator tuned for vertical (centered pill, larger fonts, narrower max-width) |

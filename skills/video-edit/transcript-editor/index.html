@@ -7,21 +7,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;700&family=Anton&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=Assistant:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0a0a12;
-        --panel: #14141c;
-        --panel-2: #1d1d28;
-        --line: #2a2a38;
-        --ink: #f5f0d0;
-        --muted: #8a8a98;
-        --pink: #ff3da6;
-        --yellow: #ffd24a;
-        --green: #00ff8a;
-        --red: #ff5d8f;
+        /* Neon Studio (yuv-design-system v5) */
+        --bg: #08080C; --panel: #14141B; --panel-2: #1D1D26;
+        --line: rgba(255,255,255,.1);
+        --ink: #FFFFFF; --muted: #B9B9C9;
+        --cyan: #17BCCF; --cyan-2: #5DE1EE; --violet-2: #7A6BFF;
+        --red: #FF6B85;
+        --head: "Inter Tight", "Inter", sans-serif;
       }
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body {
@@ -44,14 +41,14 @@
       }
       .brand {
         display: flex; align-items: center; gap: 12px;
-        font-family: "Anton", sans-serif;
-        font-size: 20px; letter-spacing: 0.04em; color: var(--pink);
+        font-family: var(--head);
+        font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: #fff;
         cursor: pointer;
         background: transparent; border: 0; padding: 0;
       }
-      .brand:hover { color: var(--yellow); }
-      .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
-      .brand:hover .dot { background: var(--yellow); }
+      .brand:hover { color: var(--cyan-2); }
+      .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); }
+      .brand:hover .dot { background: var(--cyan-2); }
 
       .nav-sep { width: 1px; height: 24px; background: var(--line); }
 
@@ -70,9 +67,9 @@
       .project-chip {
         display: flex; align-items: center; gap: 8px;
         padding: 7px 12px;
-        background: rgba(0, 255, 138, 0.06);
-        border: 1px solid rgba(0, 255, 138, 0.25);
-        color: var(--green);
+        background: rgba(23, 188, 207, .1);
+        border: 1px solid rgba(23, 188, 207, .4);
+        color: var(--cyan-2);
         font-family: "JetBrains Mono", "Courier New", monospace;
         font-size: 12px;
       }
@@ -85,7 +82,7 @@
         font-family: "Inter", sans-serif;
         white-space: nowrap;
       }
-      .header-status.dirty { color: var(--yellow); }
+      .header-status.dirty { color: var(--cyan-2); }
 
       /* ── Upload screen ── */
       .upload {
@@ -95,8 +92,8 @@
         position: relative;
       }
       .upload h2 {
-        font-family: "Anton", sans-serif;
-        font-size: 56px; color: var(--yellow); letter-spacing: 0.02em;
+        font-family: var(--head);
+        font-size: 60px; font-weight: 500; color: #fff; letter-spacing: -.045em; line-height: 1;
       }
       .upload p {
         color: var(--muted); font-size: 16px;
@@ -104,20 +101,20 @@
       }
       .upload code {
         background: var(--panel); padding: 2px 8px;
-        color: var(--yellow);
+        color: var(--cyan-2);
         font-family: "JetBrains Mono", monospace; font-size: 13px;
       }
       .folder-btn {
-        padding: 22px 56px;
-        background: linear-gradient(135deg, var(--pink), #d12fb0);
-        color: var(--bg); border: 0;
-        font-family: "Anton", sans-serif;
-        font-size: 26px; letter-spacing: 0.05em;
+        padding: 18px 36px;
+        background: #fff;
+        color: #000; border-radius: 999px; border: 0;
+        font-family: var(--head);
+        font-size: 19px;
         cursor: pointer; text-transform: uppercase;
         display: inline-flex; align-items: center; gap: 16px;
         transition: filter 0.15s, transform 0.15s;
       }
-      .folder-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+      .folder-btn:hover { background: var(--cyan); }
       .folder-btn .icon { font-size: 30px; }
       .or-divider {
         color: var(--muted); font-size: 11px;
@@ -152,7 +149,7 @@
         position: relative;
         display: flex; flex-direction: column; gap: 6px;
       }
-      .recent-card:hover { border-color: var(--pink); background: var(--panel-2); transform: translateY(-1px); }
+      .recent-card:hover { border-color: var(--cyan); background: var(--panel-2); transform: translateY(-1px); }
       .recent-card .name {
         font-family: "JetBrains Mono", "Courier New", monospace;
         font-size: 13px; color: var(--ink);
@@ -164,13 +161,13 @@
         display: flex; justify-content: space-between; gap: 8px;
       }
       .recent-card .meta .flag {
-        background: rgba(255, 61, 166, 0.12); color: var(--pink);
+        background: rgba(23, 188, 207, 0.12); color: var(--cyan);
         padding: 1px 6px; font-size: 10px; font-weight: 600;
         text-transform: uppercase;
       }
       .recent-card .approved {
         font-family: "Inter", sans-serif; font-size: 10px;
-        color: var(--green); letter-spacing: 0.06em;
+        color: var(--cyan-2); letter-spacing: 0.06em;
       }
       .recent-card .actions {
         position: absolute; top: 8px; right: 8px; display: flex; gap: 4px;
@@ -182,7 +179,7 @@
         color: var(--muted); cursor: pointer;
         padding: 2px 6px; font-size: 11px;
       }
-      .recent-card .act:hover { color: var(--pink); border-color: var(--pink); }
+      .recent-card .act:hover { color: var(--cyan); border-color: var(--cyan); }
       .recents-clear {
         background: transparent; border: 0; color: var(--muted);
         font-size: 11px; cursor: pointer;
@@ -199,14 +196,14 @@
         cursor: pointer; display: flex; align-items: center; gap: 10px;
       }
       .file-btn input { display: none; }
-      .file-btn:hover { border-color: var(--pink); }
-      .file-btn.ready { border-color: var(--green); color: var(--green); }
+      .file-btn:hover { border-color: var(--cyan); }
+      .file-btn.ready { border-color: var(--cyan-2); color: var(--cyan-2); }
       .file-btn .check { display: none; }
       .file-btn.ready .check { display: inline; }
       .start-btn {
-        padding: 16px 40px; background: var(--pink); color: var(--bg);
-        border: 0; font-family: "Anton", sans-serif; font-size: 20px;
-        letter-spacing: 0.06em; cursor: pointer; opacity: 0.4;
+        padding: 14px 32px; border-radius: 999px; background: #fff; color: #000;
+        border: 0; font-family: var(--head); font-size: 17px;
+        cursor: pointer; opacity: 0.4;
         pointer-events: none; text-transform: uppercase;
       }
       .start-btn.ready { opacity: 1; pointer-events: auto; }
@@ -214,8 +211,8 @@
       /* Drop overlay */
       .drop-overlay {
         position: absolute; inset: 0;
-        background: rgba(255, 61, 166, 0.15);
-        border: 3px dashed var(--pink);
+        background: rgba(23, 188, 207, 0.15);
+        border: 3px dashed var(--cyan);
         display: none;
         align-items: center; justify-content: center;
         pointer-events: none;
@@ -223,8 +220,8 @@
       }
       .drop-overlay.active { display: flex; }
       .drop-overlay-text {
-        font-family: "Anton", sans-serif;
-        font-size: 64px; color: var(--pink); letter-spacing: 0.04em;
+        font-family: var(--head);
+        font-size: 64px; color: var(--cyan); letter-spacing: 0.04em;
         text-transform: uppercase;
       }
 
@@ -250,7 +247,7 @@
         flex-wrap: wrap;
       }
       .seg-style-btn {
-        background: rgba(255, 61, 166, 0.06);
+        background: rgba(23, 188, 207, 0.06);
         border: 1px solid var(--line);
         color: var(--muted);
         font-size: 11px; padding: 4px 9px;
@@ -261,12 +258,12 @@
         transition: all 0.15s;
       }
       .seg-style-btn:hover {
-        color: var(--pink); border-color: var(--pink);
-        background: rgba(255, 61, 166, 0.12);
+        color: var(--cyan); border-color: var(--cyan);
+        background: rgba(23, 188, 207, 0.12);
       }
       .seg-style-btn.assigned {
-        color: var(--pink); border-color: var(--pink);
-        background: rgba(255, 61, 166, 0.18);
+        color: var(--cyan); border-color: var(--cyan);
+        background: rgba(23, 188, 207, 0.18);
       }
       .seg-style-btn .chev { margin-left: 4px; opacity: 0.5; }
 
@@ -285,10 +282,10 @@
         display: flex; flex-direction: column;
         transition: border-color 0.15s, transform 0.15s;
       }
-      .style-card:hover { border-color: var(--pink); transform: translateY(-2px); }
+      .style-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
       .style-card.selected {
-        border-color: var(--pink);
-        box-shadow: 0 0 0 2px rgba(255, 61, 166, 0.3);
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 2px rgba(23, 188, 207, 0.3);
       }
       .style-card video, .style-card .no-preview {
         width: 100%; aspect-ratio: 16/9;
@@ -298,16 +295,16 @@
       .style-card .no-preview {
         display: flex; align-items: center; justify-content: center;
         color: var(--muted);
-        font-family: "Anton", sans-serif; font-size: 26px;
+        font-family: var(--head); font-size: 26px;
         letter-spacing: 0.06em;
         background:
-          radial-gradient(ellipse 60% 50% at 30% 30%, rgba(255, 61, 166, 0.15), transparent 70%),
-          radial-gradient(ellipse 60% 50% at 70% 70%, rgba(139, 92, 246, 0.18), transparent 70%),
-          #0a0a16;
+          radial-gradient(ellipse 60% 50% at 30% 30%, rgba(23, 188, 207, 0.15), transparent 70%),
+          radial-gradient(ellipse 60% 50% at 70% 70%, rgba(122, 107, 255, .22), transparent 70%),
+          #14141B;
       }
       .style-card .info { padding: 10px 14px; flex: 1; }
       .style-card .label {
-        font-family: "Anton", sans-serif;
+        font-family: var(--head);
         font-size: 17px; letter-spacing: 0.04em;
         color: var(--ink); text-transform: uppercase;
       }
@@ -323,13 +320,13 @@
         font-family: "Inter", sans-serif;
         text-transform: uppercase;
       }
-      .style-card .badge.ready { background: var(--green); color: var(--bg); }
-      .style-card .badge.soon { background: var(--yellow); color: var(--bg); }
-      .style-card .badge.default { background: var(--pink); color: var(--bg); }
+      .style-card .badge.ready { background: var(--cyan-2); color: #000; }
+      .style-card .badge.soon { background: var(--violet-2); color: #000; }
+      .style-card .badge.default { background: var(--cyan); color: #000; }
       .segment:hover { background: var(--panel-2); }
-      .segment.active { border-color: var(--pink); background: var(--panel-2); }
+      .segment.active { border-color: var(--cyan); background: var(--panel-2); }
       .segment.dirty {
-        border-left: 3px solid var(--yellow); padding-left: 14px;
+        border-left: 3px solid var(--cyan-2); padding-left: 14px;
       }
       .seg-time {
         color: var(--muted); font-size: 12px;
@@ -337,7 +334,7 @@
       }
       .seg-text {
         background: transparent; color: var(--ink);
-        font-family: "Rubik", "Inter", sans-serif;
+        font-family: "Assistant", "Inter", sans-serif;
         font-size: 16px; line-height: 1.45;
         outline: none; border: 0; width: 100%; resize: none; overflow: hidden;
         min-height: 24px; direction: auto; text-align: start; padding: 2px 0;
@@ -351,18 +348,18 @@
         background: transparent; border: 0; color: var(--muted);
         cursor: pointer; padding: 4px 8px; font-size: 16px; line-height: 1;
       }
-      .seg-action:hover { color: var(--pink); }
+      .seg-action:hover { color: var(--cyan); }
       .seg-action.hidden { display: none; }
       .seg-suggestion {
         grid-column: 2; margin-top: 8px; padding: 10px 14px;
-        background: rgba(255, 210, 74, 0.08);
-        border-left: 3px solid var(--yellow);
-        font-size: 15px; color: var(--yellow);
-        direction: auto; font-family: "Rubik", "Inter", sans-serif;
+        background: rgba(122, 107, 255, .14);
+        border-left: 3px solid var(--cyan-2);
+        font-size: 15px; color: var(--cyan-2);
+        direction: auto; font-family: "Assistant", "Inter", sans-serif;
       }
       .seg-suggestion .actions { display: flex; gap: 8px; margin-top: 10px; direction: ltr; }
       .seg-suggestion button {
-        background: var(--yellow); color: var(--bg); border: 0;
+        background: var(--violet-2); color: #000; border: 0;
         padding: 4px 14px; font-size: 12px; font-weight: 700;
         cursor: pointer; font-family: "Inter", sans-serif;
         letter-spacing: 0.04em; text-transform: uppercase;
@@ -387,10 +384,11 @@
         text-align: left; font-size: 14px;
         font-family: "Inter", sans-serif; font-weight: 500;
       }
-      .tool-btn:hover { border-color: var(--pink); }
+      .tool-btn:hover { border-color: var(--cyan); }
+      .tool-btn.primary:hover { background: var(--cyan); border-color: var(--cyan); }
       .tool-btn.primary {
-        background: var(--pink); color: var(--bg); border-color: var(--pink);
-        font-family: "Anton", sans-serif; font-size: 16px;
+        background: #fff; color: #000; border-color: #fff; border-radius: 999px;
+        font-family: var(--head); font-size: 16px;
         text-align: center; letter-spacing: 0.05em;
         text-transform: uppercase; font-weight: 400; padding: 14px;
       }
@@ -399,12 +397,12 @@
         font-size: 12px; color: var(--muted); border: 1px solid var(--line);
         font-family: "JetBrains Mono", monospace;
       }
-      .ai-status.loading { color: var(--yellow); }
-      .ai-status.ready { color: var(--green); }
+      .ai-status.loading { color: var(--cyan-2); }
+      .ai-status.ready { color: var(--cyan-2); }
       .ai-status.error { color: var(--red); }
       .ai-progress { height: 4px; background: var(--line); margin-top: 6px; overflow: hidden; }
       .ai-progress .fill {
-        height: 100%; background: var(--green); width: 0%; transition: width 0.3s;
+        height: 100%; background: var(--cyan-2); width: 0%; transition: width 0.3s;
       }
       .hint {
         padding: 12px 14px; font-size: 12px; color: var(--muted);
@@ -412,7 +410,7 @@
       }
       .hint b { color: var(--ink); }
       .hint code {
-        background: var(--bg); padding: 1px 6px; color: var(--yellow);
+        background: var(--bg); padding: 1px 6px; color: var(--cyan-2);
         font-family: "JetBrains Mono", monospace; font-size: 11px;
       }
 
@@ -427,7 +425,7 @@
       .toast {
         background: var(--panel-2);
         border: 1px solid var(--line);
-        border-left: 4px solid var(--pink);
+        border-left: 4px solid var(--cyan);
         padding: 14px 20px;
         font-size: 14px; color: var(--ink);
         min-width: 280px; max-width: 480px;
@@ -436,9 +434,9 @@
         pointer-events: auto;
         font-family: "Inter", sans-serif;
       }
-      .toast.success { border-left-color: var(--green); }
+      .toast.success { border-left-color: var(--cyan-2); }
       .toast.error { border-left-color: var(--red); }
-      .toast.warn { border-left-color: var(--yellow); }
+      .toast.warn { border-left-color: var(--cyan-2); }
       .toast.fading { animation: slideOut 0.3s ease-in forwards; }
       .toast b { font-weight: 600; }
       .toast .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
@@ -461,8 +459,8 @@
         padding: 24px; width: 600px; max-width: 92%;
       }
       .modal h3 {
-        margin-bottom: 8px; font-family: "Anton", sans-serif;
-        color: var(--yellow); letter-spacing: 0.04em; font-size: 22px;
+        margin-bottom: 8px; font-family: var(--head);
+        color: #fff; font-weight: 500; letter-spacing: -.03em; font-size: 26px;
       }
       .modal .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
       .modal textarea, .modal input[type="text"] {
@@ -471,7 +469,7 @@
         font-family: "JetBrains Mono", monospace; font-size: 13px;
         resize: vertical; outline: none;
       }
-      .modal textarea:focus, .modal input:focus { border-color: var(--pink); }
+      .modal textarea:focus, .modal input:focus { border-color: var(--cyan); }
       .modal textarea { min-height: 220px; direction: ltr; }
       .modal input[type="text"] { margin-bottom: 10px; }
       .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
@@ -483,11 +481,19 @@
       .shortcuts-grid kbd {
         background: var(--bg); padding: 4px 10px; border: 1px solid var(--line);
         font-family: "JetBrains Mono", monospace; font-size: 12px;
-        color: var(--yellow);
+        color: var(--cyan-2);
         min-width: 60px; text-align: center;
       }
       .shortcuts-grid span { font-size: 14px; color: var(--ink); }
 
+      /* shape: 16 for cards, 999 for buttons and chips */
+      .nav-btn, .project-chip, .file-btn, .tool-btn, .seg-style-btn, .recent-card .act, .recent-card .meta .flag,
+      .style-card .badge, .seg-suggestion button { border-radius: 999px; }
+      .segment, .style-card, .recent-card, .modal-content, .toast, .hint, .ai-status, .seg-suggestion,
+      .modal textarea, .modal input[type="text"], .preview video { border-radius: 16px; }
+      .upload code, .hint code, .shortcuts-grid kbd { border-radius: 6px; }
+      .style-card .label, .folder-btn, .start-btn, .tool-btn.primary { font-weight: 600; letter-spacing: -.01em; text-transform: none; }
+      :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
       .hidden { display: none !important; }
     </style>
   </head>
@@ -495,7 +501,7 @@
     <header>
       <button class="brand" id="brand-home" title="Back to upload screen">
         <span class="dot"></span>
-        <span>HYPERFRAMES · TRANSCRIPT EDITOR</span>
+        <span>Transcript editor</span>
       </button>
       <div class="nav-sep nav-only hidden"></div>
       <button class="nav-btn nav-only hidden" id="btn-home" title="Back to upload screen">
@@ -547,7 +553,7 @@
           <input type="file" id="in-vid" accept="video/*" />
         </label>
       </div>
-      <button class="start-btn" id="start">OPEN EDITOR</button>
+      <button class="start-btn" id="start">Open editor</button>
       <div class="drop-overlay" id="drop-overlay">
         <div class="drop-overlay-text">Drop to load</div>
       </div>
@@ -566,8 +572,8 @@
             <div class="ai-progress"><div class="fill" id="ai-fill"></div></div>
           </div>
           <div class="hint">
-            <b>Workflow:</b> click a segment to seek the video, edit text inline (yellow
-            stripe = edited). Hit <b>Save</b> — when loaded from a folder it writes
+            <b>Workflow:</b> click a segment to seek the video, edit text inline (a
+            coloured stripe = edited). Hit <b>Save</b> — when loaded from a folder it writes
             <code>transcript_review.txt</code> back in place; then reply <code>continue</code>
             to your agent and it will run <code>apply_review.py</code> + re-render.
           </div>
@@ -635,9 +641,9 @@
         <h3 id="style-modal-title">Choose caption style</h3>
         <p class="sub" style="margin-bottom: 12px;">
           Pick a HyperFrames caption style for this segment. Hover any preview to
-          play. <b class="seg-style-badge ready" style="background: var(--green); color: var(--bg); padding: 1px 5px; font-size: 9px; letter-spacing: 0.08em;">READY</b>
+          play. <b class="seg-style-badge ready" style="background: var(--cyan-2); color: #000; padding: 1px 5px; font-size: 9px; letter-spacing: 0.08em;">READY</b>
           styles render with their full effect.
-          <b class="seg-style-badge soon" style="background: var(--yellow); color: var(--bg); padding: 1px 5px; font-size: 9px; letter-spacing: 0.08em;">SOON</b>
+          <b class="seg-style-badge soon" style="background: var(--violet-2); color: #000; padding: 1px 5px; font-size: 9px; letter-spacing: 0.08em;">SOON</b>
           styles preview here but fall back to the default look on render — coming next.
         </p>
         <div class="style-grid" id="style-grid"></div>
@@ -668,20 +674,17 @@
 
       // ─── Caption-style catalog ───────────────────────────────────────────
       // 13 pill styles + 2 external (kinetic-slam, parallax-layers) all render natively.
-      // Preview sources:
-      //   - Official HyperFrames catalog (4 of 15): editorial-emphasis, matrix-decode,
-      //     kinetic-slam, parallax-layers — hosted on heygen CDN.
-      //   - Local previews (11 of 15): typewriter, neon-glow, split-reveal, mask-wipe,
-      //     marquee-rail, stamp-impact, liquid-fill, glitch-rgb, soft-fade, bold-underline,
-      //     highlight-marker — extracted from our own demo render, served from ./previews/
+      // Every preview is a local file in ./previews/, rendered from the generator itself, so it
+      // shows the look you will get. The two external styles are rendered after
+      // references/brand_registry_captions.py.
       const CATALOG_PREVIEW_BASE = "https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/";
       const LOCAL_PREVIEW_BASE = "previews/";
       const STYLE_LIST = [
         { id: "auto",                label: "Auto (Rotate)",        desc: "Default — alternates Editorial Emphasis and Matrix Decode for variety.", supported: true,  badge: "default", noPreview: true },
-        { id: "editorial-emphasis",  label: "Editorial Emphasis",   desc: "Dual-font dual-weight emphasis on key word. Magazine vibe.",            supported: true,  badge: "ready", previewSrc: "catalog" },
-        { id: "matrix-decode",       label: "Matrix Decode",        desc: "Scramble decode into final glyphs. Mono green.",                        supported: true,  badge: "ready", previewSrc: "catalog", previewName: "caption-matrix-decode-v2" },
-        { id: "kinetic-slam",        label: "Kinetic Slam",         desc: "One word at a time, slams in full-screen.",                             supported: true,  badge: "ready", previewSrc: "catalog" },
-        { id: "parallax-layers",     label: "Parallax Layers",      desc: "Huge red word behind the subject. Cinematic.",                          supported: true,  badge: "ready", previewSrc: "catalog" },
+        { id: "editorial-emphasis",  label: "Editorial Emphasis",   desc: "Dual-font dual-weight emphasis on key word. Magazine vibe.",            supported: true,  badge: "ready", previewSrc: "local" },
+        { id: "matrix-decode",       label: "Matrix Decode",        desc: "Scramble decode into final glyphs. Mono, cyan.",                        supported: true,  badge: "ready", previewSrc: "local" },
+        { id: "kinetic-slam",        label: "Kinetic Slam",         desc: "One word at a time, slams in full-screen.",                             supported: true,  badge: "ready", previewSrc: "local" },
+        { id: "parallax-layers",     label: "Parallax Layers",      desc: "Huge white word behind the subject. Cinematic.",                          supported: true,  badge: "ready", previewSrc: "local" },
         { id: "typewriter",          label: "Typewriter",           desc: "Character-by-character reveal with caret.",                             supported: true,  badge: "ready", previewSrc: "local" },
         { id: "neon-glow",           label: "Neon Glow",            desc: "Pulsing neon outline with bloom.",                                      supported: true,  badge: "ready", previewSrc: "local" },
         { id: "split-reveal",        label: "Split Reveal",         desc: "Top/bottom halves slide together.",                                     supported: true,  badge: "ready", previewSrc: "local" },
@@ -692,7 +695,7 @@
         { id: "glitch-rgb",          label: "Glitch RGB",           desc: "Channel-split glitch on word change.",                                  supported: true,  badge: "ready", previewSrc: "local" },
         { id: "soft-fade",           label: "Soft Fade",            desc: "Minimal fade in/out. For quiet moments.",                               supported: true,  badge: "ready", previewSrc: "local" },
         { id: "bold-underline",      label: "Bold Underline",       desc: "Heavy underline grows under each word.",                                supported: true,  badge: "ready", previewSrc: "local" },
-        { id: "highlight-marker",    label: "Highlight Marker",     desc: "Hand-drawn yellow marker swipe.",                                       supported: true,  badge: "ready", previewSrc: "local" },
+        { id: "highlight-marker",    label: "Highlight Marker",     desc: "Cyan block behind each word, ink text.",                                       supported: true,  badge: "ready", previewSrc: "local" },
       ];
       const STYLE_BY_ID = Object.fromEntries(STYLE_LIST.map((s) => [s.id, s]));
       const SUPPORTED_STYLE_IDS = new Set(STYLE_LIST.filter((s) => s.supported && s.id !== "auto").map((s) => s.id));

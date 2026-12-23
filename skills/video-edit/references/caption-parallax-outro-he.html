@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
@@ -24,7 +24,7 @@
         margin: 0;
         overflow: hidden;
         background: transparent;
-        font-family: "Rubik", sans-serif;
+        font-family: "Karantina", sans-serif;
       }
       #parallax-outro {
         pointer-events: none;
@@ -70,16 +70,13 @@
       }
       .po-word {
         display: inline-block;
-        font-family: "Rubik", sans-serif;
-        font-weight: 900;
+        font-family: "Karantina", sans-serif;
+        font-weight: 700;
         font-size: 220px;
         line-height: 0.9;
-        color: #ff2f36;
-        -webkit-text-stroke: 5px #ff2f36;
-        text-shadow:
-          0 0 36px rgba(0, 0, 0, 0.96),
-          0 0 74px rgba(0, 0, 0, 0.86),
-          3px 8px 12px rgba(28, 0, 3, 0.95);
+        color: #FFFFFF;
+        -webkit-text-stroke: 0;
+        text-shadow: 0 0 60px rgba(70, 69, 170, .8);
         will-change: transform, opacity;
         backface-visibility: hidden;
       }
@@ -139,7 +136,7 @@
         bEl.className = "po-block";
         bEl.id = "pob" + bi;
         var text = block.idx.map(function (i) { return W[i].text; }).join(" ");
-        var size = fitFontSize(text, 230, "900", "Rubik", BEHIND_WIDTH);
+        var size = fitFontSize(text, 230, "700", "Karantina", BEHIND_WIDTH);
         var line = document.createElement("div");
         line.className = "po-line";
         block.idx.forEach(function (i, wi) {

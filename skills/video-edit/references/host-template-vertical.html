@@ -6,21 +6,21 @@
     <title>Hebrew Captioned · Vertical (TikTok / Reels)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         width: 1080px; height: 1920px;
-        overflow: hidden; background: #05050a;
+        overflow: hidden; background: #08080C;
       }
       #root {
         position: relative; width: 1080px; height: 1920px;
         overflow: hidden;
         background:
-          radial-gradient(ellipse 60% 50% at 30% 20%, rgba(255, 61, 166, 0.12), transparent 70%),
-          radial-gradient(ellipse 60% 50% at 70% 80%, rgba(139, 92, 246, 0.14), transparent 70%),
-          linear-gradient(180deg, #07070d 0%, #04040a 50%, #07070d 100%);
+          radial-gradient(ellipse 60% 50% at 30% 20%, rgba(23, 188, 207, 0.14), transparent 70%),
+          radial-gradient(ellipse 60% 50% at 70% 80%, rgba(70, 69, 170, 0.34), transparent 70%),
+          #08080C;
       }
       .bg-video { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
       .bg-video video {
@@ -39,10 +39,7 @@
         left: 0; top: 656px;
         width: 1080px; height: 608px;
         z-index: 3; background: #000; overflow: hidden;
-        box-shadow:
-          0 40px 100px rgba(0, 0, 0, 0.7),
-          0 -40px 100px rgba(0, 0, 0, 0.7),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       }
       .cam-strip video {
         position: absolute; inset: 0;
@@ -56,17 +53,17 @@
       }
       #prog-fill {
         height: 100%; width: 100%;
-        background: linear-gradient(90deg, #ff3da6 0%, #ffd700 100%);
+        background: linear-gradient(90deg, #17BCCF, #7A6BFF);
         transform: scaleX(0); transform-origin: left center;
       }
       .brand {
         position: absolute; top: 40px; right: 40px; z-index: 50;
-        font-family: "Anton", sans-serif;
+        font-family: "Inter Tight", "Inter", sans-serif;
         font-size: 28px; letter-spacing: 0.06em;
-        color: #ff3da6; text-transform: uppercase;
+        color: #FFFFFF;
         padding: 8px 16px;
-        background: rgba(10, 10, 20, 0.55);
-        border: 1px solid rgba(255, 61, 166, 0.4);
+        background: rgba(20, 20, 27, .6);
+        border: 1px solid rgba(255, 255, 255, .14);
         backdrop-filter: blur(6px);
       }
     </style>
