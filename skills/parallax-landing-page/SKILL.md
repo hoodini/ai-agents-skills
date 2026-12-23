@@ -1,28 +1,33 @@
 ---
 name: parallax-landing-page
-description: Build a scroll-driven cinematic landing page from a short video. The user provides a 5–15 second video (often AI-generated); this skill extracts every frame at HD JPEG quality, then produces a single-hero HTML page where the user's scroll gesture scrubs the frames in place (the page itself never scrolls) and 5 dramatic text overlays crossfade in/out — Google Anton headlines, Caveat handwritten accents, locked body, virtual scroll. Use this skill whenever the user wants to "turn this video into a landing page", "make a scroll-scrub landing page", "build a parallax hero from this clip", "add a new landing page to the parasites showcase", "do the same as github/lion/hope for this new video", or any variant that pairs a short clip with dramatic scroll-triggered storytelling. Trigger even if the user only says "use my video for a landing page" — that is this skill.
+description: Build a scroll-driven cinematic landing page from a short video. The user provides a 5–15 second video (often AI-generated); this skill extracts every frame at HD JPEG quality, then produces a single-hero HTML page where the user's scroll gesture scrubs the frames in place (the page itself never scrolls) and 5 dramatic text overlays crossfade in/out — Neon Studio look (sentence-case Inter Tight or Hebrew Assistant headlines), locked body, virtual scroll. Use this skill whenever the user wants to "turn this video into a landing page", "make a scroll-scrub landing page", "build a parallax hero from this clip", "add a new landing page to the parasites showcase", "do the same as github/lion/hope for this new video", or any variant that pairs a short clip with dramatic scroll-triggered storytelling. Trigger even if the user only says "use my video for a landing page" — that is this skill.
 ---
 
 # Parallax Landing Page
 
 Turn a short video into a one-screen cinematic landing page where the user's scroll gesture scrubs through the video frame-by-frame while five dramatic text scenes crossfade in and out. The document never actually scrolls — wheel/touch/keyboard input is intercepted in JS and converted into virtual frame progress.
 
-This skill encodes the patterns proven in the bundled reference at [`../../examples/parasites/`](../../examples/parasites/) (the github / lion / hope landings — three working pages built with this exact skill). Treat that folder as the ground truth if anything here is ambiguous.
+This skill encodes the patterns proven in the bundled reference at [`../../examples/parasites/`](../../examples/parasites/) (the github / lion / hope landings). Treat that folder as the reference for structure, timing and copy. Its colours and fonts are from an older look: the look comes from `assets/style.css`.
 
 ## Where this skill sits in the YUV.AI pyramid
 
 `parallax-landing-page` is in the **middle tier** of the YUV.AI skills pyramid, alongside `yuv-design-system`, `yuv-decks`, `yuv-viral-video`, and `video-to-landing-page`. The top-tier orchestrator `yuv-pilot` routes here whenever a 5–15s video clip needs to become a single-hero scroll-scrub landing.
 
-This skill **brings its own visual language** (Anton + Caveat + Inter, gold/amber/accent/cream accent palette) — it does NOT call into `yuv-design-system`. The two systems coexist: yuv-design-system owns the brand palette across web/app/deck surfaces, parallax-landing-page owns the cinematic scroll-scrub aesthetic specifically. For YUV.AI parallax landings, you can OPTIONALLY add a phoenix watermark + the canonical Linktree URL in the footer area as a brand throughline — see `yuv-design-system/assets/` for the watermark file. Do NOT swap the Anton/Caveat type stack for the design system's Neon palette — that would lose the signature look.
+## The look
+
+The bundled `style.css` wears **Neon Studio (v5)**, the YUV.AI design system: near-black stage, white sentence-case headlines, one word in the cyan-to-violet gradient, small cyan labels, white pill buttons, text on a fade instead of a box. `yuv-design-system` is the source of those values; if they ever differ, it wins.
+
+- **YUV.AI pages:** use it as it is, and end with the phoenix and the links from `yuv-design-system`.
+- **A film for another brand or subject:** that brand's own colours and fonts win. Change `--accent`, `--neon`, `--head` and `--body` in `:root`; keep the structure and the timing.
 
 ## What you're building
 
 Each landing is a single locked viewport with:
 - A canvas filling the screen, drawing one frame at a time (cover-fit, DPR ≤ 2)
-- 5 absolutely-positioned text scenes (kicker + uppercase Anton headline + Caveat handwritten line), each with its own scroll-progress window
-- A fixed nav with `PARALLAX // showcase` logo and links to sibling landings
+- 5 absolutely-positioned text scenes (label + headline + one supporting line), each with its own scroll-progress window
+- A fixed nav with the site name and links to sibling landings
 - A loader that preloads every frame before letting the user interact
-- A vignette + film grain overlay
+- A violet-blue fade rising from the bottom + a light film grain
 - A bottom scroll-hint that fades out once the user starts scrolling
 - A bottom-right frame counter (e.g. `073 / 145`)
 - A final scene that *is* the CTA section — no separate `.end` section below
@@ -57,7 +62,7 @@ Confirm with the user:
 2. **Slug** — short folder/file name (e.g. `hope`, `marcus`, `desk`). One word, lowercase, no spaces. This becomes both the frame folder name (`<slug>/`) and the HTML filename (`<slug>.html`).
 3. **Theme / topic** — what is this landing about? A product launch? A personal moment? A wildlife encounter? You need this to write the copy.
 4. **Project mode** — standalone (brand new folder) or integrate into the existing parasites showcase at `examples/parasites/` (top of this repo). If the user says "add it to the showcase", they mean Mode B below.
-5. **Accent color** — for the script/CTA highlight: `gold` (#f5b042), `amber` (#ff8a3d), `accent` (pink #ff4d6d), `cream` (#f5e9d4), or something new (add it to `:root` in style.css and write a new `.script.<name>` rule).
+5. **Brand and language** — YUV.AI (keep the default look) or another brand (its accent colour and fonts). English or Hebrew (`lang="he" dir="rtl"`).
 
 If the user hasn't specified some of these, propose defaults and move on — don't stall on questions they can answer once they see the result.
 
@@ -71,9 +76,9 @@ python <skill>/scripts/extract_frames.py <video_path> <output_folder>
 
 Example:
 ```bash
-python C:/Users/User/.claude/skills/parallax-landing-page/scripts/extract_frames.py \
-    C:/Users/User/Documents/parasites/hope/hope.mp4 \
-    C:/Users/User/Documents/parasites/hope
+python ~/.claude/skills/parallax-landing-page/scripts/extract_frames.py \
+    ~/Documents/yuv-projects/landings/hope/hope.mp4 \
+    ~/Documents/yuv-projects/landings/hope
 ```
 
 The script prints a JSON metadata block to stdout. Capture it — you need `frame_count` and `suggested_scroll_budget` for the HTML.
@@ -98,15 +103,17 @@ Substitution checklist (every placeholder must be replaced):
 | `{{SCROLL_BUDGET}}` | integer from the extractor JSON | `6300` |
 | `{{PREVIEW_FRAME_MID}}` | zero-padded middle frame | `121` |
 | `{{PREVIEW_FRAME_END}}` | zero-padded last frame | `241` |
-| `{{LOADER_TITLE}}` | one word, uppercase | `HOPE` |
-| `{{LOADER_SCRIPT}}` | handwritten line ending in `…` | `summoning the runner…` |
+| `{{LANG}}`, `{{DIR}}` | page language and direction | `en`, `ltr` / `he`, `rtl` |
+| `{{SITE_NAME}}`, `{{SITE_TAG}}` | the name in the nav, and a short grey tag after it (may be empty) | `YUV.AI`, `films` |
+| `{{LOADER_TITLE}}` | one word | `Hope` |
+| `{{LOADER_SCRIPT}}` | short line ending in `…` | `summoning the runner…` |
 | `{{NAV_LINKS_HTML}}` | full `<a>` tag block for nav | see below |
-| `{{SCENE_N_*}}` | kicker, headline, handwritten line for each of 5 scenes | see copy guide |
-| `{{SCROLL_HINT_TEXT}}` | 2–4 word uppercase prompt | `SCROLL TO RUN` |
+| `{{SCENE_N_*}}` | label, headline, supporting line for each. Wrap ONE word on the whole page in `<span class="nw">` of 5 scenes | see copy guide |
+| `{{SCROLL_HINT_TEXT}}` | 2–4 word prompt | `Scroll to run` |
 | `{{CTA_BUTTONS_HTML}}` | 2–4 `<a class="cta">` tags | see below |
-| `{{ACCENT_CLASS}}` | accent color suffix for `.script.X` and `.cta.X` | `amber` |
+| `{{ACCENT_CLASS}}` | empty for white supporting lines, or `accent` for cyan | `` |
 
-Read `references/copy-guide.md` for the cinematic copy patterns (kicker phrasing, headline length, handwritten line tone). The copy is where this skill earns its keep — generic copy will sink an otherwise beautiful animation.
+Read `references/copy-guide.md` for the cinematic copy patterns (label phrasing, headline length, supporting line tone). The copy is where this skill earns its keep — generic copy will sink an otherwise beautiful animation.
 
 ### Phase 4 — Wire up assets
 
@@ -159,14 +166,15 @@ These are baked into the reference and break the experience if violated:
 
 - **5 scenes, fixed progress windows**: `0.00–0.20`, `0.22–0.40`, `0.42–0.60`, `0.62–0.80`, `0.82–1.00`. The 0.02 gap between scenes is intentional — it's a moment of "just the image, no text" between beats. The hero (scene 1) and final (scene 5) use `data-fade="0.30"` and `data-fade="0.18"` respectively so they hold longer at the edges; middle scenes use the default 0.25.
 - **No `.end` section** beneath the scrub. The final scene contains the CTAs. The whole page is one locked viewport.
-- **Anton + Caveat + Inter** — uppercase Anton for everything bold, Caveat for handwritten accents (gold/amber/cream), Inter for any body lead text. Never substitute, never add a fourth font.
-- **Off-white `#f5f1ea`, never `#fff`** — already in CSS as `var(--text)`.
+- **Two families per language**: Inter Tight 500 headlines + Inter body in English, Assistant 700 headlines + Assistant body in Hebrew. No handwriting font, no all-caps headlines.
+- **Text sits on a fade, never on a box**, and has no shadow or outline. The scene's own fade is already in the CSS.
+- **One gradient word and one `.cta.solid` per page.**
 - **Frame names are `frame-NNN.jpg`** zero-padded to the width of the total (3 digits is the standard since clips < 1000 frames; the JS auto-computes counter width from the total).
 - **The slug is the folder name AND the HTML filename basename** — `hope/`, `hope.html`. No exceptions; the integration steps assume this.
 
 ## Where to look when you get stuck
 
-- The reference showcase bundled in this repo: [`examples/parasites/`](../../examples/parasites/) — github.html, lion.html, hope.html, style.css, parallax.js, index.html. If your output diverges visibly from those, you've drifted; reread.
+- The reference showcase bundled in this repo: [`examples/parasites/`](../../examples/parasites/) — github.html, lion.html, hope.html, style.css, parallax.js, index.html. Compare structure and timing with those; compare the look with `assets/style.css`.
 - `references/copy-guide.md` — how to write the 5 scenes so they actually feel cinematic.
 - `references/showcase-integration.md` — exact edits needed when adding to an existing hub.
 - `assets/landing-page-template.html` — the canonical structure with placeholders.
@@ -184,4 +192,4 @@ These are baked into the reference and break the experience if violated:
 1. Slug = `hope`. Extract → `hope/frame-NNN.jpg`. (Reuse existing style.css + parallax.js.)
 2. Author `hope.html` from template.
 3. Run showcase integration: add a third card to `index.html`, append a `Hope` link to the navbar in `github.html` and `lion.html`, chain the previous landing's final scene with a `Next: Hope →` CTA.
-4. If introducing a new accent color, add it to `:root` and add `.script.X` + `.cta.X` rules in `style.css`.
+4. If the film belongs to another brand, set its accent on the card and on the page: `style="--accent:#…"`.

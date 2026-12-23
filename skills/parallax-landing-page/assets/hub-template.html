@@ -7,13 +7,12 @@
   landing's own nav can link only to itself.
 
   The grid is 3-up on wide screens, 2-up on medium, 1-up on phones.
-  Add one <a class="hub-card"> per landing in the project. Each card
-  needs a unique accent: `.hub-card.<slug> .dot` is styled in style.css
-  (see the section just below the .hub-card .dot rule). Pick one of the
-  existing dot styles or add a new one.
+  Add one <a class="hub-card"> per landing in the project. Cards use
+  the cyan accent. A film for another brand sets its own on the card:
+  style="--accent:#…".
   ============================================================================
 -->
-<html lang="en">
+<html lang="{{LANG}}" dir="{{DIR}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Inter:wght@400;500&family=Assistant:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 
   <!-- Preload each card's hero image so the hub itself feels instant. -->
   {{HUB_PRELOAD_HTML}}
@@ -33,7 +32,7 @@
   <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
 
   <nav class="nav">
-    <a href="index.html" class="nav-logo">PARALLAX <span class="slash">// showcase</span></a>
+    <a href="index.html" class="nav-logo">{{SITE_NAME}} <span class="slash">{{SITE_TAG}}</span></a>
     <div class="nav-links">
       <a href="index.html" class="active">Home</a>
       {{HUB_NAV_LINKS_HTML}}
@@ -67,10 +66,9 @@
   ============================================================================
   CARD SNIPPET — one of these per landing inside the {{HUB_CARDS_HTML}} block.
   Replace {{SLUG}}, {{ACCENT_FRAME}} (a padded number like "073"),
-  {{KICKER}}, {{HEADLINE_HTML}}, {{SCRIPT_LINE}}, and pick a {{DOT_CLASS}}
-  ('' for default pink, 'lion' for gold, 'hope' for amber, or add new).
+  {{KICKER}}, {{HEADLINE_HTML}} and {{SCRIPT_LINE}}.
 
-  <a href="{{SLUG}}.html" class="hub-card {{DOT_CLASS}}">
+  <a href="{{SLUG}}.html" class="hub-card">
     <div class="hub-card-bg" style="background-image: url('{{SLUG}}/frame-{{ACCENT_FRAME}}.jpg');"></div>
     <span class="dot"></span>
     <span class="hub-card-arrow">Enter →</span>

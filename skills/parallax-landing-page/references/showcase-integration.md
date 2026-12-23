@@ -6,19 +6,19 @@ There are four edits, all small. Do them in this order so the user can preview a
 
 ## 1. Add a card to `index.html`
 
-Inside `<div class="hub-cards">`, add a new `<a class="hub-card {{slug}}">` block alongside the existing cards. The grid is already `repeat(3, 1fr)` and collapses gracefully — you don't need to touch it.
+Inside `<div class="hub-cards">`, add a new `<a class="hub-card">` block alongside the existing cards. The grid is already `repeat(3, 1fr)` and collapses gracefully — you don't need to touch it.
 
 Pattern (copy and adapt):
 
 ```html
-<a href="{{slug}}.html" class="hub-card {{slug}}">
+<a href="{{slug}}.html" class="hub-card">
   <div class="hub-card-bg" style="background-image: url('{{slug}}/frame-{{mid}}.jpg');"></div>
   <span class="dot"></span>
   <span class="hub-card-arrow">Enter →</span>
   <div class="hub-card-content">
     <span class="kicker">{{NN}} — {{CATEGORY}}</span>
     <h2>{{HEADLINE_LINE_1}}<br />{{HEADLINE_LINE_2}}</h2>
-    <p class="script" style="color: var(--{{accent}});">{{HANDWRITTEN_LINE}}</p>
+    <p class="script">{{SUPPORTING_LINE}}</p>
   </div>
 </a>
 ```
@@ -27,7 +27,7 @@ Notes:
 - `{{mid}}` is the middle frame number (e.g. `121` for a 241-frame clip) — gives the card a more visually arresting still than frame-001.
 - `{{NN}}` is the position in the showcase: `01`, `02`, `03`, etc. Match the order they appear.
 - `{{CATEGORY}}` is a one-word taxonomy (Product, Wild, Speed, Story, Field, etc.).
-- The `style="color: var(--{{accent}});"` on the handwritten line ties the card to its landing page's accent color.
+- A film for another brand puts its colour on the card, `<a class="hub-card" style="--accent:#…">`: the dot and the label follow it.
 
 **Also bump the hub copy** to reflect the new count:
 
@@ -47,33 +47,12 @@ Spell `N` as a word ("Three", "Four", "Five") to match the existing typography r
 <link rel="preload" as="image" href="{{slug}}/frame-{{mid}}.jpg" />
 ```
 
-## 2. Add a dot accent style to `style.css`
+## 2. Set the accent (only for another brand)
 
-If the new landing uses an existing accent color (`gold`, `amber`), reuse the dot rule. If it's a new color, add both the variable and the dot rule.
+YUV.AI films keep the default cyan: skip this step. For another brand, put its colour on the card (`style="--accent:#…"`) and in a small `<style>` on its own landing:
 
-Add the color to `:root` (next to the existing `--accent`, `--gold`, `--amber`):
-
-```css
---{{newcolor}}: #HEXVAL;
-```
-
-Add the dot rule right after the existing `.hub-card.lion .dot` / `.hub-card.hope .dot` lines:
-
-```css
-.hub-card.{{slug}} .dot {
-  background: var(--{{newcolor}});
-  box-shadow: 0 0 0 4px rgba(R, G, B, 0.18);
-}
-```
-
-The RGB triplet should match the hex. (E.g., `#ff8a3d` → `255, 138, 61`.)
-
-And if you want the handwritten lines on that landing to use this color, also add:
-
-```css
-.script.{{newcolor}} { color: var(--{{newcolor}}); }
-.cta.{{newcolor}}    { border-color: var(--{{newcolor}}); color: var(--{{newcolor}}); }
-.cta.{{newcolor}}:hover { background: var(--{{newcolor}}); color: var(--bg); }
+```html
+<style>:root { --accent: #HEX; --neon: linear-gradient(90deg, #HEX, #HEX2); }</style>
 ```
 
 ## 3. Add the new landing to every existing nav
@@ -95,7 +74,7 @@ In the immediately previous landing (the one with the highest existing number), 
 Before:
 ```html
 <div class="end-actions">
-  <a class="cta gold" href="...">Visit Midbarium</a>
+  <a class="cta solid" href="...">Visit Midbarium</a>
   <a class="cta" href="...">Open in Maps</a>
   <a class="cta" href="index.html">← Back to showcase</a>
 </div>
@@ -104,7 +83,7 @@ Before:
 After:
 ```html
 <div class="end-actions">
-  <a class="cta gold" href="...">Visit Midbarium</a>
+  <a class="cta solid" href="...">Visit Midbarium</a>
   <a class="cta" href="...">Open in Maps</a>
   <a class="cta" href="{{slug}}.html">Next: {{Title}} →</a>
   <a class="cta" href="index.html">← Back to showcase</a>
@@ -128,7 +107,6 @@ If any of those breaks, you missed an edit. Re-check `nav-links` parity across f
 ## Common slips to avoid
 
 - **Forgetting to add the slug to the preload list in index.html.** Cards without a preload still load, just a beat later.
-- **Mixing accent colors on a single card.** The card BG accent (dot + script color) should match the landing's interior accent — otherwise the hub feels disconnected from the page.
+- **Mixing accent colors on a single card.** The card BG accent (dot + label) should match the landing's interior accent — otherwise the hub feels disconnected from the page.
 - **Reusing a frame number that's the wrong padding.** Always pad to 3 digits (`frame-073.jpg`, not `frame-73.jpg`).
 - **Forgetting to set `class="active"` on the current page's nav link.** Subtle but breaks the "where am I" affordance.
-- **Adding a new accent variable but forgetting the `.script.<name>` and `.cta.<name>` rules.** The page renders but the accent never appears anywhere except the dot.

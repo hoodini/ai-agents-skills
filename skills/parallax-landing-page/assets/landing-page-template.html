@@ -12,7 +12,7 @@
   See: ../SKILL.md (Phase 3) and ../references/copy-guide.md
   ============================================================================
 -->
-<html lang="en">
+<html lang="{{LANG}}" dir="{{DIR}}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500&family=Inter:wght@400;500&family=Assistant:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
 
   <!-- Prime the browser cache with first, middle, last frames so the
        loader's progress bar starts moving immediately. -->
@@ -45,7 +45,7 @@
   <!-- Fixed nav. Always include Home + one link per landing in the project.
        Mark the current page with class="active". -->
   <nav class="nav">
-    <a href="index.html" class="nav-logo">PARALLAX <span class="slash">// showcase</span></a>
+    <a href="index.html" class="nav-logo">{{SITE_NAME}} <span class="slash">{{SITE_TAG}}</span></a>
     <div class="nav-links">
       {{NAV_LINKS_HTML}}
     </div>
@@ -75,7 +75,7 @@
           <div class="scene-inner">
             <span class="kicker">{{SCENE_2_KICKER}}</span>
             <h2 class="huge smaller">{{SCENE_2_HEADLINE}}</h2>
-            <p class="script cream">{{SCENE_2_SCRIPT}}</p>
+            <p class="script soft">{{SCENE_2_SCRIPT}}</p>
           </div>
         </div>
 
@@ -93,7 +93,7 @@
           <div class="scene-inner">
             <span class="kicker">{{SCENE_4_KICKER}}</span>
             <h2 class="huge smaller">{{SCENE_4_HEADLINE}}</h2>
-            <p class="script cream">{{SCENE_4_SCRIPT}}</p>
+            <p class="script soft">{{SCENE_4_SCRIPT}}</p>
           </div>
         </div>
 

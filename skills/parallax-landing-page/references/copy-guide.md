@@ -7,14 +7,14 @@ The animation is half the work. The copy is the other half. Generic copy will si
 Each of the 5 scenes is exactly three lines:
 
 ```
-[KICKER]            ← 1–3 words, all caps, Anton, letter-spaced
+[KICKER]            ← 1–3 words, small cyan label
 [HEADLINE]          ← 2–4 words, broken across 2 lines with <br>
-[HANDWRITTEN LINE]  ← 4–8 words, one full sentence, ends with a soft punctuation
+[SUPPORTING LINE]   ← 4–8 words, one full sentence, ends with a soft punctuation
 ```
 
-The kicker frames the moment ("Chapter 02", "— A True Story —", "01 — Workflow"). The headline is the punch. The handwritten line is the emotional follow-through — the line that earns the trust the headline asked for.
+The kicker frames the moment ("Chapter 2", "A true story", "Workflow"). The headline is the punch. The supporting line is the emotional follow-through — the line that earns the trust the headline asked for.
 
-Length matters because the typography is huge. A 6-word headline at 200px breaks the layout. Keep it tight.
+Length matters because the typography is huge. A 6-word headline at 160px breaks the layout. Keep it tight.
 
 ## The five-beat arc
 
@@ -32,9 +32,9 @@ You're not writing about a product. You're writing about a moment that includes 
 
 ## Voice rules
 
-- **Anton headlines are commands or noun-phrases, never sentences.** "Born to Run." "Built for Flow." "Meet Marcus." Not "He was born to run." The handwritten line is where sentences live.
-- **Handwritten lines are colloquial, almost spoken.** "the white lion of the Negev." "an AI that finally ships with you." "and knelt with food in my hands." Lowercase first word; trail off with a period (or `…` only for the loader script).
-- **Avoid adjectives in the headline.** The image already shows the adjective. "Beautiful Cheetah" is wasted ink. "Born to Run" lets the image do the work.
+- **Headlines are commands or noun-phrases, never sentences.** "Born to run." "Built for flow." "Meet Marcus." Not "He was born to run." The supporting line is where sentences live. Sentence case, no all-caps.
+- **Supporting lines are colloquial, almost spoken.** "the white lion of the Negev." "an AI that finally ships with you." "and knelt with food in my hands." Lowercase first word; trail off with a period (or `…` only for the loader script).
+- **Avoid adjectives in the headline.** The image already shows the adjective. "Beautiful Cheetah" is wasted ink. "Born to run" lets the image do the work.
 - **Specifics beat abstractions.** "Be'er Sheva" beats "the desert". "macOS · Windows · Linux" beats "every platform". "70 mph" beats "fast".
 
 ## Three real examples — read these carefully
@@ -43,31 +43,31 @@ You're not writing about a product. You're writing about a moment that includes 
 
 ```
 SCENE 1
-— A NEW CHAPTER —
+A new chapter
 GitHub
 Desktop
 the new build. native. fast. yours.
 
 SCENE 2
-01 — WORKFLOW
+Workflow
 Where
-Code Lives.
+code lives.
 branches, PRs, reviews — at your fingertips.
 
 SCENE 3
-02 — PERFORMANCE
+Performance
 Built
-For Flow.
+for flow.
 native speed. zero friction. all platforms.
 
 SCENE 4
-03 — INTELLIGENCE
+Intelligence
 Copilot
-Inside.
+inside.
 an AI that finally ships with you.
 
 SCENE 5 (CTA)
-— NOW AVAILABLE —
+Now available
 Ready?
 macOS · Windows · Linux.
 [ Download for macOS ] [ Windows ] [ Linux ] [ Next: Marcus → ]
@@ -77,33 +77,33 @@ macOS · Windows · Linux.
 
 ```
 SCENE 1
-— A TRUE STORY —
+A true story
 Meet
 Marcus.
 the white lion of the Negev.
 
 SCENE 2
-CHAPTER 01
+Chapter 1
 Born
-of the Desert.
+of the desert.
 a coat like snow over a land that burns.
 
 SCENE 3
-CHAPTER 02
+Chapter 2
 Midbarium.
 Be'er Sheva.
 where wilderness meets wonder.
 
 SCENE 4
-CHAPTER 03
-I Crossed
-the Fence.
+Chapter 3
+I crossed
+the fence.
 and knelt with food in my hands.
 
 SCENE 5
-— THE LAST FRAME —
+The last frame
 And the
-King Ate.
+king ate.
 a moment frozen in time.
 [ Visit Midbarium ] [ Open in Maps ] [ Next: Hope → ] [ ← Back ]
 ```
@@ -112,49 +112,46 @@ a moment frozen in time.
 
 ```
 SCENE 1
-— A TRUE STORY —
+A true story
 Meet
 Hope.
 the fastest heart in the Negev.
 
 SCENE 2
-CHAPTER 01
+Chapter 1
 Born
-to Run.
+to run.
 seventy miles an hour of wild grace.
 
 SCENE 3
-CHAPTER 02
+Chapter 2
 Midbarium.
 Be'er Sheva.
 where the desert opens — she answers.
 
 SCENE 4
-CHAPTER 03
-I Came
-Close.
+Chapter 3
+I came
+close.
 she looked at me — and let me stay.
 
 SCENE 5
-— THE LAST FRAME —
-A Second
-of Stillness.
+The last frame
+A second
+of stillness.
 with the fastest cat alive.
 [ Visit Midbarium ] [ Open in Maps ] [ ← Back to showcase ]
 ```
 
-## The accent color picks a tone
+## Colour
 
-- `gold` (#f5b042) — warmth, reverence, mythic ("Marcus")
-- `amber` (#ff8a3d) — heat, motion, vitality ("Hope")
-- `accent` (pink #ff4d6d) — product/tech, modern, slightly playful ("GitHub")
-- `cream` (#f5e9d4) — neutral, used inside scenes 2 and 4 for variety so every line isn't the same color
+White does the talking. The label above each headline is cyan (`--accent`), and one word on the whole page wears the cyan-to-violet gradient (`<span class="nw">`): pick the word the film is about. Supporting lines are white, or `soft` (grey) in scenes 2 and 4 for rhythm.
 
-The convention in the references: scenes 1, 3, 5 use the page's signature accent; scenes 2 and 4 use `cream` for visual rhythm. Follow that unless you have a reason not to.
+A film for another brand takes that brand's accent instead: set `--accent` and `--neon` in `:root`.
 
 ## Loader script tone
 
-The loader sits on screen for about 1–3 seconds while frames preload. The handwritten line beneath the giant title should be a tiny hook — present-tense, ending in `…`.
+The loader sits on screen for about 1–3 seconds while frames preload. The line beneath the title should be a tiny hook — present-tense, ending in `…`.
 
 Good examples (from the reference):
 - `loading the new build…`
@@ -165,22 +162,18 @@ Bad: `Please wait while frames load.` (boring, breaks tone)
 
 ## Scroll hint tone
 
-Short. Uppercase. 2–4 words. Often a verb tied to the subject:
+Short. 2–4 words, sentence case. Often a verb tied to the subject:
 
-- `SCROLL TO PLAY` (GitHub — software metaphor)
-- `SCROLL TO ENTER` (Marcus — entering a kingdom)
-- `SCROLL TO RUN` (Hope — running with the cheetah)
+- `Scroll to play` (GitHub — software metaphor)
+- `Scroll to enter` (Marcus — entering a kingdom)
+- `Scroll to run` (Hope — running with the cheetah)
 
-If you can't find a verb that suits the subject, fall back to `SCROLL TO BEGIN`.
+If you can't find a verb that suits the subject, fall back to `Scroll to begin`.
 
 ## CTAs in the final scene
 
-2–4 CTAs, the first one solid or accent-colored, the rest outlined. Keep them short — 2–4 words each. End with a chain link (`Next: X →`) if this is part of a showcase, and a back-to-hub link (`← Back to showcase`).
+2–4 CTAs, exactly one `cta solid`, the rest plain. Keep them short — 2–4 words each. End with a chain link (`Next: X →`) if this is part of a showcase, and a back-to-hub link (`← Back to showcase`).
 
 Available CTA classes:
-- `cta` — outlined off-white (default)
-- `cta solid` — filled off-white on bg
-- `cta gold` — outlined gold (good for Midbarium / nature subjects)
-- `cta amber` — outlined amber (Hope-style)
-
-If introducing a new accent, add `.cta.<name>` rules to style.css in the same pattern as `.cta.gold`.
+- `cta solid` — the white pill with the turning ring. One per page: the main action.
+- `cta` — a dark glass pill for everything else.
