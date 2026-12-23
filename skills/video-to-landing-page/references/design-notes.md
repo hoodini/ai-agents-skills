@@ -1,65 +1,31 @@
-# Design Notes — Scroll-Driven Landing Page
+# Design notes — scroll-driven landing page
 
-Defaults align with the `yuv-design-system` skill (Fly High purple by default). **A project-specific brand system always
-wins** — only fall back to these when no brand is specified.
+**For YUV.AI, the look comes only from `yuv-design-system` (Neon Studio, v5).** `landing-template.html` already wears it; copy the tokens from its `tokens/neon-studio.css` and let it win on any difference.
+**For another brand, that brand wins.** Replace the `:root` block, the fonts and the logo with theirs, and keep only the layout and the scroll mechanic.
 
-## Typography
+## Type
 
-| Language | Display / Headlines | Body / UI |
-| -------- | ------------------- | --------- |
-| English  | **Anton** (400)     | **Inter** (400 / 600 / 700) |
-| Hebrew   | **Rubik** (900)     | **Assistant** (400 / 600) |
+| Language | Headlines | Text |
+| --- | --- | --- |
+| English | **Inter Tight 500**, sentence case, tight tracking (-.045em), line height .96 | **Inter** 400 to 600 |
+| Hebrew | **Assistant 700**, tracking -.02em, line height 1.04 to 1.12 | **Assistant** 400 to 600 |
 
-- Hero headline: 48px → 160px responsive (`clamp(48px, 8vw, 160px)`).
-- Section headings: 40px → 110px (`clamp(40px, 5.4vw, 110px)`).
-- Body: 17–22px responsive, line-height 1.6.
+- Anton (English) and Karantina 700 (Hebrew) only for a lockup of one to four words over a photo.
+- One word per headline can carry the cyan-to-violet gradient: `<span class="nw">word</span>`. Many headlines need none.
 
-## Palette
+## Surfaces
 
-| Token        | Hex       | Use                                        |
-| ------------ | --------- | ------------------------------------------ |
-| `--pink`     | `#ff3da6` | CTAs, primary accents, scroll-cue lines    |
-| `--yellow`   | `#ffd24a` | Section headlines, secondary accents       |
-| `--bone`     | `#f5f0d0` | Body text on dark, hero headline           |
-| `--bg`       | `#0a0a12` | Page background (near-black, not pure #000) |
-| `--ink`      | `#14141c` | CTA text colour on pink                    |
-
-**Do NOT use** `#FFFFFF` (use `--bone`), `#000000` (use `--bg`), or 8–12px border radii
-(use `0` or `999px`).
-
-## Hero overlay
-
-- Subtle. The video frame IS the hero — text just labels it.
-- Vignette: `radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.55) 100%)` plus
-  top/bottom darken bands.
-- Headline gets a soft text-shadow `0 10px 40px rgba(0,0,0,0.6)` so it reads over any frame.
+- **Hero:** the video frame, full bleed. The headline sits low, on the violet-blue fade (`--hero-fade`). No box behind the text and no text shadow.
+- **Below the hero:** paper `#FFFFFF` bands for reading and studio black `#08080C` bands between them (`.section.dark`). Cards on paper are `#F3F3F7`.
+- **Buttons:** white pill with black text on black, ink pill on paper, cyan on hover. The rotating ring (`.cta.main`) belongs to one button per page.
+- Small labels: `#5DE1EE` on black, `#4645AA` on paper. No drop shadows on black.
+- Radius 16 for cards, 999 for pills.
 
 ## Motion
 
-- Scroll is the primary motion device. Don't auto-play other animations in the hero — it
-  fights the scroll-frame.
-- Scroll-cue line at the bottom of the hero: 1px line that scales 0.2 → 1 with a 1.8s easing
-  loop. Disappears after first scroll (`opacity: 0` once `scrolledIntoStage > 100`).
-- Below-hero sections: GSAP-style reveals are fine (scroll-triggered fade + 20px lift). Keep
-  durations 0.5–0.8s and easing soft (`power3.out`).
+- Scroll is the primary motion. Nothing else plays by itself in the hero.
+- Sections reveal once: 28px up with a fade, about .9s. Everything stops under `prefers-reduced-motion`.
 
-## Layout
+## Hebrew
 
-- Hero is full-bleed (`100vw × 100vh`).
-- Below-hero sections: padding `18vh 8vw`, max-width on text columns `62ch`.
-- Sharp lines between sections — a 1px `rgba(245, 240, 208, 0.08)` divider.
-
-## Hebrew adjustments
-
-```html
-<html lang="he" dir="rtl">
-```
-
-```css
-body { font-family: "Assistant", sans-serif; }
-.headline { font-family: "Rubik", sans-serif; font-weight: 900; }
-.section h2 { font-family: "Rubik", sans-serif; font-weight: 900; }
-.cta { font-family: "Rubik", sans-serif; font-weight: 900; }
-```
-
-Keep the same palette + scroll mechanic.
+`<html lang="he" dir="rtl">` switches the template to Assistant. The text aligns to the start side by itself.

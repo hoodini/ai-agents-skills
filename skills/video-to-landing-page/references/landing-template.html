@@ -7,22 +7,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Rubik:wght@900&family=Assistant:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=Assistant:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
+      /* Neon Studio (yuv-design-system v5). For YUV.AI copy these from its tokens/neon-studio.css;
+         for another brand, replace this block with that brand's tokens. */
       :root {
-        --pink: #ff3da6;
-        --yellow: #ffd24a;
-        --bone: #f5f0d0;
-        --bg: #0a0a12;
-        --ink: #14141c;
+        --bg:#08080C; --panel:#14141B; --violet:#4645AA; --violet-2:#7A6BFF; --cyan:#17BCCF; --cyan-2:#5DE1EE;
+        --paper:#FFFFFF; --mist:#F3F3F7; --line:#E4E4EC; --ink:#0E0E14; --ink-2:#44444F; --on-dark-2:#B9B9C9;
+        --neon:linear-gradient(90deg,#17BCCF,#7A6BFF);
+        --hero-fade:linear-gradient(to top,rgba(42,34,150,.92) 0%,rgba(42,34,120,.5) 24%,rgba(8,8,12,0) 56%);
+        --head:"Inter Tight","Inter",sans-serif; --body:"Inter",sans-serif;
       }
+      @property --a { syntax:"<angle>"; inherits:false; initial-value:0deg; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body {
         background: var(--bg);
-        color: var(--bone);
-        font-family: "Inter", sans-serif;
+        color: #fff;
+        font-family: var(--body);
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; text-decoration: none; }
@@ -38,7 +41,7 @@
         width: 100%;
         height: 100vh;
         overflow: hidden;
-        background: #000;
+        background: var(--bg);
       }
       .frame {
         position: absolute;
@@ -50,112 +53,123 @@
       }
       .frame.active { display: block; }
 
+      /* the text sits low on the violet-blue fade, so the frame stays clear */
       .hero-overlay {
         position: absolute;
         inset: 0;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 0 6vw;
+        align-items: flex-start;
+        justify-content: flex-end;
+        text-align: start;
+        padding: 0 max(20px, calc((100% - 1320px) / 2)) clamp(96px, 13vh, 140px);
         pointer-events: none;
-        background:
-          radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.55) 100%),
-          linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.45) 100%);
+        background: var(--hero-fade);
       }
       .headline {
-        font-family: "Anton", sans-serif;
-        font-weight: 400;
-        font-size: clamp(48px, 8vw, 160px);
-        line-height: 0.95;
-        letter-spacing: 0.02em;
-        color: var(--bone);
-        text-transform: uppercase;
-        text-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        font-family: var(--head);
+        font-weight: 500;
+        font-size: clamp(44px, 7vw, 112px);
+        line-height: .96;
+        letter-spacing: -.045em;
+        max-width: 14ch;
+        color: #fff;
+        text-wrap: balance;
+      }
+      /* one gradient word per headline at most: <span class="nw">word</span> */
+      .nw {
+        background: var(--neon);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        padding-inline-end: .06em;
       }
       .tagline {
-        font-family: "Inter", sans-serif;
         font-weight: 400;
-        font-size: clamp(16px, 1.6vw, 26px);
-        margin-top: 1.2em;
-        max-width: 64ch;
-        opacity: 0.9;
-        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        font-size: clamp(17px, 1.5vw, 22px);
+        line-height: 1.5;
+        margin-top: 1.1em;
+        max-width: 54ch;
+        color: rgba(255,255,255,.88);
       }
       .scroll-cue {
         position: absolute;
-        bottom: 4vh;
+        bottom: 28px;
         left: 50%;
         transform: translateX(-50%);
-        font-family: "Inter", sans-serif;
-        font-size: 13px;
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        opacity: 0.7;
-      }
-      .scroll-cue::after {
-        content: "";
-        display: block;
         width: 1px;
-        height: 36px;
-        background: var(--bone);
-        margin: 12px auto 0;
+        height: 44px;
+        background: var(--cyan-2);
         animation: cue 1.8s ease-in-out infinite;
         transform-origin: top;
       }
       @keyframes cue {
-        0%, 100% { transform: scaleY(0.2); opacity: 0.3; }
-        50% { transform: scaleY(1); opacity: 0.9; }
+        0%, 100% { transform: translateX(-50%) scaleY(0.2); opacity: 0.4; }
+        50% { transform: translateX(-50%) scaleY(1); opacity: 1; }
       }
 
-      /* ---- below-hero sections ---- */
+      /* ---- below-hero sections: paper to read, black to breathe ---- */
       .below {
         position: relative;
         z-index: 2;
-        background: var(--bg);
+        background: var(--paper);
+        color: var(--ink);
       }
-      .section {
-        padding: 18vh 8vw;
-        border-top: 1px solid rgba(245, 240, 208, 0.08);
-      }
+      .section { padding: clamp(64px, 7vw, 104px) max(20px, calc((100% - 1320px) / 2)); }
+      .section.dark { background: var(--bg); color: #fff; }
       .section h2 {
-        font-family: "Anton", sans-serif;
-        font-weight: 400;
-        font-size: clamp(40px, 5.4vw, 110px);
-        line-height: 0.95;
-        letter-spacing: 0.01em;
-        color: var(--yellow);
-        text-transform: uppercase;
-        margin-bottom: 0.4em;
+        font-family: var(--head);
+        font-weight: 500;
+        font-size: clamp(32px, 4.4vw, 60px);
+        line-height: 1.02;
+        letter-spacing: -.04em;
+        text-wrap: balance;
+        margin-bottom: .5em;
       }
       .section p {
-        font-family: "Inter", sans-serif;
-        font-weight: 400;
-        font-size: clamp(17px, 1.3vw, 22px);
+        font-size: clamp(17px, 1.3vw, 20px);
         line-height: 1.6;
         max-width: 62ch;
-        opacity: 0.86;
+        color: var(--ink-2);
+        text-wrap: pretty;
       }
-      .cta {
-        display: inline-block;
-        margin-top: 2.4em;
-        padding: 1em 2em;
-        background: var(--pink);
-        color: var(--ink);
-        font-family: "Anton", sans-serif;
-        font-size: clamp(18px, 1.6vw, 28px);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        border: 0;
-        cursor: pointer;
-      }
+      .section.dark p { color: var(--on-dark-2); }
 
-      /* ---- responsive niceties ---- */
+      /* white pill on black, ink pill on paper; the ring is for the one main button */
+      .cta {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        margin-top: 2.2em;
+        min-height: 54px;
+        padding: 0 28px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 17px;
+        transition: background .25s, color .25s;
+      }
+      .section.dark .cta { background: #fff; color: #000; }
+      .cta:hover, .section.dark .cta:hover { background: var(--cyan); color: #000; }
+      .cta.main { isolation: isolate; }
+      .cta.main::before, .cta.main::after { content: ""; position: absolute; border-radius: inherit; }
+      .cta.main::before { inset: -3px; z-index: -2; background: conic-gradient(from var(--a),#17BCCF,#4645AA,#7A6BFF,#4645AA,#17BCCF); animation: ring 6s linear infinite; }
+      .cta.main::after { inset: 0; z-index: -1; background: inherit; }
+      @keyframes ring { to { --a: 360deg; } }
+      .cta:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+
+      /* Hebrew edition: <html lang="he" dir="rtl"> */
+      html[lang="he"] { --head: "Assistant", sans-serif; --body: "Assistant", sans-serif; }
+      html[lang="he"] .headline { font-weight: 700; letter-spacing: -.02em; line-height: 1.04; }
+      html[lang="he"] .section h2 { font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
+
       @media (max-width: 720px) {
         .scroll-stage { min-height: 450vh; }
-        .headline { font-size: 14vw; }
-        .section { padding: 12vh 6vw; }
+        .headline { font-size: 13vw; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .scroll-cue, .cta.main::before { animation: none; }
       }
     </style>
   </head>
@@ -167,15 +181,19 @@
           <h1 class="headline">__HEADLINE__</h1>
           <p class="tagline">__TAGLINE__</p>
         </div>
-        <div class="scroll-cue">scroll</div>
+        <div class="scroll-cue" aria-hidden="true"></div>
       </div>
     </div>
 
     <main class="below">
       <section class="section">
         <h2>About</h2>
-        <p>Replace this block with the story you want to tell. The hero above scrubs through the video as the visitor scrolls — keep your copy down here brief and punchy.</p>
-        <a class="cta" href="__CTA_HREF__">__CTA_TEXT__</a>
+        <p>Replace this block with the story you want to tell. The hero above scrubs through the video as the visitor scrolls, so keep the copy down here short.</p>
+      </section>
+      <section class="section dark">
+        <h2>Next step</h2>
+        <p>One line on what happens after the click.</p>
+        <a class="cta main" href="__CTA_HREF__">__CTA_TEXT__</a>
       </section>
     </main>
 

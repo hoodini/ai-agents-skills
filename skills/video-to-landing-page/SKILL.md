@@ -1,6 +1,6 @@
 ---
 name: video-to-landing-page
-description: Turn any video into a cinematic scroll-driven landing page — Apple-style hero where scrolling progresses the visible frame through the video. Use when the user provides a video file and asks for "a landing page from this video", "scroll-frame website", "Apple-style scroll site", "hero that scrubs the video", "like the GitHub Copilot landing", or any equivalent. Extracts N evenly-spaced frames via ffmpeg, builds a self-contained HTML page with a sticky hero + JS scroll listener that swaps the visible frame as you scroll, plus headline, sections and CTA below. For YUV.AI projects, applies the yuv-design-system skill in Neon mode (pink/cyan/white, default for YUV.AI web) — Decks (purple/yellow) is reserved for slides only. For generic / non-YUV.AI projects, picks an appropriate palette per the source video. Output is one folder with `index.html` and a `frames/` directory — drop on any static host.
+description: Turn any video into a cinematic scroll-driven landing page — Apple-style hero where scrolling progresses the visible frame through the video. Use when the user provides a video file and asks for "a landing page from this video", "scroll-frame website", "Apple-style scroll site", "hero that scrubs the video", "like the GitHub Copilot landing", or any equivalent. Extracts N evenly-spaced frames via ffmpeg, builds a self-contained HTML page with a sticky hero + JS scroll listener that swaps the visible frame as you scroll, plus headline, sections and CTA below. For YUV.AI pages the look comes from the yuv-design-system skill (Neon Studio); for any other project it follows that brand, or a palette picked from the video. Output is one folder with `index.html` and a `frames/` directory — drop on any static host.
 ---
 
 # Video → Scroll-Driven Landing Page
@@ -36,7 +36,7 @@ Final path: `~/Documents/yuv-projects/landings/<slug>/`. Tell the user where the
 5. **Copy and customise** `references/landing-template.html` into `output-dir/index.html`:
    - Replace the `__FRAMES__` placeholder with `<img>` tags for each frame (the build script does this for you when you pass `--build-html`).
    - Fill in `__HEADLINE__`, `__TAGLINE__`, `__CTA_TEXT__`, `__CTA_HREF__`, sections.
-   - For Hebrew content: set `<html lang="he" dir="rtl">` and swap fonts to Rubik/Assistant (see `references/design-notes.md`).
+   - For Hebrew content: set `<html lang="he" dir="rtl">`; the template then switches to Assistant (see `references/design-notes.md`).
 6. **Optimise frames** — the build script already scales to 1920px max-width. If the page total weight is > 12 MB, drop quality to 75 or reduce frame count.
 7. **Preview** — `python -m http.server` inside the output directory and open `http://localhost:8000`. Scroll feels buttery on a decent machine.
 8. **Deploy** — drop the folder on Vercel/Netlify/Cloudflare Pages. No build step needed.
@@ -51,14 +51,11 @@ Final path: `~/Documents/yuv-projects/landings/<slug>/`. Tell the user where the
 
 ## Design rules
 
-- If the project is **YUV.AI-branded** (Yuval personally, his portfolio, his brand): call `yuv-design-system` and lock it to a mode by medium —
-  - **Neon mode** (DEFAULT for YUV.AI web): hot pink (`#FF1464`) + neon cyan (`#00E5FF`) + white or rich black canvas. Anton + Inter (English) / Rubik + Assistant (Hebrew). 0px or 999px radii.
-  - **Warm Editorial mode**: only for Hope, Marcus, bigcats.ai, practical.yuv.ai — pink + yellow + bone, off-white never pure `#fff`.
-  - **Never use Decks mode (Fly High purple/yellow)** for a landing page — that palette is reserved for slide decks only.
-- If the project is **not YUV.AI-branded**: do not apply yuv-design-system. Pick a palette that fits the source video's mood. Anton + Inter remain reasonable defaults but aren't mandatory.
-- Hero overlays should be **subtle** — a vignette and a single big headline; don't drown the frame.
-- Below-hero sections: light canvas (white in Neon mode, off-white in Warm Editorial, bone if going generic-warm), large Anton heading, body copy in Inter at 18–22px, CTA as a sharp pill (`border-radius: 999px`) — pink fill in Neon mode, brand-appropriate color otherwise.
-- For Hebrew: respect RTL, use Rubik 900 for headlines, Assistant 400/500 for body.
+- **YUV.AI project:** take the look only from `yuv-design-system` (Neon Studio, v5). The template already wears it.
+- **Any other project:** use that brand's own colours, fonts and logo, or pick a palette from the video itself. Do not apply yuv-design-system.
+- Hero overlays are **subtle**: one headline low in the frame on a fade, no box behind the text.
+- Below-hero sections alternate white reading bands and black bands. Headlines in Inter Tight 500 sentence case, body in Inter at 17 to 20px, one main button as a pill.
+- For Hebrew: respect RTL, Assistant 700 for headlines and Assistant 400 to 600 for body.
 
 ## File references
 
