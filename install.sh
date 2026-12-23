@@ -4,6 +4,7 @@
 # Sets up the FULL creative stack:
 #   Orchestrator — yuv-pilot (top-of-pyramid router)
 #   Design       — yuv-design-system lives in a private repo (hoodini/yuv-design-system); install it from there
+#   Film         — blender-code-film (needs Blender 5.1, installed separately)
 #   Decks        — yuv-decks
 #   Videos       — yuv-viral-video, video-edit, video-to-landing-page,
 #                  parallax-landing-page, video-use
@@ -46,7 +47,7 @@ printf "${PINK}"
 cat <<'EOF'
    ╭──────────────────────────────────────────╮
    │   YUV.AI SKILLS · BOOTSTRAP INSTALLER    │
-   │   8 skills · Hyperframes · video-use     │
+   │   10 skills · Hyperframes · video-use    │
    │   Anton + Rubik · GSAP · ElevenLabs      │
    ╰──────────────────────────────────────────╯
 EOF
@@ -169,6 +170,7 @@ git clone --depth 1 --sparse \
 ( cd "$CLONE_TMP" && git sparse-checkout set \
     skills/yuv-pilot \
     skills/director \
+    skills/blender-code-film \
     skills/yuv-decks \
     skills/yuv-viral-video \
     skills/video-edit \
@@ -177,7 +179,7 @@ git clone --depth 1 --sparse \
     skills/nano-banana-pro \
     skills/mermaid-diagrams >/dev/null 2>&1 )
 
-for skill in yuv-pilot director yuv-decks yuv-viral-video video-edit video-to-landing-page parallax-landing-page nano-banana-pro mermaid-diagrams; do
+for skill in yuv-pilot director blender-code-film yuv-decks yuv-viral-video video-edit video-to-landing-page parallax-landing-page nano-banana-pro mermaid-diagrams; do
   if [ -d "$HOME/.claude/skills/$skill" ]; then
     info "$skill already exists — refreshing"
     rm -rf "$HOME/.claude/skills/$skill"
@@ -195,6 +197,7 @@ step "Creating cross-tool symlinks for the YUV.AI pyramid"
 PYRAMID_SKILLS=(
   yuv-pilot
   director
+  blender-code-film
   yuv-decks
   yuv-viral-video
   video-edit
@@ -349,7 +352,7 @@ INSTALLED_SKILLS=$(ls "$HOME/.claude/skills" | tr '\n' ' ')
 ok "Installed skills: $INSTALLED_SKILLS"
 
 ALL_GOOD=1
-for skill in yuv-pilot yuv-decks yuv-viral-video video-edit video-to-landing-page parallax-landing-page nano-banana-pro mermaid-diagrams video-use hyperframes hyperframes-cli hyperframes-registry gsap website-to-hyperframes; do
+for skill in yuv-pilot director blender-code-film yuv-decks yuv-viral-video video-edit video-to-landing-page parallax-landing-page nano-banana-pro mermaid-diagrams video-use hyperframes hyperframes-cli hyperframes-registry gsap website-to-hyperframes; do
   if [ -e "$HOME/.claude/skills/$skill" ]; then
     ok "$skill"
   else
