@@ -17,13 +17,45 @@
 
 ---
 
+## 🆕 What's new
+
+### blender-code-film · December 2026
+
+**A finished 3D film from code alone.** No downloaded models, no AI video. Python builds the world, the character, the movement and the sound; Blender's Cycles lights it.
+
+<p align="center">
+  <img src="examples/logan-view/logan.gif" alt="Logan, a blue-and-gold macaw, flies from Waikiki to Manhattan" width="640"/>
+</p>
+
+| | |
+|:--|:--|
+| <img src="examples/logan-view/1-waikiki.jpg" alt="Waikiki, sun through the palms"/> | <img src="examples/logan-view/3-dolphins.jpg" alt="Low over the sea beside dolphins"/> |
+| <img src="examples/logan-view/5-34th-street.jpg" alt="Sunrise on 34th Street"/> | <img src="examples/logan-view/6-mirror.jpg" alt="Logan sees himself in a glass wall"/> |
+
+The film above is the skill's template: 30 seconds, one unbroken take, 3,516 lines of Python, 6,740 feathers. **[The skill →](skills/blender-code-film/SKILL.md)** · **[Full source of the film →](https://github.com/hoodini/logan-view)**
+
+Inspired by [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6) by [Daniel Zambrini](https://x.com/DanielZambrini).
+
+### Other recent changes
+
+| When | Skill | What |
+|:--|:--|:--|
+| Nov 2026 | **[blender-previz](skills/blender-previz/SKILL.md)** | New: plan a film in Blender, then have an AI video model follow it shot for shot |
+| Oct 2026 | **[meta-ads](skills/meta-ads/SKILL.md)** | Runs Meta campaigns: pixel, launch, diagnosis, remarketing |
+| Jul 2026 | **[aws-harness](skills/aws-harness/SKILL.md)** | Build and ship an agent on AWS Bedrock AgentCore |
+| Jun 2026 | **[director](skills/director/SKILL.md)** · **[image-master](skills/image-master/SKILL.md)** | Story before pixels, and prompts for photoreal stills |
+
+**Which Blender skill?** `blender-code-film` makes the finished picture itself and costs no credits. `blender-previz` makes a rough version for an AI video model to follow.
+
+---
+
 ## ⚡ Install the full creative stack in one command
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/hoodini/ai-agents-skills/master/install.sh | bash
 ```
 
-Installs **16 skills** as one package: **director** (award-winning film + AI-production Bible, story-first workflow) · **yuv-pilot** (top-of-pyramid orchestrator) · **yuv-design-system** (brand) · **yuv-decks** (cinematic presentations) · **yuv-viral-video** (short-form) · **video-edit** · **video-to-landing-page** · **parallax-landing-page** · **hyperframes** + 4 companions · **nano-banana-pro** (AI images) · **mermaid-diagrams**. Plus ffmpeg / Node / Python / faster-whisper / hyperframes CLI / Python venvs / cross-tool symlinks to ~/.copilot/skills + ~/.agents/skills. Works on macOS, Linux, Windows (Git Bash/WSL).
+Installs ten skills from this repo: **yuv-pilot** · **director** · **blender-code-film** · **yuv-decks** · **yuv-viral-video** · **video-edit** · **video-to-landing-page** · **parallax-landing-page** · **nano-banana-pro** · **mermaid-diagrams**. It also sets up HyperFrames and the tools they need, and links the main skills for Copilot, Cursor and Codex. Runs on macOS and Linux. On Windows, or for a single skill, copy its folder from `skills/` into `~/.claude/skills/`. `blender-code-film` also needs [Blender](https://www.blender.org/) 5.1.
 
 After install, restart your agent and just type what you want:
 
@@ -31,6 +63,7 @@ After install, restart your agent and just type what you want:
 "make a deck about <topic> for <audience>"
 "build a stunning parallax landing page from this video: <path>"
 "edit this video into a viral short: <path>"
+"make a 30-second film in Blender, code only, about <topic>"
 ```
 
 The right skill auto-fires. Projects save to **`~/Documents/yuv-projects/{decks,landings,videos}/<slug>/`** so they're always findable.
@@ -52,13 +85,13 @@ The YUV.AI creative stack is a **three-tier pyramid**. You don't have to remembe
         ┌────────────────────┼────────────────────┐
         ▼                    ▼                    ▼
    ┌─────────┐        ┌─────────────┐      ┌──────────────┐
-   │yuv-decks│        │ yuv-design- │      │  yuv-viral-  │
-   │         │        │   system    │      │    video     │
+   │yuv-decks│        │ blender-    │      │  yuv-viral-  │
+   │         │        │ code-film   │      │    video     │
    │ talks · │        │             │      │              │
-   │ slides ·│        │ palette ·   │      │ short MP4s · │
-   │ keynotes│        │ typography ·│      │ Reels · TikTok│
-   │         │        │ 3 modes ·   │      │ MrBeast-paced │
-   │         │        │ assets      │      │ editorial    │
+   │ slides ·│        │ 3D films ·  │      │ short MP4s · │
+   │ keynotes│        │ code only · │      │ Reels · TikTok│
+   │         │        │ Python +    │      │ MrBeast-paced │
+   │         │        │ Cycles      │      │ editorial    │
    └─────────┘        └─────────────┘      └──────────────┘
    ┌─────────────┐    ┌─────────────────┐  ┌──────────────────┐
    │ video-edit  │    │ parallax-       │  │ video-to-        │
@@ -72,19 +105,14 @@ The YUV.AI creative stack is a **three-tier pyramid**. You don't have to remembe
                              ▼ (the middle tier uses these)
    open-slide · hyperframes · gsap · nano-banana-pro · video-use ·
    slide-authoring · mermaid-diagrams · hyperframes-cli · website-to-hyperframes
-
-                  Brand DNA — universal Fly High throughline:
-                  flight metaphors · HUD + dials · phoenix mark ·
-                  "Let's Fly High" watermark · Anton + JetBrains Mono
-                  (palette is the chapter, motifs are the brand)
 ```
 
 ### How to invoke
 
 | Say | What fires |
 |---|---|
-| `"build me a deck about <topic> for <audience>"` | `yuv-decks` (lead) + `yuv-design-system` in **Decks mode** + `open-slide` scaffolding |
-| `"build a landing page for me / my brand"` | `yuv-design-system` in **Neon mode** + `gsap` for motion |
+| `"build me a deck about <topic> for <audience>"` | `yuv-decks` + `open-slide` scaffolding |
+| `"build a landing page for me / my brand"` | the private design system + `gsap` for motion |
 | `"turn this video into a landing page"` *(5–15s clip)* | `parallax-landing-page` — scroll-scrub cinematic landing |
 | `"turn this video into a landing page"` *(longer, with sections)* | `video-to-landing-page` — Apple-style sticky-hero |
 | `"edit this video / add captions"` | `video-edit` — transcript-review-before-render workflow |
@@ -92,21 +120,15 @@ The YUV.AI creative stack is a **three-tier pyramid**. You don't have to remembe
 | `"launch my new course / cross-channel campaign"` | `yuv-pilot` — orchestrates a build order across multiple skills |
 | `"what should I build for my brand"` *(strategic, no specific deliverable)* | `yuv-pilot` — surfaces options |
 | `"build me a snake game"` *(no YUV.AI signal)* | **Whole pyramid stays out** — picks whatever palette fits |
-| `"build me a YUV.AI snake game"` *(explicit brand signal)* | `yuv-design-system` in **Neon mode** + Three.js or Canvas |
-
-### Three palette modes (only when applied)
-
-| Mode | When | Palette |
-|---|---|---|
-| **Neon** *(default for YUV.AI web/app/game/dashboard/social)* | Anything that's not a slide deck | Hot pink `#FF1464` + neon cyan `#00E5FF` + white or rich black |
-| **Decks** *(Fly High)* | Presentations, slides, keynotes only | Purple `#5E17EB` + yellow `#FFEC00` + grey `#F1F2F2` |
-| **Warm Editorial** | Hope, Marcus, bigcats.ai, practical.yuv.ai | Pink + yellow + bone |
+| `"build me a YUV.AI snake game"` *(explicit brand signal)* | the private design system + Three.js or Canvas |
+| `"make a film in Blender, only in code"` | `blender-code-film`: Python + Cycles, no credits |
+| `"plan this AI video in Blender first"` | `blender-previz`: a previz, then AI video |
 
 The pyramid auto-applies **only** when YUV.AI brand context is signaled (`my brand`, `for me`, `YUV.AI`, etc.). Generic requests stay outside the system — Claude / Copilot / Cursor pick whatever fits the project.
 
 ---
 
-## 🆕 NEW: cinematic-scrub-landing — golden landing page template
+## cinematic-scrub-landing — golden landing page template
 
 Drop in a hero video + logo + product photo. Get back a **premium cinematic landing page** with mouse-driven video scrubbing and a 5-beat narrative arc.
 
@@ -145,15 +167,15 @@ Pairs with `parallax-landing-page` (scroll-scrub frames, page never moves) and `
 
 ## yuv-design-system has moved
 
-The YUV.AI design system is now **Phoenix Sky v4.1** and lives in a private repo (`hoodini/yuv-design-system`), installed from there. The old public copy (Fly High purple/yellow, Warm Editorial, PurpleBar, FlightHUD) is retired; [`skills/yuv-design-system`](skills/yuv-design-system/SKILL.md) is now only a pointer, and `install.sh` no longer installs it, so it can never overwrite the current system.
+The YUV.AI design system is at version 5 and lives in a private repo. The looks that used to be here are retired. [`skills/yuv-design-system`](skills/yuv-design-system/SKILL.md) is only a pointer, and `install.sh` does not install it.
 
 ---
 
-## 🆕 NEW: yuv-decks — opinionated cinematic deck builder
+## yuv-decks — opinionated cinematic deck builder
 
 Builds open-slide presentation decks in Yuval Avidani's signature style: 4-act narrative arc (Boarding → Ascent → Cruise → Descent), Yuval voice (plain-language, no jargon, ≤8–12 word bullets, define every name), the flight-themed `JourneyBar` unifying every slide, reusable `UseCase` / `CaseStudy` / `LessonsGrid` templates, and an automatic orchestration of nano-banana cinematic hero images + Hyperframes video moments + Mermaid technical diagrams.
 
-Inherits all palette/typography/components from `yuv-design-system` and locks the **Decks mode** (Fly High purple/yellow/grey — the dedicated palette for slides). For talks whose central metaphor IS literal flight, opt into the `cinematic-flight` mode (sky-blue + hot pink) — same arc and JourneyBar, different palette. Never falls through to Neon (web/app palette).
+The structure is the part to reuse. The colours inside the skill are an older YUV.AI look (purple and yellow) that has since been retired, so bring your own palette.
 
 🔗 **[View yuv-decks →](skills/yuv-decks/SKILL.md)**
 
@@ -161,7 +183,7 @@ Reference implementation: <https://github.com/hoodini/build-agents-that-ship> (t
 
 ---
 
-## 🆕 NEW: Parallax Landing Page Skill
+## Parallax Landing Page Skill
 
 Turn any short video (5–15s) into a **cinematic scroll-driven landing page** where the
 user's scroll gesture *scrubs the frames in place* — the page itself never scrolls. A single
@@ -203,7 +225,7 @@ cd examples/parasites && python -m http.server 8000
 
 ---
 
-## 🆕 NEW: Video-Edit Skill (with Interactive Transcript Editor)
+## Video-Edit Skill (with Interactive Transcript Editor)
 
 A complete captioned-video pipeline that **pauses for human transcript approval** before the
 long final render — the support mechanism that makes captions perfect (especially Hebrew).
@@ -228,13 +250,13 @@ Whisper-supported language.
 
 ---
 
-## 🆕 NEW: Video-to-Landing-Page Skill
+## Video-to-Landing-Page Skill
 
 Drop a video, get a cinematic **scroll-driven landing page** — Apple-style sticky hero where
 scrolling progresses the visible frame through the video. Extracts evenly-spaced frames via
 ffmpeg, builds a self-contained `index.html` with a `requestAnimationFrame`-driven scroll
-listener, and includes headline / sections / CTA below. Respects the `yuv-design-system` typography
-(Anton + Inter for English, Rubik + Assistant for Hebrew) and Fly High purple palette by default.
+listener, and includes headline / sections / CTA below. Type defaults to
+Anton + Inter for English and Rubik + Assistant for Hebrew. Colours should follow your video or brand.
 
 🔗 **[View the Video-to-Landing-Page Skill →](skills/video-to-landing-page/SKILL.md)**
 
@@ -249,7 +271,7 @@ and drop the folder on Vercel / Netlify / Cloudflare Pages.
 
 ---
 
-## 🚀 NEW: Yuv-Viral-Video Skill
+## Yuv-Viral-Video Skill
 
 **Just added!** The complete signature-style video editor that turns raw selfie or screen-share footage into a viral short-form video the way YUV.AI ships them — Apple-style liquid-glass cards with real backdrop blur, dark-mode polish, MrBeast-paced cuts, video-title karaoke captions, content-relevant motion graphics, no fake content, **never covering the speaker's face**, always rendering BOTH 9:16 and 16:9, always saving with `_V<N>` backup suffix. Hebrew is rendered in Rubik Black (with proper RTL via `python-bidi`), English in Anton uppercase. Encodes every painful lesson from real edits as a hard rule the next render automatically respects.
 
@@ -269,7 +291,7 @@ and drop the folder on Vercel / Netlify / Cloudflare Pages.
 
 ---
 
-## 🆕 NEW: Meta Ads Skill
+## Meta Ads Skill
 
 **Just added!** A battle-tested skill for pulling, analyzing, and managing Meta ad performance (Facebook, Instagram, Messenger, Click-to-WhatsApp, Threads) via the Marketing API. No guesswork, no generic dashboards — the scripts auto-discover your accounts, decode status codes and currency units, handle rate limits and async insights jobs, and guard write actions behind explicit confirmations.
 
@@ -292,7 +314,7 @@ and drop the folder on Vercel / Netlify / Cloudflare Pages.
 
 ---
 
-## 🆕 NEW: Google Workspace CLI Skill
+## Google Workspace CLI Skill
 
 **Just added!** A comprehensive skill that teaches AI agents to use the `gws` CLI — one command-line tool for **all** of Google Workspace: Drive, Gmail, Calendar, Sheets, Docs, Slides, Chat, Tasks, Admin, Meet, Forms, Keep, and more. Your agent can now manage your entire Google Workspace without custom tooling.
 
@@ -543,20 +565,25 @@ Agent Skills work with these AI coding agents:
 
 | Skill | Description | Keywords |
 |:------|:------------|:---------|
-| **[aws-harness](skills/aws-harness/SKILL.md)** 🆕 | Build a new agent AND deploy it easily on AWS, or wrap + ship an agent you already have, via the Bedrock AgentCore harness - CLI (create/dev/deploy/invoke) plus SDK-wrap and FastAPI/Docker/ECR paths, every import verified | `agent harness`, `AWS harness`, `AgentCore`, `agentcore create`, `agentcore deploy`, `deploy agent on AWS`, `bring your own agent` |
+| **[aws-harness](skills/aws-harness/SKILL.md)** | Build a new agent AND deploy it easily on AWS, or wrap + ship an agent you already have, via the Bedrock AgentCore harness - CLI (create/dev/deploy/invoke) plus SDK-wrap and FastAPI/Docker/ECR paths, every import verified | `agent harness`, `AWS harness`, `AgentCore`, `agentcore create`, `agentcore deploy`, `deploy agent on AWS`, `bring your own agent` |
 | **[blender-code-film](skills/blender-code-film/SKILL.md)** 🆕 | A finished cinematic 3D film from code alone: Python/NumPy builds every model, texture, movement and sound, Blender Cycles path-traces it, a last step grades it. No downloaded assets, no AI video, no credits. Bundles a complete working film as the template ([Logan View](https://github.com/hoodini/logan-view), a macaw flying from Waikiki to Manhattan in one 30-second take), a nine-step workflow with checks, and the lessons already paid for. Inspired by [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6) by Daniel Zambrini (MIT) | `blender`, `Cycles`, `procedural`, `code only`, `NumPy`, `3D animation`, `one take`, `first person`, `סרט בקוד בלבד`, `סרט בבלנדר` |
 | **[blender-previz](skills/blender-previz/SKILL.md)** 🆕 | Blender previz to AI video, end to end. From a topic and a description the agent builds a block-out 3D scene in a running Blender through the Blender MCP (painted shapes, jointed dummies with a procedural walk, hand IK and head look-at, readable signs, cameras that cut on timeline markers), renders a previz of up to 30 seconds and sends it for approval, then generates reference stills and the video on Higgsfield with the previz as the video reference (Seedance 2.5 draft then final, or MAGI-2). Bundles a tested Python toolkit, a headless render script, split-screen comparison scripts, a camera-move reference and worked example scenes | `blender`, `previz`, `Blender MCP`, `block-out`, `video reference`, `Higgsfield`, `Seedance`, `MAGI-2`, `camera moves`, `צור בבלנדר`, `פריוויז` |
-| **[director](skills/director/SKILL.md)** 🆕 | Award-winning director's brain — a 28-chapter film + AI-production Bible (~108k words) wrapped in a gated, interrogation-first workflow that locks the IDEA and SCRIPT before generating a single pixel, then plans shots/camera/light/sound, then generates. Honest neuroscience (no dopamine-as-pleasure myths), current AI image/video model selection, character-consistency SOP, first/last-frame keyframing | `director`, `video`, `film`, `teaser`, `trailer`, `storyboard`, `script`, `screenwriting`, `documentary`, `סרטון`, `טיזר`, `תסריט`, `סטוריבורד` |
-| **[yuv-design-system](skills/yuv-design-system/SKILL.md)** | Moved to a private repo (Phoenix Sky v4.1). This folder is a pointer only; the old Fly High system is retired | `design system`, `brand`, `Fly High`, `Warm Editorial`, `Anton`, `Rubik`, `PurpleBar`, `YellowUnderline`, `FlightHUD`, `yuv.ai` |
-| **[yuv-decks](skills/yuv-decks/SKILL.md)** 🆕 | Open-slide cinematic deck builder — 4-act narrative arc, Yuval voice, JourneyBar, reusable templates, automatic nano-banana + Hyperframes orchestration | `deck`, `presentation`, `slides`, `talk`, `keynote`, `open-slide`, `cinematic deck`, `מצגת`, `שקפים` |
+| **[director](skills/director/SKILL.md)** | Award-winning director's brain — a 28-chapter film + AI-production Bible (~108k words) wrapped in a gated, interrogation-first workflow that locks the IDEA and SCRIPT before generating a single pixel, then plans shots/camera/light/sound, then generates. Honest neuroscience (no dopamine-as-pleasure myths), current AI image/video model selection, character-consistency SOP, first/last-frame keyframing | `director`, `video`, `film`, `teaser`, `trailer`, `storyboard`, `script`, `screenwriting`, `documentary`, `סרטון`, `טיזר`, `תסריט`, `סטוריבורד` |
+| **[image-master](skills/image-master/SKILL.md)** | Prompts for photoreal still images on any tool: real skin and fur, correct anatomy, coherent light, readable text | `image prompt`, `photoreal`, `Midjourney`, `Flux`, `GPT-image`, `Imagen` |
+| **[cinematic-scrub-landing](skills/cinematic-scrub-landing/SKILL.md)** | Landing page with a video hero that follows the mouse, then sections that tell a story. Any language, right to left included | `landing page`, `mouse scrub`, `video hero`, `product page` |
+| **[yuv-pilot](skills/yuv-pilot/SKILL.md)** | Routes a YUV.AI request to the right skills and orders the work for launches and campaigns | `YUV.AI`, `launch`, `cross-channel`, `orchestrate` |
+| **[yuv-video-director](skills/yuv-video-director/SKILL.md)** | From an idea to a finished MP4 with HyperFrames, Lottie and Manim | `video`, `explainer`, `promo`, `Manim`, `Lottie`, `HyperFrames` |
+| **[yuv-reel-covers](skills/yuv-reel-covers/SKILL.md)** | Covers for Instagram Reels | `cover`, `reel cover`, `thumbnail`, `קאבר` |
+| **[yuv-design-system](skills/yuv-design-system/SKILL.md)** | Moved to a private repo. This folder is only a pointer | `design system`, `brand` |
+| **[yuv-decks](skills/yuv-decks/SKILL.md)** | Open-slide cinematic deck builder — 4-act narrative arc, Yuval voice, JourneyBar, reusable templates, automatic nano-banana + Hyperframes orchestration | `deck`, `presentation`, `slides`, `talk`, `keynote`, `open-slide`, `cinematic deck`, `מצגת`, `שקפים` |
 | **[yuv-viral-video](skills/yuv-viral-video/SKILL.md)** | Short-form video editor — liquid-glass cards, dark-mode, MrBeast-paced cuts, karaoke captions, ALWAYS 9:16 + 16:9, never covers the speaker's face | `viral video`, `reel`, `short`, `selfie edit`, `liquid glass`, `karaoke captions`, `ויראלי`, `ריל` |
-| **[parallax-landing-page](skills/parallax-landing-page/SKILL.md)** 🆕 | Cinematic scroll-scrub landing page from a short video — locked body, virtual scroll, 5 crossfading scenes, Anton + Caveat typography | `parallax landing`, `scroll-scrub`, `frame-by-frame`, `Anton`, `Caveat`, `locked hero`, `virtual scroll`, `video to landing page` |
-| **[video-edit](skills/video-edit/SKILL.md)** 🆕 | Captioned-video pipeline with interactive transcript editor + WebLLM suggestions before render | `video edit`, `captions`, `transcribe`, `Hebrew`, `WebLLM`, `liquid-glass captions`, `HyperFrames` |
-| **[video-to-landing-page](skills/video-to-landing-page/SKILL.md)** 🆕 | Apple-style scroll-driven landing page from any video — frames scrub on scroll | `landing page from video`, `scroll-frame`, `Apple scroll`, `scrub on scroll` |
+| **[parallax-landing-page](skills/parallax-landing-page/SKILL.md)** | Cinematic scroll-scrub landing page from a short video — locked body, virtual scroll, 5 crossfading scenes, Anton + Caveat typography | `parallax landing`, `scroll-scrub`, `frame-by-frame`, `Anton`, `Caveat`, `locked hero`, `virtual scroll`, `video to landing page` |
+| **[video-edit](skills/video-edit/SKILL.md)** | Captioned-video pipeline with interactive transcript editor + WebLLM suggestions before render | `video edit`, `captions`, `transcribe`, `Hebrew`, `WebLLM`, `liquid-glass captions`, `HyperFrames` |
+| **[video-to-landing-page](skills/video-to-landing-page/SKILL.md)** | Apple-style scroll-driven landing page from any video — frames scrub on scroll | `landing page from video`, `scroll-frame`, `Apple scroll`, `scrub on scroll` |
 | **[meta-ads](skills/meta-ads/SKILL.md)** 🆕 | Meta Ads as a PPC operator: pixel setup and verification, Sales campaigns, funnel diagnosis, live optimization, stage-by-stage remarketing, daily monitoring | `Meta ads`, `Facebook ads`, `Instagram ads`, `Meta Pixel`, `Sales campaign`, `remarketing`, `ROAS`, `CPA`, `CTWA`, `creative fatigue` |
-| **[google-workspace-cli](skills/google-workspace-cli/SKILL.md)** 🆕 | Google Workspace CLI (`gws`) — Drive, Gmail, Calendar, Sheets, Docs, Chat & more | `gws`, `Google Workspace`, `Google Drive`, `Gmail`, `Google Calendar`, `Google Sheets`, `MCP` |
+| **[google-workspace-cli](skills/google-workspace-cli/SKILL.md)** | Google Workspace CLI (`gws`) — Drive, Gmail, Calendar, Sheets, Docs, Chat & more | `gws`, `Google Workspace`, `Google Drive`, `Gmail`, `Google Calendar`, `Google Sheets`, `MCP` |
 | **[copilot-sdk](skills/copilot-sdk/SKILL.md)** | GitHub Copilot SDK for building agentic applications | `Copilot SDK`, `GitHub SDK`, `agentic app`, `embed Copilot` |
-| **[honest-agent](skills/honest-agent/SKILL.md)** 🆕 | Configure all AI agents for honest, objective feedback | `honest agent`, `no sycophancy`, `objective`, `contradict me` |
+| **[honest-agent](skills/honest-agent/SKILL.md)** | Configure all AI agents for honest, objective feedback | `honest agent`, `no sycophancy`, `objective`, `contradict me` |
 | **[aws-strands](skills/aws-strands/SKILL.md)** | The agent framework (the "brain") - write agent logic, tools & multi-agent systems; deploy via aws-harness | `Strands`, `agent framework`, `agents as tools`, `Swarm`, `Graph`, `BedrockModel` |
 | **[aws-account-management](skills/aws-account-management/SKILL.md)** | AWS Organizations, IAM, billing & multi-account | `AWS Organizations`, `IAM`, `SCPs`, `Cost Explorer` |
 | **[langchain](skills/langchain/SKILL.md)** | LangChain/LangGraph pipelines and agent workflows | `LangChain`, `LangGraph`, `RAG`, `LCEL` |
@@ -843,89 +870,18 @@ Quick start and core patterns...
 
 ```
 ai-agents-skills/
-├── 📄 README.md
-├── 📁 skills/
-│   ├── 📁 meta-ads/              # 🆕 NEW!
-│   │   ├── 📄 SKILL.md
-│   │   ├── 📄 requirements.txt
-│   │   ├── 📁 assets/
-│   │   │   └── 📄 env.template
-│   │   ├── 📁 references/
-│   │   │   ├── 📄 setup.md
-│   │   │   ├── 📄 insights-fields.md
-│   │   │   ├── 📄 analysis-playbooks.md
-│   │   │   ├── 📄 write-actions.md
-│   │   │   └── 📄 troubleshooting.md
-│   │   └── 📁 scripts/
-│   │       ├── 📄 meta_client.py
-│   │       ├── 📄 auth_check.py
-│   │       ├── 📄 exchange_token.py
-│   │       ├── 📄 list_accounts.py
-│   │       ├── 📄 list_campaigns.py
-│   │       ├── 📄 fetch_insights.py
-│   │       ├── 📄 creative_fatigue.py
-│   │       ├── 📄 anomaly_detect.py
-│   │       ├── 📄 pause_ad.py
-│   │       ├── 📄 update_budget.py
-│   │       └── 📄 duplicate_ad.py
-│   ├── 📁 google-workspace-cli/ # 🆕 NEW!
-│   │   └── 📄 SKILL.md
-│   ├── 📁 copilot-sdk/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 honest-agent/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 aws-harness/      # 🆕 NEW!
-│   │   └── 📄 SKILL.md
-│   ├── 📁 aws-strands/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 aws-account-management/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 langchain/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 vercel/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 railway/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 cloudflare/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 figma/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 fal-ai/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 mongodb/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 bun/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 owasp-security/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 shabbat-times/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 copilot-docs/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 nano-banana-pro/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 github-trending/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 ux-design-systems/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 web-accessibility/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 mobile-responsiveness/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 analytics-metrics/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 mermaid-diagrams/
-│   │   └── 📄 SKILL.md
-│   ├── 📁 local-llm-router/
-│   │   ├── 📄 SKILL.md
-│   │   └── 📁 references/
-│   │       └── 📄 model-matrix.md
-│   └── 📁 x-twitter-scraper/
-│       └── 📄 SKILL.md
-└── 📁 templates/
-    └── 📁 skill-template/
-        └── 📄 SKILL.md
+├── README.md
+├── install.sh
+├── skills/        one folder per skill, each with a SKILL.md
+├── examples/      finished results: logan-view, parasites
+└── templates/     skill-template, to start a new skill
 ```
+
+41 folders in `skills/`:
+
+- **Film, video and images:** [blender-code-film](skills/blender-code-film) · [blender-previz](skills/blender-previz) · [director](skills/director) · [image-master](skills/image-master) · [nano-banana-pro](skills/nano-banana-pro) · [video-edit](skills/video-edit) · [yuv-reel-covers](skills/yuv-reel-covers) · [yuv-video-director](skills/yuv-video-director) · [yuv-viral-video](skills/yuv-viral-video)
+- **Pages and decks:** [cinematic-scrub-landing](skills/cinematic-scrub-landing) · [parallax-landing-page](skills/parallax-landing-page) · [video-to-landing-page](skills/video-to-landing-page) · [yuv-decks](skills/yuv-decks) · [yuv-design-system](skills/yuv-design-system) · [yuv-pilot](skills/yuv-pilot) · [mermaid-diagrams](skills/mermaid-diagrams)
+- **Development, cloud and everything else:** [analytics-metrics](skills/analytics-metrics) · [aws-account-management](skills/aws-account-management) · [aws-harness](skills/aws-harness) · [aws-strands](skills/aws-strands) · [bun](skills/bun) · [cloudflare](skills/cloudflare) · [copilot-docs](skills/copilot-docs) · [copilot-sdk](skills/copilot-sdk) · [fal-ai](skills/fal-ai) · [figma](skills/figma) · [github-trending](skills/github-trending) · [google-workspace-cli](skills/google-workspace-cli) · [honest-agent](skills/honest-agent) · [langchain](skills/langchain) · [local-llm-router](skills/local-llm-router) · [meta-ads](skills/meta-ads) · [mobile-responsiveness](skills/mobile-responsiveness) · [mongodb](skills/mongodb) · [owasp-security](skills/owasp-security) · [railway](skills/railway) · [shabbat-times](skills/shabbat-times) · [ux-design-systems](skills/ux-design-systems) · [vercel](skills/vercel) · [web-accessibility](skills/web-accessibility) · [x-twitter-scraper](skills/x-twitter-scraper)
 
 ---
 
