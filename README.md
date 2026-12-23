@@ -150,7 +150,7 @@ The hero video lives fixed across the whole page — moving the mouse left-right
 - **All-keyframes ffmpeg re-encode** (`-g 1 -keyint_min 1`) so mouse-scrub is buttery, not stuttery
 - **The z-index trap** documented as hard rule #1 (outer wrapper has NO bg class, or the video disappears)
 - **Per-section opaque identities** — no monotone scrim through every section
-- **Language-aware typography trinity** (Hebrew Rubik+Assistant+Suez One / English Anton+Inter+Caveat / Arabic Cairo+Tajawal+Reem Kufi / Japanese Noto Sans JP / etc.)
+- **Language-aware typography** (Hebrew Assistant, Karantina for short lockups / English Inter Tight + Inter, Anton for short lockups / Arabic Cairo+Tajawal+Reem Kufi / Japanese Noto Sans JP / etc.)
 - **RTL/LTR mirroring** — hero panel side, cursor cue side, scroll-to-top position, arrow direction
 - **Six reusable visual primitives** — polaroid, stamp, ribbon, highlight-circle, ghost-text, motif SVGs
 - **Real product photography wins over generated gradients** — the skill always finds prominent placement for `PRODUCT_IMAGE`
@@ -175,7 +175,7 @@ The YUV.AI design system is at version 5 and lives in a private repo. The looks 
 
 Builds open-slide presentation decks in Yuval Avidani's signature style: 4-act narrative arc (Boarding → Ascent → Cruise → Descent), Yuval voice (plain-language, no jargon, ≤8–12 word bullets, define every name), the flight-themed `JourneyBar` unifying every slide, reusable `UseCase` / `CaseStudy` / `LessonsGrid` templates, and an automatic orchestration of nano-banana cinematic hero images + Hyperframes video moments + Mermaid technical diagrams.
 
-The structure is the part to reuse. The colours inside the skill are an older YUV.AI look (purple and yellow) that has since been retired, so bring your own palette.
+The deck uses the YUV.AI Neon Studio look: black stage, white type, cyan and violet-blue light, paper pages for reading. For another brand, swap the design tokens at the top of the templates.
 
 🔗 **[View yuv-decks →](skills/yuv-decks/SKILL.md)**
 
@@ -234,7 +234,7 @@ corrections dictionary, opens an **interactive browser editor** with video previ
 inline editing, dictionary apply, find/replace and **optional in-browser LLM suggestions via
 WebLLM** (Qwen2.5-3B / Llama-3.2-3B over WebGPU — runs entirely offline once cached). On
 approval, redistributes word timings and generates a HyperFrames composition with
-liquid-glass caption pills, drifting blob background, liquid morph wipes, and optional
+dark glass caption pills, a drifting cyan and violet blob background, liquid morph wipes, and optional
 behind-subject text via background removal. Supports English, Hebrew and any
 Whisper-supported language.
 
@@ -244,7 +244,7 @@ Whisper-supported language.
 - `transcribe.py` — faster-whisper CPU/CUDA with safe fallback
 - `make_review.py` + `apply_review.py` — emit & ingest a `transcript_review.txt` round-trip
 - `transcript-editor/index.html` — self-contained webapp (RTL-aware, autosaves to localStorage)
-- `gen_body.py` — generator for editorial + matrix liquid-glass caption sub-composition
+- `gen_body.py` — generator for editorial + matrix dark-glass caption sub-composition
 - `host-template.html` + `liquid-blobs.html` + EN/HE parallax-outro templates
 - `corrections-hebrew.md` — curated dictionary of common Hebrew Whisper mishears
 
@@ -256,7 +256,7 @@ Drop a video, get a cinematic **scroll-driven landing page** — Apple-style sti
 scrolling progresses the visible frame through the video. Extracts evenly-spaced frames via
 ffmpeg, builds a self-contained `index.html` with a `requestAnimationFrame`-driven scroll
 listener, and includes headline / sections / CTA below. Type defaults to
-Anton + Inter for English and Rubik + Assistant for Hebrew. Colours should follow your video or brand.
+Inter Tight + Inter for English and Assistant for Hebrew, in the YUV.AI Neon Studio colours. Swap the tokens for your own brand.
 
 🔗 **[View the Video-to-Landing-Page Skill →](skills/video-to-landing-page/SKILL.md)**
 
@@ -273,17 +273,17 @@ and drop the folder on Vercel / Netlify / Cloudflare Pages.
 
 ## Yuv-Viral-Video Skill
 
-**Just added!** The complete signature-style video editor that turns raw selfie or screen-share footage into a viral short-form video the way YUV.AI ships them — Apple-style liquid-glass cards with real backdrop blur, dark-mode polish, MrBeast-paced cuts, video-title karaoke captions, content-relevant motion graphics, no fake content, **never covering the speaker's face**, always rendering BOTH 9:16 and 16:9, always saving with `_V<N>` backup suffix. Hebrew is rendered in Rubik Black (with proper RTL via `python-bidi`), English in Anton uppercase. Encodes every painful lesson from real edits as a hard rule the next render automatically respects.
+**Just added!** The complete signature-style video editor that turns raw selfie or screen-share footage into a viral short-form video the way YUV.AI ships them — near-black glass cards with real backdrop blur, white type, cyan and violet-blue light, MrBeast-paced cuts, video-title karaoke captions, content-relevant motion graphics, no fake content, **never covering the speaker's face**, always rendering BOTH 9:16 and 16:9, always saving with `_V<N>` backup suffix. Hebrew is set in Assistant and Karantina (with proper RTL via `python-bidi`), English in Inter Tight and Anton. Encodes every painful lesson from real edits as a hard rule the next render automatically respects.
 
 🔗 **[View the Yuv-Viral-Video Skill →](skills/yuv-viral-video/SKILL.md)**
 
 **What it does:**
-- Apple-style frosted glass cards: rounded corners + `gblur sigma=24` backdrop + `alphamerge` masks so the blur stops cleanly at the rounded shape (no rectangular leak past the corners)
+- Dark glass cards: rounded corners + `gblur sigma=24` backdrop + `alphamerge` masks so the blur stops cleanly at the rounded shape (no rectangular leak past the corners)
 - Auto-routes the layout per archetype: screen-share footage shows the screen content (top 2/3) with rounded speaker PIP at bottom 1/3; full-frame selfie shows the speaker prominently with cards in the safe top-banner zone (face never covered)
 - Per-segment dynamic motion (push-in / pull-out / snap-in / dolly / shake) baked into the extract chain with subtle MrBeast-style amounts
 - Real animated diagrams: bar chart (uses actual category names from transcript, never fake numbers), flow diagram with glowing brand-color nodes connected by animated dashed arrows
-- Word-by-word video-title karaoke: scale-pop entrance with `\fscx150\fscy150\t(0,140,\fscx100\fscy100)`, accent words get yellow + rotation jitter, English brand tokens auto-route to Anton uppercase
-- Bottom key-moment glass strips that summarise the current beat in 1-4 words (Hebrew right + English left + yellow accent stripe)
+- Word-by-word video-title karaoke: scale-pop entrance with `\fscx150\fscy150\t(0,140,\fscx100\fscy100)`, accent words turn cyan, English brand tokens auto-route to Anton uppercase
+- Bottom key-moment glass strips that summarise the current beat in 1-4 words (Hebrew right + English left + a cyan accent)
 - ElevenLabs SFX kit (impact, bass_drop, whoosh, riser, ding, glitch, typing) mixed at the right output times via `adelay`
 - Two-pass loudnorm to -14 LUFS / -1 dBTP / LRA 11 (TikTok / Reels / YouTube standard)
 - **Versioning**: every render writes a NEW `final_*_V<N>.mp4` — previous versions are never overwritten
@@ -573,12 +573,12 @@ Agent Skills work with these AI coding agents:
 | **[cinematic-scrub-landing](skills/cinematic-scrub-landing/SKILL.md)** | Landing page with a video hero that follows the mouse, then sections that tell a story. Any language, right to left included | `landing page`, `mouse scrub`, `video hero`, `product page` |
 | **[yuv-pilot](skills/yuv-pilot/SKILL.md)** | Routes a YUV.AI request to the right skills and orders the work for launches and campaigns | `YUV.AI`, `launch`, `cross-channel`, `orchestrate` |
 | **[yuv-video-director](skills/yuv-video-director/SKILL.md)** | From an idea to a finished MP4 with HyperFrames, Lottie and Manim | `video`, `explainer`, `promo`, `Manim`, `Lottie`, `HyperFrames` |
-| **[yuv-reel-covers](skills/yuv-reel-covers/SKILL.md)** | Covers for Instagram Reels | `cover`, `reel cover`, `thumbnail`, `קאבר` |
+| **[yuv-reel-covers](skills/yuv-reel-covers/SKILL.md)** | Reel, Shorts, thumbnail and feed covers with the headline behind the subject; a one-command generator and a browser studio with AI cutout | `cover`, `reel cover`, `thumbnail`, `קאבר` |
 | **[yuv-design-system](skills/yuv-design-system/SKILL.md)** | Moved to a private repo. This folder is only a pointer | `design system`, `brand` |
 | **[yuv-decks](skills/yuv-decks/SKILL.md)** | Open-slide cinematic deck builder — 4-act narrative arc, Yuval voice, JourneyBar, reusable templates, automatic nano-banana + Hyperframes orchestration | `deck`, `presentation`, `slides`, `talk`, `keynote`, `open-slide`, `cinematic deck`, `מצגת`, `שקפים` |
-| **[yuv-viral-video](skills/yuv-viral-video/SKILL.md)** | Short-form video editor — liquid-glass cards, dark-mode, MrBeast-paced cuts, karaoke captions, ALWAYS 9:16 + 16:9, never covers the speaker's face | `viral video`, `reel`, `short`, `selfie edit`, `liquid glass`, `karaoke captions`, `ויראלי`, `ריל` |
-| **[parallax-landing-page](skills/parallax-landing-page/SKILL.md)** | Cinematic scroll-scrub landing page from a short video — locked body, virtual scroll, 5 crossfading scenes, Anton + Caveat typography | `parallax landing`, `scroll-scrub`, `frame-by-frame`, `Anton`, `Caveat`, `locked hero`, `virtual scroll`, `video to landing page` |
-| **[video-edit](skills/video-edit/SKILL.md)** | Captioned-video pipeline with interactive transcript editor + WebLLM suggestions before render | `video edit`, `captions`, `transcribe`, `Hebrew`, `WebLLM`, `liquid-glass captions`, `HyperFrames` |
+| **[yuv-viral-video](skills/yuv-viral-video/SKILL.md)** | Short-form video editor — dark glass cards, cyan and violet light, MrBeast-paced cuts, karaoke captions, ALWAYS 9:16 + 16:9, never covers the speaker's face | `viral video`, `reel`, `short`, `selfie edit`, `karaoke captions`, `ויראלי`, `ריל` |
+| **[parallax-landing-page](skills/parallax-landing-page/SKILL.md)** | Cinematic scroll-scrub landing page from a short video — locked body, virtual scroll, 5 crossfading scenes, Neon Studio type and light | `parallax landing`, `scroll-scrub`, `frame-by-frame`, `locked hero`, `virtual scroll`, `video to landing page` |
+| **[video-edit](skills/video-edit/SKILL.md)** | Captioned-video pipeline with interactive transcript editor + WebLLM suggestions before render | `video edit`, `captions`, `transcribe`, `Hebrew`, `WebLLM`, `glass captions`, `HyperFrames` |
 | **[video-to-landing-page](skills/video-to-landing-page/SKILL.md)** | Apple-style scroll-driven landing page from any video — frames scrub on scroll | `landing page from video`, `scroll-frame`, `Apple scroll`, `scrub on scroll` |
 | **[meta-ads](skills/meta-ads/SKILL.md)** 🆕 | Meta Ads as a PPC operator: pixel setup and verification, Sales campaigns, funnel diagnosis, live optimization, stage-by-stage remarketing, daily monitoring | `Meta ads`, `Facebook ads`, `Instagram ads`, `Meta Pixel`, `Sales campaign`, `remarketing`, `ROAS`, `CPA`, `CTWA`, `creative fatigue` |
 | **[google-workspace-cli](skills/google-workspace-cli/SKILL.md)** | Google Workspace CLI (`gws`) — Drive, Gmail, Calendar, Sheets, Docs, Chat & more | `gws`, `Google Workspace`, `Google Drive`, `Gmail`, `Google Calendar`, `Google Sheets`, `MCP` |

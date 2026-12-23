@@ -28,27 +28,27 @@
 set -euo pipefail
 
 # ─── colors ──────────────────────────────────────────────────
-PINK='\033[38;5;205m'
-YELLOW='\033[38;5;226m'
+VIOLET='\033[38;5;99m'
+YELLOW='\033[33m'
 GREEN='\033[32m'
 RED='\033[31m'
 CYAN='\033[36m'
 DIM='\033[2m'
 RST='\033[0m'
 
-step()  { printf "\n${PINK}●${RST} ${YELLOW}%s${RST}\n" "$*"; }
+step()  { printf "\n${VIOLET}●${RST} ${CYAN}%s${RST}\n" "$*"; }
 ok()    { printf "  ${GREEN}✓${RST} %s\n" "$*"; }
 warn()  { printf "  ${YELLOW}⚠${RST} %s\n" "$*"; }
 err()   { printf "  ${RED}✗${RST} %s\n" "$*"; }
 info()  { printf "  ${DIM}%s${RST}\n" "$*"; }
 
 # ─── intro ───────────────────────────────────────────────────
-printf "${PINK}"
+printf "${VIOLET}"
 cat <<'EOF'
    ╭──────────────────────────────────────────╮
    │   YUV.AI SKILLS · BOOTSTRAP INSTALLER    │
    │   10 skills · Hyperframes · video-use    │
-   │   Anton + Rubik · GSAP · ElevenLabs      │
+   │   Neon Studio · GSAP · ElevenLabs        │
    ╰──────────────────────────────────────────╯
 EOF
 printf "${RST}\n"
